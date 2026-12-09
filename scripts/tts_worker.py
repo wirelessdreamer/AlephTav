@@ -1,8 +1,9 @@
 """Read-along text-to-speech worker.
 
-Run by the TTS Python (`.venv-tts`, built by scripts/setup_tts.ps1), never by the app's own
+Run by the TTS Python (`.venv-tts`, built by scripts/setup_tts.py), never by the app's own
 venv: it needs CUDA torch, transformers and Chatterbox. app/services/read_along_service.py
-starts it and keeps it running so the models load once.
+starts it and keeps it running so the models load once. With --prefetch it loads every
+voice once, downloading the models, writes {"ok": true, "device": ...} and exits.
 
 Protocol: one JSON object per line. On start it writes {"ready": true, "device": ...}.
 Each request {"voice": id, "words": [text per word], "roman": [a-z per word], "out_dir": path}
@@ -190,7 +191,29 @@ def handle(req: dict[str, Any]) -> dict[str, Any]:
     return {"ok": True, "flow": flow_spans, "words": word_spans, "ipa": ipa}
 
 
+#: One word per voice for --prefetch: (text as the voice is given it, romanized for alignment).
+PREFETCH = {
+    "mms-heb": ("שלום", "shalom"),
+    "phonikud-piper": ("שָׁלוֹם", "shalom"),
+    "chatterbox-he": ("שָׁלוֹם", "shalom"),
+    "mms-grc": ("κύριος", "kurios"),
+    "chatterbox-el": ("κύριος", "kurios"),
+}
+
+
+def prefetch() -> None:
+    """Download every voice's model and the aligner, and have each voice say a word."""
+    for voice_id, (text, roman) in PREFETCH.items():
+        engine = voice(voice_id)
+        align(engine.say(text), engine.sr, [roman])
+        print(f"[voices] {voice_id} ready ({DEVICE})", flush=True)
+    send({"ok": True, "device": DEVICE})
+
+
 def main() -> None:
+    if "--prefetch" in sys.argv[1:]:
+        prefetch()
+        return
     send({"ready": True, "device": DEVICE})
     for line in sys.stdin:
         if not line.strip():

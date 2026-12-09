@@ -1,13 +1,18 @@
 # Read-along voices (scripts/tts_worker.py). Not an app dependency: these go in .venv-tts,
-# built by scripts/setup_tts.ps1, because they need CUDA torch and pinned model libraries.
+# built by scripts/setup_tts.py (setup.ps1 / setup.sh run it), because they need CUDA torch
+# and pinned model libraries.
 --extra-index-url https://download.pytorch.org/whl/cu128
-# 2.7+ has kernels for RTX 50-series (Blackwell) GPUs.
-torch==2.8.0+cu128
-torchaudio==2.8.0+cu128
+# 2.7+ has kernels for RTX 50-series (Blackwell) GPUs. The CUDA build also runs on CPU when
+# there is no NVIDIA GPU. macOS has no CUDA build, so it takes the plain one.
+torch==2.8.0+cu128; sys_platform != "darwin"
+torchaudio==2.8.0+cu128; sys_platform != "darwin"
+torch==2.8.0; sys_platform == "darwin"
+torchaudio==2.8.0; sys_platform == "darwin"
 numpy<2
 soundfile
-# Chatterbox runtime deps. chatterbox-tts itself goes in with --no-deps: it pins torch 2.6.
-# Its Hebrew diacritizer (dicta_onnx) is left out on purpose so it reads our niqqud.
+# Chatterbox runtime deps. chatterbox-tts itself goes in with --no-deps (see setup_tts.py):
+# it pins torch 2.6. Its Hebrew diacritizer (dicta_onnx) is left out on purpose so it reads
+# our niqqud.
 librosa==0.11.0
 transformers==5.2.0
 diffusers==0.29.0

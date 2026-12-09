@@ -20,9 +20,19 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
 export function useReadAlongVoices(enabled: boolean) {
   return useQuery({
     queryKey: ['read-along', 'voices'],
-    queryFn: () => request<ReadAlongVoices>('/read-along/voices'),
+    queryFn: () =>
+      request<ReadAlongVoices>('/read-along/voices').catch((error: Error) => {
+        // An API started before read-along existed answers 404 for every read-along route.
+        if (error.message === 'Not Found') {
+          throw new Error(
+            'The API was started before read-along was added. Restart it to hear the voices.',
+          );
+        }
+        throw error;
+      }),
     enabled,
     staleTime: 60_000,
+    retry: false,
   });
 }
 

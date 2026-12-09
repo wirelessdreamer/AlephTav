@@ -94,7 +94,7 @@ async function fixture(page: Page, { runtime = true } = {}) {
 
   const requests: string[] = [];
   await page.route('**/read-along/voices', route => route.fulfill({ json: runtime ? VOICES
-    : { ...VOICES, runtime: { available: false, python: null, message: 'Run scripts/setup_tts.ps1' } } }));
+    : { ...VOICES, runtime: { available: false, python: null, message: 'Run scripts/setup_tts.py' } } }));
   await page.route('**/read-along/units/**', route => {
     const url = new URL(route.request().url());
     expect(route.request().method()).toBe('POST');
@@ -102,7 +102,7 @@ async function fixture(page: Page, { runtime = true } = {}) {
     const voice = url.searchParams.get('voice')!;
     requests.push(`${lang}:${voice}`);
     if (!runtime) {
-      return route.fulfill({ status: 400, json: { detail: 'Read-along voices need their own Python environment: run scripts/setup_tts.ps1' } });
+      return route.fulfill({ status: 400, json: { detail: 'Read-along voices need their own Python environment: run python scripts/setup_tts.py' } });
     }
     return route.fulfill({ json: verse(lang, voice) });
   });
@@ -160,6 +160,6 @@ test('playing lights up the word being spoken', async ({ page }) => {
 
 test('without the voice runtime the panel says how to set it up', async ({ page }) => {
   const { panel } = await fixture(page, { runtime: false });
-  await expect(panel.locator('.read-along__status--error')).toContainText('setup_tts.ps1');
+  await expect(panel.locator('.read-along__status--error')).toContainText('setup_tts.py');
   await expect(panel.getByRole('button', { name: 'Play verse' })).toBeDisabled();
 });

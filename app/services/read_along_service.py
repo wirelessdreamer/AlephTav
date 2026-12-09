@@ -66,8 +66,8 @@ WORKER_SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "tts_worker.py
 START_TIMEOUT_S = 180
 REQUEST_TIMEOUT_S = 900
 SETUP_HINT = (
-    "Read-along voices need their own Python environment: run scripts/setup_tts.ps1, "
-    "or set tts.python in the assistant settings to a Python that has them."
+    "Read-along voices are not installed yet. Run setup.ps1 (Windows) or ./setup.sh, "
+    "which installs them, or python scripts/setup_tts.py on its own."
 )
 
 
