@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RewordingOutput",
+  "description": "New wording for the requested lines of a song setting: one proposal per line, each rendering the same Hebrew as the line it replaces.",
+  "type": "object",
+  "required": ["proposals"],
+  "additionalProperties": false,
+  "properties": {
+    "proposals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["line_id", "text", "rationale"],
+        "additionalProperties": false,
+        "properties": {
+          "line_id": {
+            "description": "The line's id exactly as given in the prompt.",
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "description": "The new line as sung.",
+            "type": "string",
+            "minLength": 1
+          },
+          "rationale": {
+            "description": "One sentence: what changed and why.",
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

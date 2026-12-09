@@ -27,6 +27,34 @@
         "--reload"
       ],
       "port": 43174
+    },
+    {
+      "name": "api-verify",
+      "runtimeExecutable": "D:/Code/AlephTav/.venv/Scripts/python.exe",
+      "runtimeArgs": ["-m", "uvicorn", "app.api.main:app", "--host", "127.0.0.1", "--port", "43184"],
+      "port": 43184
+    },
+    {
+      "name": "ui-verify",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["vite", "--config", "app/ui/vite.config.ts", "--port", "43185"],
+      "env": { "VITE_API_BASE_URL": "http://127.0.0.1:43184" },
+      "port": 43185
+    },
+    {
+      "name": "tts-spike",
+      "runtimeExecutable": "py",
+      "runtimeArgs": [
+        "-3.11",
+        "-m",
+        "http.server",
+        "43190",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "spikes/tts_karaoke"
+      ],
+      "port": 43190
     }
   ]
 }

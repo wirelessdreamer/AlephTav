@@ -4,8 +4,8 @@ Each tool calls the API route the UI calls (or, where a route drops who acted, t
 service), so it runs the same checks and writes the same audit records. Whatever the LLM
 writes or approves is stamped ``mcp:<name>``. Served by the API at ``/mcp``.
 
-Left out: the in-app assistant, speech transcription and the pinned lexical card (UI
-only), Codex sign-in (a browser hand-off), and the raw overwrites that would change
+Left out: the in-app assistant, speech transcription, read-along audio files and the pinned
+lexical card (UI only), Codex sign-in (a browser hand-off), and the raw overwrites that would change
 canonical content or the review policy without the review service (``PATCH /units``,
 ``PATCH /project``, demoting a canonical rendering).
 """
@@ -36,6 +36,7 @@ from app.api.routes import (
     jobs,
     project,
     psalms,
+    read_along,
     renderings,
     review,
     search,
@@ -72,6 +73,10 @@ Canonical is one rendering per unit and layer. Nothing is written canonical dire
 rendering, have it reviewed (review_rendering; two approvals for canonical), then
 promote_rendering. Your created_by and reviewer names are recorded as mcp:<name>.
 
+Change a sung line's words with reword_line (reason and note required) so the change is
+traced; report a service's copyright flag with report_lyric_flag, then
+codex_analyse_lyric_flag and codex_propose_rewording.
+
 codex_* tools run Codex in the workbench and block until it answers. They need
 codex_connect once and a session from create_codex_session.
 """
@@ -97,9 +102,12 @@ EXCLUDED: set[Callable[..., Any]] = {
     assistant.get_assistant_settings,
     assistant.patch_assistant_settings,
     speech.transcribe_audio,
+    read_along.get_audio,
     tokens.get_pinned_lexical_card,
     tokens.set_pinned_lexical_card,
     codex.codex_login,
+    # Names a program for the server to run: the user's call, made in the workbench.
+    codex.codex_set_executable,
     project.patch_project,
     units.patch_unit,
     renderings.demote_rendering,
@@ -359,6 +367,25 @@ def advanced_search(query: str, scope: str = "all", include_witnesses: bool = Fa
 def search_preset(name: str, release_id: str | None = None) -> Any:
     """A saved search view by name (e.g. units needing review)."""
     return _call(search.preset_view, name, release_id=release_id)
+
+
+# --- Read-along (local voices) -----------------------------------------------------------
+
+
+@_tool(read_along.list_voices, read_only=True)
+def list_read_along_voices() -> Any:
+    """The local voices that can speak a verse, and whether their runtime is set up."""
+    return _call(read_along.list_voices)
+
+
+@_tool(read_along.read_unit)
+def read_along_verse(unit_id: str, lang: str = "he", voice: str | None = None) -> Any:
+    """Speak a verse's Hebrew (lang 'he') or LXX Greek ('grc') with a local voice.
+
+    Generates the audio the first time (slow on first use: the models load), then returns
+    each word with its start/end seconds for the flowing and word-by-word recordings.
+    """
+    return _call(read_along.read_unit, unit_id, lang, voice)
 
 
 # --- Projects and translations -----------------------------------------------------------
@@ -974,6 +1001,8 @@ def get_word_suggestions(
 
 SectionKind = Literal["verse", "chorus", "refrain", "bridge", "intro", "outro", "other"]
 Liberty = Literal["tracks", "compressed", "expanded", "reordered", "added"]
+RewordReason = Literal["too_close", "singability", "fidelity", "review_request"]
+FlagOutcome = Literal["accepted", "flagged_again"]
 
 
 @_tool(arrangements.list_arrangements, read_only=True)
@@ -1136,7 +1165,10 @@ def update_line(
     index: int | None = None,
     created_by: str = "",
 ) -> Any:
-    """Change a sung line's text, anchors, liberty or rationale, or move it."""
+    """Change a sung line's text, anchors, liberty or rationale, or move it.
+
+    To change the words in answer to a flag or a review, use reword_line, which records why.
+    """
     return _call(
         arrangements.update_line,
         psalm_id,
@@ -1208,6 +1240,141 @@ def approve_omission(
             "rationale": rationale,
             "note": note,
         },
+    )
+
+
+@_tool(arrangements.report_lyric_flag)
+def report_lyric_flag(
+    psalm_id: str,
+    arrangement_id: str,
+    message: str,
+    service: str = "suno",
+    previous_flag_id: str | None = None,
+    created_by: str = "",
+) -> Any:
+    """Record that a music service refused a song setting's lyrics as copyrighted.
+
+    message is the service's words, verbatim; every written line is kept as it was sent.
+    """
+    return _call(
+        arrangements.report_lyric_flag,
+        psalm_id,
+        arrangement_id,
+        _payload(
+            message=message,
+            service=service,
+            previous_flag_id=previous_flag_id,
+            created_by=_mcp(created_by),
+        ),
+    )
+
+
+@_tool(arrangements.resolve_lyric_flag)
+def resolve_lyric_flag(
+    psalm_id: str,
+    arrangement_id: str,
+    flag_id: str,
+    outcome: FlagOutcome,
+    note: str = "",
+    message: str | None = None,
+    created_by: str = "",
+) -> Any:
+    """Close an open flag. flagged_again needs the service's new message and opens a new flag."""
+    return _call(
+        arrangements.resolve_lyric_flag,
+        psalm_id,
+        arrangement_id,
+        flag_id,
+        _payload(outcome=outcome, note=note, message=message, created_by=_mcp(created_by)),
+    )
+
+
+@_tool(arrangements.reword_line)
+def reword_line(
+    psalm_id: str,
+    arrangement_id: str,
+    line_id: str,
+    text: str,
+    reason: RewordReason,
+    note: str,
+    flag_id: str | None = None,
+    created_by: str = "",
+) -> Any:
+    """Change a sung line's words, saying why; the old words stay on the line.
+
+    reason and note are required; use this, not update_line, to change a sung line's words.
+    flag_id names the lyric flag the change answers, if any.
+    """
+    return _call(
+        arrangements.reword_line,
+        psalm_id,
+        arrangement_id,
+        line_id,
+        _payload(text=text, reason=reason, note=note, flag_id=flag_id, created_by=_mcp(created_by)),
+    )
+
+
+@_tool(arrangements.accept_rewording)
+def accept_rewording(
+    psalm_id: str,
+    arrangement_id: str,
+    flag_id: str,
+    proposal_id: str,
+    note: str,
+    reason: RewordReason = "too_close",
+    text: str | None = None,
+    created_by: str = "",
+) -> Any:
+    """Reword a line as Codex proposed; text, if given, is the proposal as you edited it."""
+    return _call(
+        arrangements.accept_rewording,
+        psalm_id,
+        arrangement_id,
+        flag_id,
+        proposal_id,
+        _payload(note=note, reason=reason, text=text, created_by=_mcp(created_by)),
+    )
+
+
+@_tool(arrangements.list_reword_reasons, read_only=True)
+def list_reword_reasons() -> Any:
+    """The reasons reword_line and accept_rewording take, with their labels."""
+    return _call(arrangements.list_reword_reasons)
+
+
+@_tool(arrangements.analyse_lyric_flag)
+def codex_analyse_lyric_flag(
+    session_id: str, psalm_id: str, arrangement_id: str, flag_id: str, created_by: str = ""
+) -> Any:
+    """Have Codex find the lines that likely caused a lyric flag, and what they resemble."""
+    return _call(
+        arrangements.analyse_lyric_flag,
+        psalm_id,
+        arrangement_id,
+        flag_id,
+        {"session_id": session_id, "created_by": _mcp(created_by)},
+    )
+
+
+@_tool(arrangements.propose_rewording)
+def codex_propose_rewording(
+    session_id: str,
+    psalm_id: str,
+    arrangement_id: str,
+    flag_id: str,
+    line_ids: list[str] | None = None,
+    created_by: str = "",
+) -> Any:
+    """Have Codex propose new words for a flag's lines at risk, or the lines named.
+
+    Nothing changes until accept_rewording.
+    """
+    return _call(
+        arrangements.propose_rewording,
+        psalm_id,
+        arrangement_id,
+        flag_id,
+        _payload(session_id=session_id, line_ids=line_ids, created_by=_mcp(created_by)),
     )
 
 

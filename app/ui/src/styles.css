@@ -5119,6 +5119,42 @@ button.composer-path-chip {
   flex-wrap: wrap;
 }
 
+/* The end of the briefing: whether the answers are saved, and what to do next. Pinned to
+   the bottom while the questions scroll past, so the save state is always in view. */
+.briefing-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 10px;
+  background: var(--ink, #0f172a);
+  box-shadow: 0 -8px 18px rgba(0, 0, 0, 0.35);
+}
+
+.briefing-footer--error {
+  border-color: var(--bad, #f2a47e);
+}
+
+.briefing-footer__state {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  font-size: 0.85rem;
+}
+
+.briefing-footer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 /* The app sizes every input to its container; a radio should stay a radio. */
 .briefing-option input[type='radio'] {
   flex: none;
@@ -5389,15 +5425,105 @@ button.composer-path-chip {
   color: #fed7aa;
 }
 
-.codex-detail,
-.codex-unavailable {
-  margin: 0;
-  font-size: 0.8rem;
-  color: #94a3b8;
+/* What is wrong with Codex and how to fix it (CodexSetup). Loud when Codex is not
+   ready, since every Codex button is disabled until it is. */
+.codex-setup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  border: 1px solid var(--warn, #ecc877);
+  border-left-width: 4px;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  background: var(--warn-bg, #2e2717);
+  color: var(--text, #e2e8f0);
+  font-size: 0.85rem;
 }
 
-.codex-unavailable {
-  color: #fed7aa;
+.codex-setup p {
+  margin: 0;
+}
+
+.codex-setup--not_installed,
+.codex-setup--error {
+  border-color: var(--bad, #f2a47e);
+  background: var(--bad-bg, #36211a);
+}
+
+/* Ready, shown in the settings panel: details only, no alarm. */
+.codex-setup--ready,
+.codex-setup--busy {
+  border: none;
+  padding: 0;
+  background: none;
+}
+
+.codex-setup__headline {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.codex-setup__needs,
+.codex-setup__detail {
+  color: var(--text-soft, #cbd5e1);
+}
+
+.codex-setup__actions,
+.codex-setup__path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.codex-setup__path input {
+  flex: 1 1 18rem;
+  min-width: 0;
+  font-family: ui-monospace, monospace;
+}
+
+.codex-setup__failure {
+  color: var(--bad, #fca5a5);
+}
+
+.codex-setup__ok {
+  color: var(--good, #9fd3aa);
+}
+
+.codex-setup__details summary {
+  cursor: pointer;
+  color: var(--text-soft, #cbd5e1);
+}
+
+.codex-setup__details[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.codex-setup__details dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.15rem 0.75rem;
+  margin: 0.4rem 0 0;
+}
+
+.codex-setup__details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.codex-setup__searched {
+  margin: 0;
+  padding-left: 1.4rem;
+  overflow-wrap: anywhere;
+}
+
+/* Next to a disabled Codex button: why it is disabled, without hovering. */
+.codex-blocked {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--warn, #ecc877);
 }
 
 .codex-account {
@@ -7574,4 +7700,241 @@ button.composer-path-chip {
 :where(.comparison-shell--phone) .phone-nav button.is-current {
   color: var(--gold-hi);
   box-shadow: inset 0 2px 0 var(--gold);
+}
+
+/* ---- Copyright flags on a setting's lyrics (LyricFlags) ---- */
+
+/* A service's refusal, its likely causes, and the rewordings, each with its reason. An open
+   flag carries the warning edge of .codex-setup; a resolved one folds away. */
+.lyric-flags {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.lyric-flags__head,
+.lyric-flags__buttons,
+.lyric-flag__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lyric-flags__head .verse-label {
+  margin-right: auto;
+}
+
+.lyric-flags__buttons {
+  justify-content: flex-end;
+}
+
+.lyric-flags__report,
+.lyric-flag {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.lyric-flags__report {
+  max-width: 48rem;
+  border-color: var(--line-strong);
+}
+
+.lyric-flag.is-open {
+  border-color: var(--warn, #ecc877);
+  border-left-width: 4px;
+}
+
+details.lyric-flag {
+  display: block;
+}
+
+details.lyric-flag > summary {
+  cursor: pointer;
+}
+
+details.lyric-flag[open] > summary {
+  margin-bottom: 0.6rem;
+}
+
+.lyric-flag__head {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lyric-flag__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.lyric-flag__message {
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  border-left: 3px solid var(--line-strong);
+  color: var(--text-soft);
+  white-space: pre-wrap;
+}
+
+.lyric-flag__summary {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.lyric-findings q {
+  color: var(--text-soft);
+  font-family: var(--serif);
+}
+
+.lyric-findings__pick {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.lyric-findings__cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.lyric-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.lyric-field :is(input, textarea, select) {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.lyric-field--short {
+  max-width: 16rem;
+}
+
+.lyric-proposals {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.lyric-proposal,
+.lyric-reword {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--raised);
+}
+
+.lyric-proposal p {
+  margin: 0;
+}
+
+.lyric-proposal__change {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.lyric-proposal__before {
+  flex: 1 1 14rem;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 1.02rem;
+}
+
+.comparison-shell .lyric-proposal__after {
+  flex: 1 1 18rem;
+  min-width: 0;
+  font-family: var(--serif);
+  font-size: 1.02rem;
+}
+
+.lyric-proposal__why {
+  display: grid;
+  grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+  gap: 0.5rem 0.75rem;
+  align-items: start;
+}
+
+.lyric-flag__more > summary {
+  width: fit-content;
+  color: var(--text-soft);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.lyric-flag__more[open] > summary {
+  margin-bottom: 0.5rem;
+}
+
+.lyric-proposals__closed {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+}
+
+.lyric-resolve {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--line);
+}
+
+.lyric-resolve__note {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+/* A reworded line in the editor: what it was, what it became, and why. */
+.arr-line__revisions {
+  grid-column: 2 / -1;
+  font-size: 0.8rem;
+}
+
+.arr-line__revisions > summary {
+  width: fit-content;
+  color: var(--gold);
+  cursor: pointer;
+}
+
+.arr-line__revisions ol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.35rem 0 0.4rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--raised);
+  list-style: none;
+}
+
+.arr-line__revisions li + li {
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.arr-line__revisions p {
+  margin: 0;
+  line-height: 1.45;
 }

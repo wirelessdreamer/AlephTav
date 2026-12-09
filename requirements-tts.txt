@@ -1,0 +1,23 @@
+# Read-along voices (scripts/tts_worker.py). Not an app dependency: these go in .venv-tts,
+# built by scripts/setup_tts.ps1, because they need CUDA torch and pinned model libraries.
+--extra-index-url https://download.pytorch.org/whl/cu128
+# 2.7+ has kernels for RTX 50-series (Blackwell) GPUs.
+torch==2.8.0+cu128
+torchaudio==2.8.0+cu128
+numpy<2
+soundfile
+# Chatterbox runtime deps. chatterbox-tts itself goes in with --no-deps: it pins torch 2.6.
+# Its Hebrew diacritizer (dicta_onnx) is left out on purpose so it reads our niqqud.
+librosa==0.11.0
+transformers==5.2.0
+diffusers==0.29.0
+s3tokenizer
+conformer==0.3.2
+safetensors==0.5.3
+pyloudnorm
+omegaconf
+resemble-perth @ git+https://github.com/resemble-ai/Perth.git@master
+# Hebrew G2P (niqqud + stress -> IPA) and the Piper voice runner
+phonikud
+piper-onnx
+onnxruntime

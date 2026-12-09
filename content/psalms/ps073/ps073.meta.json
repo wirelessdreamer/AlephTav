@@ -1,6 +1,4189 @@
 {
+  "analyses": [
+    {
+      "audit_ids": [
+        "aud.ps073.v001.a.0039"
+      ],
+      "citations": [
+        "Hebrew text supplied in the conversation, identified there as uxlc, vendored-2026.04.",
+        "H. B. Swete, The Old Testament in Greek according to the Septuagint, vol. 2 (Cambridge, 1896), Greek Psalm 72; supplied transcription by the rahlfs1931-psalter project, CC BY-SA 4.0. The supplied verse mapping is proposed and requires review."
+      ],
+      "created_at": "2026-12-08T13:10:54.227230+00:00",
+      "created_by": "codex-analysis",
+      "created_via": "codex",
+      "epistemics": {
+        "known_from_text": [
+          {
+            "basis": "Verses 2–3 connect the near loss of footing with envy and the sight of the wicked prospering.",
+            "claim": "The speaker’s crisis arises from envy of the wicked’s prosperity."
+          },
+          {
+            "basis": "Verses 16–17 move from a burden of understanding to entering God’s sanctuary and understanding the end.",
+            "claim": "The sanctuary marks a change in the speaker’s understanding."
+          },
+          {
+            "basis": "Verse 27 describes those far from God; verse 28 says it is good for the speaker to be near God.",
+            "claim": "The setting contrasts distance from God with nearness."
+          },
+          {
+            "basis": "Swete’s Greek has the scourge in verse 4, an unqualified end in verse 17, the divine city in verse 20, and past-tense guidance and reception with glory in verse 24.",
+            "claim": "Some English lines represent the supplied Greek witness rather than the supplied Hebrew wording."
+          },
+          {
+            "basis": "No Selah occurs in the supplied Hebrew verses 1–28.",
+            "claim": "The received Hebrew psalm contains no Selah marker."
+          }
+        ],
+        "not_known_from_text": [
+          {
+            "claim": "The historical author was the Asaph associated with David.",
+            "why_not": "The heading associates the psalm with Asaph but does not identify its author or establish the sense of the association."
+          },
+          {
+            "claim": "The psalm was composed for a particular historical crisis or worship ceremony.",
+            "why_not": "The poem names no date, event, festival or prescribed occasion."
+          },
+          {
+            "claim": "The sanctuary encounter involved a specific ritual, oracle or vision.",
+            "why_not": "The speaker reports entering and understanding, but does not describe the means by which understanding came."
+          },
+          {
+            "claim": "The psalm explicitly teaches a particular account of life after death.",
+            "why_not": "The language of guidance, reception and glory is open to interpretation and does not itself specify a destination or resurrection."
+          },
+          {
+            "claim": "The English text alone establishes a performed 6/8 meter.",
+            "why_not": "The supplied setting has line breaks but no tune, notation or performance recording."
+          }
+        ]
+      },
+      "generation_run_id": "cxr.2dd543d83ad8",
+      "generator_provider": "codex-app-server",
+      "guardrails": {
+        "cultic_setting": "The speaker enters God’s sanctuary and ends by intending to tell of God’s works, language compatible with worship and public testimony. The psalm does not specify a ceremony, festival, date, or a confirmed account of its original performance.",
+        "heading_attribution": "“A psalm of Asaph” associates the poem with Asaph. The Hebrew preposition can express association, authorship or dedication; the heading alone does not establish that the historical singer Asaph composed it."
+      },
+      "method": "Compared the supplied English setting and public-domain translations with the Hebrew supplied earlier in the conversation, using Masoretic verse numbers. Checked the identified Greek-based lines against the supplied Swete 1896 transcription. The sections are thematic divisions for this analysis; the setting supplies no section labels. No tune was available for metrical verification.",
+      "non_source_material": [],
+      "prompt_template_version": "codex-psalm-analysis-v2",
+      "psalm_analysis_id": "anl.ps073.0001",
+      "psalm_id": "ps073",
+      "revision_of": null,
+      "sections": [
+        {
+          "arc_note": "The opening affirmation is immediately qualified by a personal account of envy.",
+          "first_verse": 1,
+          "last_verse": 3,
+          "theme": "God’s goodness and the speaker’s near fall",
+          "title": "Opening and Envy"
+        },
+        {
+          "arc_note": "The speaker describes the wicked’s apparent freedom from ordinary suffering, their violent speech and their challenge to divine knowledge.",
+          "first_verse": 4,
+          "last_verse": 12,
+          "theme": "Prosperity, arrogance and defiance",
+          "title": "The Wicked at Ease"
+        },
+        {
+          "arc_note": "The unquoted complaint gives way to concern for God’s children and the burden of trying to understand.",
+          "first_verse": 13,
+          "last_verse": 16,
+          "theme": "Futility, suffering and troubled thought",
+          "title": "The Speaker’s Crisis"
+        },
+        {
+          "arc_note": "The sanctuary is the turning point; slippery ground, sudden ruin and a waking dream replace the picture of secure prosperity.",
+          "first_verse": 17,
+          "last_verse": 20,
+          "theme": "Understanding and the wicked’s end",
+          "title": "Sanctuary and Ruin"
+        },
+        {
+          "arc_note": "The speaker recalls bitterness and ignorance, then affirms being with God, being held and finding a lasting portion in God.",
+          "first_verse": 21,
+          "last_verse": 26,
+          "theme": "Self-reproach and reliance on God",
+          "title": "Bitterness and Communion"
+        },
+        {
+          "arc_note": "The ending contrasts those far from God with the speaker’s nearness and purpose of recounting God’s works.",
+          "first_verse": 27,
+          "last_verse": 28,
+          "theme": "Perishing at a distance and finding refuge near God",
+          "title": "Far and Near"
+        }
+      ],
+      "similar_translations": [
+        {
+          "basis": "supplied",
+          "closeness": "echoes",
+          "evidence": "Verse 7 shares “eyes bulge” and fat imagery; verse 10 similarly has “their people” returning to the wicked and drinking abundant waters; verse 17 shares “entered God’s sanctuary.” The setting diverges substantially, including its Greek-based verses 4, 20 and 24.",
+          "translation": "World English Bible"
+        }
+      ],
+      "source_fingerprint": "7a3e813181be75270fe94a4369937bd7b48a08f29ea03f88eeba1363f0b3cc89",
+      "status": "proposed",
+      "structural_seams": [],
+      "summary": "The setting begins with God’s goodness, then recalls the speaker’s near loss of footing through envy of the prosperous wicked. Their arrogance and the speaker’s suffering lead to a crisis of understanding. Entry into God’s sanctuary marks a turn toward the wicked’s ruin, self-reproach, and confidence in God’s presence. The closing contrasts those far from God with the speaker’s good of nearness and resolve to tell of God’s works. The English generally follows the Hebrew while adopting readings from Swete’s Greek in verses 4, 17, 20 and 24.",
+      "translation_id": "tr.ps073.0001"
+    }
+  ],
+  "arrangements": [
+    {
+      "arrangement_id": "arr.ps073.0001",
+      "audit_ids": [
+        "aud.ps073.v001.a.0040",
+        "aud.ps073.v001.a.0041",
+        "aud.ps073.v001.a.0042",
+        "aud.ps073.v001.a.0043",
+        "aud.ps073.v001.a.0044",
+        "aud.ps073.v001.a.0045",
+        "aud.ps073.v001.a.0046",
+        "aud.ps073.v001.a.0047",
+        "aud.ps073.v001.a.0048",
+        "aud.ps073.v001.a.0049",
+        "aud.ps073.v001.a.0050",
+        "aud.ps073.v001.a.0051",
+        "aud.ps073.v001.a.0052",
+        "aud.ps073.v001.a.0053",
+        "aud.ps073.v001.a.0054",
+        "aud.ps073.v001.a.0055",
+        "aud.ps073.v001.a.0056",
+        "aud.ps073.v001.a.0057",
+        "aud.ps073.v001.a.0058",
+        "aud.ps073.v001.a.0059",
+        "aud.ps073.v001.a.0060",
+        "aud.ps073.v001.a.0061",
+        "aud.ps073.v001.a.0062",
+        "aud.ps073.v001.a.0063",
+        "aud.ps073.v001.a.0064",
+        "aud.ps073.v001.a.0065",
+        "aud.ps073.v001.a.0066",
+        "aud.ps073.v001.a.0067",
+        "aud.ps073.v001.a.0068",
+        "aud.ps073.v001.a.0069",
+        "aud.ps073.v001.a.0070",
+        "aud.ps073.v001.a.0071",
+        "aud.ps073.v001.a.0072",
+        "aud.ps073.v001.a.0073",
+        "aud.ps073.v001.a.0074",
+        "aud.ps073.v001.a.0075",
+        "aud.ps073.v001.a.0076",
+        "aud.ps073.v001.a.0077",
+        "aud.ps073.v001.a.0078",
+        "aud.ps073.v001.a.0079",
+        "aud.ps073.v001.a.0080",
+        "aud.ps073.v001.a.0081",
+        "aud.ps073.v001.a.0082",
+        "aud.ps073.v001.a.0083",
+        "aud.ps073.v001.a.0084",
+        "aud.ps073.v001.a.0085",
+        "aud.ps073.v001.a.0086",
+        "aud.ps073.v001.a.0087",
+        "aud.ps073.v001.a.0088",
+        "aud.ps073.v001.a.0089",
+        "aud.ps073.v001.a.0090",
+        "aud.ps073.v001.a.0091",
+        "aud.ps073.v001.a.0092",
+        "aud.ps073.v001.a.0093",
+        "aud.ps073.v001.a.0094",
+        "aud.ps073.v001.a.0095",
+        "aud.ps073.v001.a.0096",
+        "aud.ps073.v001.a.0097",
+        "aud.ps073.v001.a.0098",
+        "aud.ps073.v001.a.0099",
+        "aud.ps073.v001.a.0100",
+        "aud.ps073.v001.a.0101",
+        "aud.ps073.v001.a.0102",
+        "aud.ps073.v001.a.0103",
+        "aud.ps073.v001.a.0104"
+      ],
+      "created_at": "2026-12-08T13:13:07.821984+00:00",
+      "created_by": "codex",
+      "created_via": "codex",
+      "generation_run_id": "cxr.0becc817b02c",
+      "guidance": "target 6/8 meter, keep selah, maintain Yahweh as translation for name of GOD",
+      "layer": "lyric",
+      "lyric_flags": [
+        {
+          "analysis": {
+            "analysed_at": "2026-12-08T17:38:09.951747+00:00",
+            "analysed_by": "mcp:claude",
+            "findings": [
+              {
+                "basis": "supplied",
+                "closeness": "reproduces",
+                "direction": "Rephrase the entrance into God’s holy place while retaining the contrast with the preceding confusion.",
+                "evidence": "until I entered God’s sanctuary",
+                "line_id": "ln.0034",
+                "resembles": "World English Bible",
+                "risk": "medium"
+              },
+              {
+                "basis": "supplied",
+                "closeness": "adapts",
+                "direction": "Express that speaking this way would have been disloyal to the generation of God’s children.",
+                "evidence": "I would have betrayed the generation of your children",
+                "line_id": "ln.0031",
+                "resembles": "World English Bible",
+                "risk": "medium"
+              },
+              {
+                "basis": "supplied",
+                "closeness": "reproduces",
+                "direction": "Recast the image of washing one’s hands to declare innocence.",
+                "evidence": "washed my hands in innocence",
+                "line_id": "ln.0027",
+                "resembles": "World English Bible",
+                "risk": "medium"
+              },
+              {
+                "basis": "supplied",
+                "closeness": "adapts",
+                "direction": "Describe God placing them where their footing is treacherous using a different sentence shape.",
+                "evidence": "Surely you set them in slippery places",
+                "line_id": "ln.0036",
+                "resembles": "World English Bible",
+                "risk": "medium"
+              },
+              {
+                "basis": "supplied",
+                "closeness": "adapts",
+                "direction": "Reword the people’s turning back toward them, retaining the passage’s ambiguous reference.",
+                "evidence": "their people return to them",
+                "line_id": "ln.0020",
+                "resembles": "World English Bible",
+                "risk": "medium"
+              },
+              {
+                "basis": "supplied",
+                "closeness": "adapts",
+                "direction": "Recast the image of plentiful water being consumed.",
+                "evidence": "drink up waters of abundance",
+                "line_id": "ln.0021",
+                "resembles": "World English Bible",
+                "risk": "medium"
+              },
+              {
+                "basis": "supplied",
+                "closeness": "adapts",
+                "direction": "Express the failure of both body and heart in fresh wording.",
+                "evidence": "My flesh and my heart fails",
+                "line_id": "ln.0052",
+                "resembles": "World English Bible",
+                "risk": "medium"
+              },
+              {
+                "basis": "supplied",
+                "closeness": "adapts",
+                "direction": "Describe God directing the speaker through divine counsel with a different construction.",
+                "evidence": "guide me with your counsel",
+                "line_id": "ln.0048",
+                "resembles": "World English Bible",
+                "risk": "medium"
+              },
+              {
+                "basis": "supplied",
+                "closeness": "adapts",
+                "direction": "Reword God’s receiving the speaker with glory, preserving the Hebrew’s interpretive openness.",
+                "evidence": "receive me to glory",
+                "line_id": "ln.0049",
+                "resembles": "World English Bible",
+                "risk": "medium"
+              },
+              {
+                "basis": "supplied",
+                "closeness": "adapts",
+                "direction": "Rephrase the fate of those who remain distant from God.",
+                "evidence": "those who are far from you shall perish",
+                "line_id": "ln.0055",
+                "resembles": "World English Bible",
+                "risk": "medium"
+              },
+              {
+                "basis": "supplied",
+                "closeness": "reproduces",
+                "direction": "Restate the affirmation of God’s goodness toward Israel in a different word order.",
+                "evidence": "Surely God is good to Israel",
+                "line_id": "ln.0002",
+                "resembles": "American Standard Version",
+                "risk": "low"
+              },
+              {
+                "basis": "supplied",
+                "closeness": "adapts",
+                "direction": "Recast the image of sudden destruction by terrors.",
+                "evidence": "swept away with terrors",
+                "line_id": "ln.0039",
+                "resembles": "World English Bible",
+                "risk": "low"
+              },
+              {
+                "basis": "supplied",
+                "closeness": "echoes",
+                "direction": "Use different wording for God’s rejection of their image while preserving the reference to the city.",
+                "evidence": "despise their image",
+                "line_id": "ln.0041",
+                "resembles": "American Standard Version",
+                "risk": "low"
+              },
+              {
+                "basis": "supplied",
+                "closeness": "adapts",
+                "direction": "Rephrase the speaker’s intention to recount everything God has done.",
+                "evidence": "tell of all your works",
+                "line_id": "ln.0059",
+                "resembles": "World English Bible",
+                "risk": "low"
+              }
+            ],
+            "run_id": "cxr.bc00daa9a49a",
+            "summary": "The flag’s precise cause is unknown, but several consecutive passages closely track the supplied World English Bible, especially around verses 10, 13–18, and 23–28. A service may match a cumulative sequence of familiar wording even when the source translation is public domain."
+          },
+          "flag_id": "flg.0001",
+          "lines": [
+            {
+              "line_id": "ln.0001",
+              "overlap": {
+                "ratio": 1.0,
+                "risk": "high",
+                "shared": "a psalm of asaph",
+                "source": "King James Version",
+                "verse": 1,
+                "words": 4
+              },
+              "section_label": "Intro",
+              "text": "A psalm of Asaph."
+            },
+            {
+              "line_id": "ln.0002",
+              "overlap": {
+                "ratio": 1.0,
+                "risk": "high",
+                "shared": "surely god is good to israel",
+                "source": "American Standard Version",
+                "verse": 1,
+                "words": 6
+              },
+              "section_label": "Intro",
+              "text": "Surely God is good to Israel,"
+            },
+            {
+              "line_id": "ln.0003",
+              "overlap": {
+                "ratio": 0.5,
+                "risk": "low",
+                "shared": "pure in heart",
+                "source": "American Standard Version",
+                "verse": 1,
+                "words": 3
+              },
+              "section_label": "Intro",
+              "text": "good to the pure in heart."
+            },
+            {
+              "line_id": "ln.0004",
+              "overlap": {
+                "ratio": 0.17,
+                "risk": "low",
+                "shared": "but",
+                "source": "King James Version",
+                "verse": 2,
+                "words": 1
+              },
+              "section_label": "Verse 1",
+              "text": "But I nearly lost my footing;"
+            },
+            {
+              "line_id": "ln.0005",
+              "overlap": {
+                "ratio": 0.4,
+                "risk": "low",
+                "shared": "my steps",
+                "source": "King James Version",
+                "verse": 2,
+                "words": 2
+              },
+              "section_label": "Verse 1",
+              "text": "my steps almost slipped away."
+            },
+            {
+              "line_id": "ln.0006",
+              "overlap": {
+                "ratio": 0.5,
+                "risk": "low",
+                "shared": "the arrogant",
+                "source": "American Standard Version",
+                "verse": 3,
+                "words": 2
+              },
+              "section_label": "Verse 1",
+              "text": "I envied the arrogant"
+            },
+            {
+              "line_id": "ln.0007",
+              "overlap": {
+                "ratio": 0.67,
+                "risk": "medium",
+                "shared": "when i saw the",
+                "source": "King James Version",
+                "verse": 3,
+                "words": 4
+              },
+              "section_label": "Verse 1",
+              "text": "when I saw the wicked prosper."
+            },
+            {
+              "line_id": "ln.0008",
+              "overlap": {
+                "ratio": 0.38,
+                "risk": "low",
+                "shared": "in their death",
+                "source": "King James Version",
+                "verse": 4,
+                "words": 3
+              },
+              "section_label": "Verse 1",
+              "text": "For in their death there is no release;"
+            },
+            {
+              "line_id": "ln.0009",
+              "overlap": {
+                "ratio": 0.25,
+                "risk": "low",
+                "shared": "their",
+                "source": "King James Version",
+                "verse": 4,
+                "words": 1
+              },
+              "section_label": "Verse 1",
+              "text": "their scourge holds strong."
+            },
+            {
+              "line_id": "ln.0010",
+              "overlap": {
+                "ratio": 0.17,
+                "risk": "low",
+                "shared": "the",
+                "source": "King James Version",
+                "verse": 3,
+                "words": 1
+              },
+              "section_label": "Verse 1",
+              "text": "They escape the troubles people bear;"
+            },
+            {
+              "line_id": "ln.0011",
+              "overlap": {
+                "ratio": 0.17,
+                "risk": "low",
+                "shared": "they",
+                "source": "King James Version",
+                "verse": 5,
+                "words": 1
+              },
+              "section_label": "Verse 1",
+              "text": "they aren't struck like everyone else."
+            },
+            {
+              "line_id": "ln.0012",
+              "overlap": {
+                "ratio": 0.38,
+                "risk": "low",
+                "shared": "them like a",
+                "source": "World English Bible",
+                "verse": 6,
+                "words": 3
+              },
+              "section_label": "Verse 2",
+              "text": "So pride hangs around them like a necklace;"
+            },
+            {
+              "line_id": "ln.0013",
+              "overlap": {
+                "ratio": 0.5,
+                "risk": "low",
+                "shared": "them like a",
+                "source": "World English Bible",
+                "verse": 6,
+                "words": 3
+              },
+              "section_label": "Verse 2",
+              "text": "violence wraps them like a robe."
+            },
+            {
+              "line_id": "ln.0014",
+              "overlap": {
+                "ratio": 0.17,
+                "risk": "low",
+                "shared": "their",
+                "source": "King James Version",
+                "verse": 4,
+                "words": 1
+              },
+              "section_label": "Verse 2",
+              "text": "From inward corruption their wrongdoing comes;"
+            },
+            {
+              "line_id": "ln.0015",
+              "overlap": {
+                "ratio": 0.2,
+                "risk": "low",
+                "shared": "their",
+                "source": "King James Version",
+                "verse": 4,
+                "words": 1
+              },
+              "section_label": "Verse 2",
+              "text": "evil thoughts overflow their hearts."
+            },
+            {
+              "line_id": "ln.0016",
+              "overlap": {
+                "ratio": 0.57,
+                "risk": "medium",
+                "shared": "they scoff and speak",
+                "source": "World English Bible",
+                "verse": 8,
+                "words": 4
+              },
+              "section_label": "Verse 2",
+              "text": "They scoff and speak of crushing others;"
+            },
+            {
+              "line_id": "ln.0017",
+              "overlap": {
+                "ratio": 0.29,
+                "risk": "low",
+                "shared": "they speak",
+                "source": "King James Version",
+                "verse": 8,
+                "words": 2
+              },
+              "section_label": "Verse 2",
+              "text": "from on high they speak with arrogance."
+            },
+            {
+              "line_id": "ln.0018",
+              "overlap": {
+                "ratio": 0.5,
+                "risk": "low",
+                "shared": "they set their",
+                "source": "King James Version",
+                "verse": 9,
+                "words": 3
+              },
+              "section_label": "Verse 2",
+              "text": "They set their mouths against heaven;"
+            },
+            {
+              "line_id": "ln.0019",
+              "overlap": {
+                "ratio": 0.33,
+                "risk": "low",
+                "shared": "the earth",
+                "source": "King James Version",
+                "verse": 9,
+                "words": 2
+              },
+              "section_label": "Verse 2",
+              "text": "their tongues roam across the earth."
+            },
+            {
+              "line_id": "ln.0020",
+              "overlap": {
+                "ratio": 0.33,
+                "risk": "low",
+                "shared": "to them",
+                "source": "King James Version",
+                "verse": 10,
+                "words": 2
+              },
+              "section_label": "Verse 3",
+              "text": "So their people turn to them"
+            },
+            {
+              "line_id": "ln.0021",
+              "overlap": {
+                "ratio": 0.14,
+                "risk": "low",
+                "shared": "their",
+                "source": "King James Version",
+                "verse": 4,
+                "words": 1
+              },
+              "section_label": "Verse 3",
+              "text": "and drink deep from their abundant waters."
+            },
+            {
+              "line_id": "ln.0022",
+              "overlap": {
+                "ratio": 0.5,
+                "risk": "low",
+                "shared": "they say how",
+                "source": "King James Version",
+                "verse": 11,
+                "words": 3
+              },
+              "section_label": "Verse 3",
+              "text": "They say, “How could God know?"
+            },
+            {
+              "line_id": "ln.0023",
+              "overlap": {
+                "ratio": 0.25,
+                "risk": "low",
+                "shared": "does",
+                "source": "King James Version",
+                "verse": 11,
+                "words": 1
+              },
+              "section_label": "Verse 3",
+              "text": "Does Elyon know anything?”"
+            },
+            {
+              "line_id": "ln.0024",
+              "overlap": {
+                "ratio": 0.5,
+                "risk": "low",
+                "shared": "at the",
+                "source": "King James Version",
+                "verse": 3,
+                "words": 2
+              },
+              "section_label": "Verse 3",
+              "text": "Look at the wicked:"
+            },
+            {
+              "line_id": "ln.0025",
+              "overlap": {
+                "ratio": 0.5,
+                "risk": "low",
+                "shared": "always at ease",
+                "source": "World English Bible",
+                "verse": 12,
+                "words": 3
+              },
+              "section_label": "Verse 3",
+              "text": "always at ease, piling up wealth."
+            },
+            {
+              "line_id": "ln.0026",
+              "overlap": {
+                "ratio": 0.25,
+                "risk": "low",
+                "shared": "my heart",
+                "source": "King James Version",
+                "verse": 13,
+                "words": 2
+              },
+              "section_label": "Verse 4",
+              "text": "Surely I kept my heart clean for nothing,"
+            },
+            {
+              "line_id": "ln.0027",
+              "overlap": {
+                "ratio": 1.0,
+                "risk": "high",
+                "shared": "washed my hands in innocence",
+                "source": "World English Bible",
+                "verse": 13,
+                "words": 5
+              },
+              "section_label": "Verse 4",
+              "text": "washed my hands in innocence."
+            },
+            {
+              "line_id": "ln.0028",
+              "overlap": {
+                "ratio": 0.5,
+                "risk": "low",
+                "shared": "all day long",
+                "source": "World English Bible",
+                "verse": 14,
+                "words": 3
+              },
+              "section_label": "Verse 4",
+              "text": "I was struck all day long;"
+            },
+            {
+              "line_id": "ln.0029",
+              "overlap": {
+                "ratio": 0.5,
+                "risk": "low",
+                "shared": "every morning",
+                "source": "King James Version",
+                "verse": 14,
+                "words": 2
+              },
+              "section_label": "Verse 4",
+              "text": "every morning brought correction."
+            },
+            {
+              "line_id": "ln.0030",
+              "overlap": {
+                "ratio": 0.5,
+                "risk": "medium",
+                "shared": "if i had said",
+                "source": "American Standard Version",
+                "verse": 15,
+                "words": 4
+              },
+              "section_label": "Verse 4",
+              "text": "If I had said, “I'll speak this way,”"
+            },
+            {
+              "line_id": "ln.0031",
+              "overlap": {
+                "ratio": 0.57,
+                "risk": "medium",
+                "shared": "i would have betrayed",
+                "source": "World English Bible",
+                "verse": 15,
+                "words": 4
+              },
+              "section_label": "Verse 4",
+              "text": "I would have betrayed your children's generation."
+            },
+            {
+              "line_id": "ln.0032",
+              "overlap": {
+                "ratio": 0.67,
+                "risk": "medium",
+                "shared": "i tried to understand",
+                "source": "World English Bible",
+                "verse": 16,
+                "words": 4
+              },
+              "section_label": "Verse 4",
+              "text": "I tried to understand it all;"
+            },
+            {
+              "line_id": "ln.0033",
+              "overlap": {
+                "ratio": 0.29,
+                "risk": "low",
+                "shared": "it was",
+                "source": "King James Version",
+                "verse": 16,
+                "words": 2
+              },
+              "section_label": "Verse 4",
+              "text": "it was a burden in my eyes,"
+            },
+            {
+              "line_id": "ln.0034",
+              "overlap": {
+                "ratio": 0.6,
+                "risk": "low",
+                "shared": "until i entered",
+                "source": "World English Bible",
+                "verse": 17,
+                "words": 3
+              },
+              "section_label": "Verse 4",
+              "text": "until I entered God's sanctuary"
+            },
+            {
+              "line_id": "ln.0035",
+              "overlap": {
+                "ratio": 0.25,
+                "risk": "low",
+                "shared": "the",
+                "source": "King James Version",
+                "verse": 3,
+                "words": 1
+              },
+              "section_label": "Verse 4",
+              "text": "and understood the end."
+            },
+            {
+              "line_id": "ln.0036",
+              "overlap": {
+                "ratio": 0.57,
+                "risk": "medium",
+                "shared": "surely you set them",
+                "source": "World English Bible",
+                "verse": 18,
+                "words": 4
+              },
+              "section_label": "Verse 5",
+              "text": "Surely you set them on slippery ground;"
+            },
+            {
+              "line_id": "ln.0037",
+              "overlap": {
+                "ratio": 0.17,
+                "risk": "low",
+                "shared": "to",
+                "source": "King James Version",
+                "verse": 1,
+                "words": 1
+              },
+              "section_label": "Verse 5",
+              "text": "you send them falling to ruin."
+            },
+            {
+              "line_id": "ln.0038",
+              "overlap": {
+                "ratio": 0.4,
+                "risk": "low",
+                "shared": "they are",
+                "source": "King James Version",
+                "verse": 5,
+                "words": 2
+              },
+              "section_label": "Verse 5",
+              "text": "How suddenly they are ruined,"
+            },
+            {
+              "line_id": "ln.0039",
+              "overlap": {
+                "ratio": 0.33,
+                "risk": "low",
+                "shared": "swept away",
+                "source": "World English Bible",
+                "verse": 19,
+                "words": 2
+              },
+              "section_label": "Verse 5",
+              "text": "swept away and consumed by terrors!"
+            },
+            {
+              "line_id": "ln.0040",
+              "overlap": {
+                "ratio": 0.5,
+                "risk": "low",
+                "shared": "a dream when",
+                "source": "King James Version",
+                "verse": 20,
+                "words": 3
+              },
+              "section_label": "Verse 5",
+              "text": "Like a dream when someone wakes,"
+            },
+            {
+              "line_id": "ln.0041",
+              "overlap": {
+                "ratio": 0.56,
+                "risk": "medium",
+                "shared": "you will despise their image",
+                "source": "American Standard Version",
+                "verse": 20,
+                "words": 5
+              },
+              "section_label": "Verse 5",
+              "text": "Adonai, in your city you will despise their image."
+            },
+            {
+              "line_id": "ln.0042",
+              "overlap": {
+                "ratio": 0.4,
+                "risk": "low",
+                "shared": "my heart",
+                "source": "King James Version",
+                "verse": 13,
+                "words": 2
+              },
+              "section_label": "Verse 6",
+              "text": "When my heart grew bitter"
+            },
+            {
+              "line_id": "ln.0043",
+              "overlap": {
+                "ratio": 0.4,
+                "risk": "low",
+                "shared": "and my",
+                "source": "King James Version",
+                "verse": 26,
+                "words": 2
+              },
+              "section_label": "Verse 6",
+              "text": "and my kidneys were pierced,"
+            },
+            {
+              "line_id": "ln.0044",
+              "overlap": {
+                "ratio": 0.33,
+                "risk": "low",
+                "shared": "i was",
+                "source": "King James Version",
+                "verse": 3,
+                "words": 2
+              },
+              "section_label": "Verse 6",
+              "text": "I was senseless; I didn't understand."
+            },
+            {
+              "line_id": "ln.0045",
+              "overlap": {
+                "ratio": 0.29,
+                "risk": "low",
+                "shared": "i was",
+                "source": "King James Version",
+                "verse": 3,
+                "words": 2
+              },
+              "section_label": "Verse 6",
+              "text": "I was like a beast with you."
+            },
+            {
+              "line_id": "ln.0046",
+              "overlap": {
+                "ratio": 0.33,
+                "risk": "low",
+                "shared": "i am",
+                "source": "King James Version",
+                "verse": 23,
+                "words": 2
+              },
+              "section_label": "Verse 6",
+              "text": "Yet I am always with you;"
+            },
+            {
+              "line_id": "ln.0047",
+              "overlap": {
+                "ratio": 0.5,
+                "risk": "low",
+                "shared": "my right hand",
+                "source": "King James Version",
+                "verse": 23,
+                "words": 3
+              },
+              "section_label": "Verse 6",
+              "text": "you have taken my right hand."
+            },
+            {
+              "line_id": "ln.0048",
+              "overlap": {
+                "ratio": 0.67,
+                "risk": "medium",
+                "shared": "me with your counsel",
+                "source": "King James Version",
+                "verse": 24,
+                "words": 4
+              },
+              "section_label": "Verse 6",
+              "text": "You guided me with your counsel;"
+            },
+            {
+              "line_id": "ln.0049",
+              "overlap": {
+                "ratio": 0.4,
+                "risk": "low",
+                "shared": "me with",
+                "source": "King James Version",
+                "verse": 24,
+                "words": 2
+              },
+              "section_label": "Verse 6",
+              "text": "you received me with glory."
+            },
+            {
+              "line_id": "ln.0050",
+              "overlap": {
+                "ratio": 0.57,
+                "risk": "medium",
+                "shared": "in heaven but you",
+                "source": "King James Version",
+                "verse": 25,
+                "words": 4
+              },
+              "section_label": "Outro",
+              "text": "Who is mine in heaven but you?"
+            },
+            {
+              "line_id": "ln.0051",
+              "overlap": {
+                "ratio": 0.29,
+                "risk": "low",
+                "shared": "i desire",
+                "source": "King James Version",
+                "verse": 25,
+                "words": 2
+              },
+              "section_label": "Outro",
+              "text": "On earth I desire nothing besides you."
+            },
+            {
+              "line_id": "ln.0052",
+              "overlap": {
+                "ratio": 0.83,
+                "risk": "high",
+                "shared": "my flesh and my heart",
+                "source": "King James Version",
+                "verse": 26,
+                "words": 5
+              },
+              "section_label": "Outro",
+              "text": "My flesh and my heart fail;"
+            },
+            {
+              "line_id": "ln.0053",
+              "overlap": {
+                "ratio": 0.43,
+                "risk": "low",
+                "shared": "god is the",
+                "source": "King James Version",
+                "verse": 26,
+                "words": 3
+              },
+              "section_label": "Outro",
+              "text": "God is the rock of my heart,"
+            },
+            {
+              "line_id": "ln.0054",
+              "overlap": {
+                "ratio": 1.0,
+                "risk": "high",
+                "shared": "my portion forever",
+                "source": "World English Bible",
+                "verse": 26,
+                "words": 3
+              },
+              "section_label": "Outro",
+              "text": "my portion forever."
+            },
+            {
+              "line_id": "ln.0055",
+              "overlap": {
+                "ratio": 0.43,
+                "risk": "low",
+                "shared": "far from you",
+                "source": "King James Version",
+                "verse": 27,
+                "words": 3
+              },
+              "section_label": "Outro",
+              "text": "Look, those far from you will perish;"
+            },
+            {
+              "line_id": "ln.0056",
+              "overlap": {
+                "ratio": 0.22,
+                "risk": "low",
+                "shared": "from you",
+                "source": "King James Version",
+                "verse": 27,
+                "words": 2
+              },
+              "section_label": "Outro",
+              "text": "you destroy all who prostitute themselves away from you."
+            },
+            {
+              "line_id": "ln.0057",
+              "overlap": {
+                "ratio": 0.3,
+                "risk": "low",
+                "shared": "is good to",
+                "source": "King James Version",
+                "verse": 1,
+                "words": 3
+              },
+              "section_label": "Outro",
+              "text": "But for me, it is good to be near God."
+            },
+            {
+              "line_id": "ln.0058",
+              "overlap": {
+                "ratio": 0.43,
+                "risk": "low",
+                "shared": "i have made",
+                "source": "American Standard Version",
+                "verse": 28,
+                "words": 3
+              },
+              "section_label": "Outro",
+              "text": "I have made Adonai Yahweh my refuge,"
+            },
+            {
+              "line_id": "ln.0059",
+              "overlap": {
+                "ratio": 0.62,
+                "risk": "medium",
+                "shared": "tell of all your works",
+                "source": "American Standard Version",
+                "verse": 28,
+                "words": 5
+              },
+              "section_label": "Outro",
+              "text": "so I can tell of all your works."
+            }
+          ],
+          "message": "Couldn't generate that. Your lyrics contain copyrighted material. Please change it and try again.",
+          "previous_flag_id": null,
+          "proposals": [
+            {
+              "created_at": "2026-12-08T18:11:30.827381+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0002",
+              "previous_text": "Surely God is good to Israel,",
+              "proposal_id": "prp.0001",
+              "rationale": "Reorders the affirmation to move away from the flagged wording.",
+              "run_id": "cxr.109714214f0c",
+              "status": "accepted",
+              "text": "Yes, to Israel God is good,"
+            },
+            {
+              "created_at": "2026-12-08T18:11:30.827381+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0003",
+              "previous_text": "good to the pure in heart.",
+              "proposal_id": "prp.0002",
+              "rationale": "Retains the parallel affirmation while changing its phrasing.",
+              "run_id": "cxr.109714214f0c",
+              "status": "superseded",
+              "text": "good to those whose hearts are pure."
+            },
+            {
+              "created_at": "2026-12-08T18:11:30.827381+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0004",
+              "previous_text": "But I nearly lost my footing;",
+              "proposal_id": "prp.0003",
+              "rationale": "Restores the image of the speaker’s feet turning aside.",
+              "run_id": "cxr.109714214f0c",
+              "status": "superseded",
+              "text": "But my feet had nearly turned aside;"
+            },
+            {
+              "created_at": "2026-12-08T18:11:30.827381+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0005",
+              "previous_text": "my steps almost slipped away.",
+              "proposal_id": "prp.0004",
+              "rationale": "Recasts the near slip while keeping the image of steps.",
+              "run_id": "cxr.109714214f0c",
+              "status": "superseded",
+              "text": "my steps had come so close to slipping."
+            },
+            {
+              "created_at": "2026-12-08T18:11:30.827381+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0006",
+              "previous_text": "I envied the arrogant",
+              "proposal_id": "prp.0005",
+              "rationale": "Makes the causal connection explicit in fresh wording.",
+              "run_id": "cxr.109714214f0c",
+              "status": "superseded",
+              "text": "For the arrogant stirred my envy"
+            },
+            {
+              "created_at": "2026-12-08T18:11:30.827381+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0007",
+              "previous_text": "when I saw the wicked prosper.",
+              "proposal_id": "prp.0006",
+              "rationale": "Rephrases the sight of the wicked prospering without the flagged sequence.",
+              "run_id": "cxr.109714214f0c",
+              "status": "superseded",
+              "text": "as I beheld the wicked doing well."
+            },
+            {
+              "created_at": "2026-12-08T18:11:30.827381+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0011",
+              "previous_text": "they aren't struck like everyone else.",
+              "proposal_id": "prp.0007",
+              "rationale": "Recasts their escape from the afflictions other people suffer.",
+              "run_id": "cxr.109714214f0c",
+              "status": "accepted",
+              "text": "no blows fall on them as on other people."
+            },
+            {
+              "created_at": "2026-12-08T18:11:30.827381+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0012",
+              "previous_text": "So pride hangs around them like a necklace;",
+              "proposal_id": "prp.0008",
+              "rationale": "Keeps pride as a necklace in a different construction.",
+              "run_id": "cxr.109714214f0c",
+              "status": "superseded",
+              "text": "So they wear their pride as a necklace;"
+            },
+            {
+              "created_at": "2026-12-08T18:11:30.827381+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0013",
+              "previous_text": "violence wraps them like a robe.",
+              "proposal_id": "prp.0009",
+              "rationale": "Preserves the image of violence clothing them.",
+              "run_id": "cxr.109714214f0c",
+              "status": "superseded",
+              "text": "they wear violence as a garment."
+            },
+            {
+              "created_at": "2026-12-08T18:11:30.827381+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0014",
+              "previous_text": "From inward corruption their wrongdoing comes;",
+              "proposal_id": "prp.0010",
+              "rationale": "Rewords the saved reconstructed reading, which the supplied Hebrew text does not itself establish.",
+              "run_id": "cxr.109714214f0c",
+              "status": "accepted",
+              "text": "Their wrongdoing wells up from corruption within;"
+            },
+            {
+              "created_at": "2026-12-08T18:11:30.827381+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0015",
+              "previous_text": "evil thoughts overflow their hearts.",
+              "proposal_id": "prp.0011",
+              "rationale": "Preserves the saved interpretation while changing the sentence’s movement.",
+              "run_id": "cxr.109714214f0c",
+              "status": "superseded",
+              "text": "their hearts spill over with evil thoughts."
+            },
+            {
+              "created_at": "2026-12-08T18:11:30.827381+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0016",
+              "previous_text": "They scoff and speak of crushing others;",
+              "proposal_id": "prp.0012",
+              "rationale": "Names both evil and oppression while avoiding the flagged phrase.",
+              "run_id": "cxr.109714214f0c",
+              "status": "superseded",
+              "text": "They mock; their words are evil and oppressive;"
+            },
+            {
+              "created_at": "2026-12-08T18:11:30.827381+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0017",
+              "previous_text": "from on high they speak with arrogance.",
+              "proposal_id": "prp.0013",
+              "rationale": "Keeps the image of speech from on high and its saved sense of arrogance.",
+              "run_id": "cxr.109714214f0c",
+              "status": "superseded",
+              "text": "lofty and arrogant are their words."
+            },
+            {
+              "created_at": "2026-12-08T18:11:56.135838+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0018",
+              "previous_text": "They set their mouths against heaven;",
+              "proposal_id": "prp.0014",
+              "rationale": "Recasts the image as speech against heaven, following the saved decision.",
+              "run_id": "cxr.926c9c3c5b0a",
+              "status": "superseded",
+              "text": "Their mouths speak out against heaven;"
+            },
+            {
+              "created_at": "2026-12-08T18:11:56.136839+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0019",
+              "previous_text": "their tongues roam across the earth.",
+              "proposal_id": "prp.0015",
+              "rationale": "Retains the image of tongues traversing the earth in a new phrasing.",
+              "run_id": "cxr.926c9c3c5b0a",
+              "status": "superseded",
+              "text": "their tongues go walking through the earth."
+            },
+            {
+              "created_at": "2026-12-08T18:11:56.136839+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0020",
+              "previous_text": "So their people turn to them",
+              "proposal_id": "prp.0016",
+              "rationale": "Rephrases the people’s return toward them without naming the referent.",
+              "run_id": "cxr.926c9c3c5b0a",
+              "status": "accepted",
+              "text": "So their people turn back their way"
+            },
+            {
+              "created_at": "2026-12-08T18:11:56.136839+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0021",
+              "previous_text": "and drink deep from their abundant waters.",
+              "proposal_id": "prp.0017",
+              "rationale": "Recasts the drinking image while retaining the plentiful waters.",
+              "run_id": "cxr.926c9c3c5b0a",
+              "status": "superseded",
+              "text": "and drain the waters of their abundance."
+            },
+            {
+              "created_at": "2026-12-08T18:11:56.136839+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0022",
+              "previous_text": "They say, “How could God know?",
+              "proposal_id": "prp.0018",
+              "rationale": "Keeps the question about God’s knowledge in conversational wording.",
+              "run_id": "cxr.926c9c3c5b0a",
+              "status": "accepted",
+              "text": "They ask, “How would God know?"
+            },
+            {
+              "created_at": "2026-12-08T18:11:56.136839+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0023",
+              "previous_text": "Does Elyon know anything?”",
+              "proposal_id": "prp.0019",
+              "rationale": "Retains Elyon and the question of whether knowledge is with him.",
+              "run_id": "cxr.926c9c3c5b0a",
+              "status": "accepted",
+              "text": "Is knowledge there in Elyon?”"
+            },
+            {
+              "created_at": "2026-12-08T18:11:56.136839+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0025",
+              "previous_text": "always at ease, piling up wealth.",
+              "proposal_id": "prp.0020",
+              "rationale": "Condenses their lasting ease and increasing wealth into a fresh phrase.",
+              "run_id": "cxr.926c9c3c5b0a",
+              "status": "accepted",
+              "text": "ever at ease, their wealth grows."
+            },
+            {
+              "created_at": "2026-12-08T18:11:56.136839+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0026",
+              "previous_text": "Surely I kept my heart clean for nothing,",
+              "proposal_id": "prp.0021",
+              "rationale": "Reorders the complaint while retaining its emphasis and sense of futility.",
+              "run_id": "cxr.926c9c3c5b0a",
+              "status": "superseded",
+              "text": "Indeed, for nothing I kept my heart pure,"
+            },
+            {
+              "created_at": "2026-12-08T18:11:56.136839+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0027",
+              "previous_text": "washed my hands in innocence.",
+              "proposal_id": "prp.0022",
+              "rationale": "Keeps the washing image and innocence while replacing the flagged wording.",
+              "run_id": "cxr.926c9c3c5b0a",
+              "status": "superseded",
+              "text": "and cleansed my palms in innocence."
+            },
+            {
+              "created_at": "2026-12-08T18:11:56.136839+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0028",
+              "previous_text": "I was struck all day long;",
+              "proposal_id": "prp.0023",
+              "rationale": "Recasts the speaker’s being stricken throughout the day.",
+              "run_id": "cxr.926c9c3c5b0a",
+              "status": "accepted",
+              "text": "I bore blows through the whole day;"
+            },
+            {
+              "created_at": "2026-12-08T18:11:56.136839+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0029",
+              "previous_text": "every morning brought correction.",
+              "proposal_id": "prp.0024",
+              "rationale": "Makes the speaker’s correction the subject while retaining its daily recurrence.",
+              "run_id": "cxr.926c9c3c5b0a",
+              "status": "superseded",
+              "text": "my correction came each morning."
+            },
+            {
+              "created_at": "2026-12-08T18:11:56.136839+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0030",
+              "previous_text": "If I had said, “I'll speak this way,”",
+              "proposal_id": "prp.0025",
+              "rationale": "Preserves the conditional speech while avoiding the flagged phrase.",
+              "run_id": "cxr.926c9c3c5b0a",
+              "status": "superseded",
+              "text": "Had I declared, “I’ll speak this way,”"
+            },
+            {
+              "created_at": "2026-12-08T18:11:56.136839+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0031",
+              "previous_text": "I would have betrayed your children's generation.",
+              "proposal_id": "prp.0026",
+              "rationale": "Expresses the conditional betrayal as disloyalty without the flagged wording.",
+              "run_id": "cxr.926c9c3c5b0a",
+              "status": "superseded",
+              "text": "I’d have been false to the generation of your children."
+            },
+            {
+              "created_at": "2026-12-08T18:12:19.232523+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0032",
+              "previous_text": "I tried to understand it all;",
+              "proposal_id": "prp.0027",
+              "rationale": "Recasts the effort to understand without the flagged phrase.",
+              "run_id": "cxr.512f460873ac",
+              "status": "superseded",
+              "text": "I pondered how to make sense of this;"
+            },
+            {
+              "created_at": "2026-12-08T18:12:19.232523+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0034",
+              "previous_text": "until I entered God's sanctuary",
+              "proposal_id": "prp.0028",
+              "rationale": "Rephrases the entrance while keeping the singular holy place required by the saved Greek reading.",
+              "run_id": "cxr.512f460873ac",
+              "status": "superseded",
+              "text": "till into God’s holy place I came"
+            },
+            {
+              "created_at": "2026-12-08T18:12:19.232523+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0035",
+              "previous_text": "and understood the end.",
+              "proposal_id": "prp.0029",
+              "rationale": "Keeps the understanding of the end unqualified, following the saved Greek reading.",
+              "run_id": "cxr.512f460873ac",
+              "status": "superseded",
+              "text": "and came to grasp the end."
+            },
+            {
+              "created_at": "2026-12-08T18:12:19.232523+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0036",
+              "previous_text": "Surely you set them on slippery ground;",
+              "proposal_id": "prp.0030",
+              "rationale": "Retains the emphatic placement on slippery ground in a different word order.",
+              "run_id": "cxr.512f460873ac",
+              "status": "superseded",
+              "text": "Yes, on slick ground you place them;"
+            },
+            {
+              "created_at": "2026-12-08T18:12:19.232523+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0037",
+              "previous_text": "you send them falling to ruin.",
+              "proposal_id": "prp.0031",
+              "rationale": "Keeps their downfall into ruin while changing the movement of the line.",
+              "run_id": "cxr.512f460873ac",
+              "status": "superseded",
+              "text": "you make them tumble into ruin."
+            },
+            {
+              "created_at": "2026-12-08T18:12:19.232523+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0038",
+              "previous_text": "How suddenly they are ruined,",
+              "proposal_id": "prp.0032",
+              "rationale": "Recasts their sudden desolation while preserving the exclamation.",
+              "run_id": "cxr.512f460873ac",
+              "status": "superseded",
+              "text": "How, in a moment, they become a waste,"
+            },
+            {
+              "created_at": "2026-12-08T18:12:19.232523+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0039",
+              "previous_text": "swept away and consumed by terrors!",
+              "proposal_id": "prp.0033",
+              "rationale": "Retains both expressions of destruction and the terrors that cause it.",
+              "run_id": "cxr.512f460873ac",
+              "status": "superseded",
+              "text": "brought to an end, finished by terrors!"
+            },
+            {
+              "created_at": "2026-12-08T18:12:19.232523+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0040",
+              "previous_text": "Like a dream when someone wakes,",
+              "proposal_id": "prp.0034",
+              "rationale": "Keeps the comparison to a dream when someone awakens.",
+              "run_id": "cxr.512f460873ac",
+              "status": "superseded",
+              "text": "As a dream upon waking,"
+            },
+            {
+              "created_at": "2026-12-08T18:12:19.232523+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0041",
+              "previous_text": "Adonai, in your city you will despise their image.",
+              "proposal_id": "prp.0035",
+              "rationale": "Retains Adonai, the divine city, and contempt for their image while avoiding the flagged wording.",
+              "run_id": "cxr.512f460873ac",
+              "status": "superseded",
+              "text": "Adonai, within your city you hold their image in contempt."
+            },
+            {
+              "created_at": "2026-12-08T18:12:19.232523+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0042",
+              "previous_text": "When my heart grew bitter",
+              "proposal_id": "prp.0036",
+              "rationale": "Rephrases the heart’s embitterment while retaining the time relationship.",
+              "run_id": "cxr.512f460873ac",
+              "status": "superseded",
+              "text": "When bitterness filled my heart"
+            },
+            {
+              "created_at": "2026-12-08T18:12:19.232523+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0043",
+              "previous_text": "and my kidneys were pierced,",
+              "proposal_id": "prp.0037",
+              "rationale": "Preserves the bodily image of the kidneys being pierced.",
+              "run_id": "cxr.512f460873ac",
+              "status": "accepted",
+              "text": "and piercing reached my kidneys,"
+            },
+            {
+              "created_at": "2026-12-08T18:12:19.232523+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0044",
+              "previous_text": "I was senseless; I didn't understand.",
+              "proposal_id": "prp.0038",
+              "rationale": "Restates both the speaker’s senselessness and lack of understanding.",
+              "run_id": "cxr.512f460873ac",
+              "status": "superseded",
+              "text": "I was foolish and had no understanding."
+            },
+            {
+              "created_at": "2026-12-08T18:12:19.232523+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0045",
+              "previous_text": "I was like a beast with you.",
+              "proposal_id": "prp.0039",
+              "rationale": "Retains the beast image and its relationship to the one addressed.",
+              "run_id": "cxr.512f460873ac",
+              "status": "superseded",
+              "text": "Toward you I was a brute beast."
+            },
+            {
+              "created_at": "2026-12-08T18:12:42.511864+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0046",
+              "previous_text": "Yet I am always with you;",
+              "proposal_id": "prp.0040",
+              "rationale": "Rephrases the speaker’s continuing presence with God.",
+              "run_id": "cxr.cfb267084a5a",
+              "status": "superseded",
+              "text": "Still, I remain with you always;"
+            },
+            {
+              "created_at": "2026-12-08T18:12:42.511864+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0047",
+              "previous_text": "you have taken my right hand.",
+              "proposal_id": "prp.0041",
+              "rationale": "Retains God’s grasp of the speaker’s right hand in a fresh construction.",
+              "run_id": "cxr.cfb267084a5a",
+              "status": "superseded",
+              "text": "you took hold of my right hand."
+            },
+            {
+              "created_at": "2026-12-08T18:12:42.511864+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0048",
+              "previous_text": "You guided me with your counsel;",
+              "proposal_id": "prp.0042",
+              "rationale": "Reorders counsel and guidance while retaining the saved past tense.",
+              "run_id": "cxr.cfb267084a5a",
+              "status": "superseded",
+              "text": "By your counsel you led me;"
+            },
+            {
+              "created_at": "2026-12-08T18:12:42.511864+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0049",
+              "previous_text": "you received me with glory.",
+              "proposal_id": "prp.0043",
+              "rationale": "Recasts the past reception with glory as directed by the saved Greek reading.",
+              "run_id": "cxr.cfb267084a5a",
+              "status": "superseded",
+              "text": "in glory you welcomed me."
+            },
+            {
+              "created_at": "2026-12-08T18:12:42.511864+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0050",
+              "previous_text": "Who is mine in heaven but you?",
+              "proposal_id": "prp.0044",
+              "rationale": "Retains the implied answer while replacing the flagged wording about heaven.",
+              "run_id": "cxr.cfb267084a5a",
+              "status": "accepted",
+              "text": "Who but you is mine above?"
+            },
+            {
+              "created_at": "2026-12-08T18:12:42.511864+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0051",
+              "previous_text": "On earth I desire nothing besides you.",
+              "proposal_id": "prp.0045",
+              "rationale": "Preserves the speaker’s exclusive desire for God on earth.",
+              "run_id": "cxr.cfb267084a5a",
+              "status": "superseded",
+              "text": "Here on earth, I want nothing apart from you."
+            },
+            {
+              "created_at": "2026-12-08T18:12:42.511864+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0052",
+              "previous_text": "My flesh and my heart fail;",
+              "proposal_id": "prp.0046",
+              "rationale": "Names the failure of both body and heart without the flagged phrase.",
+              "run_id": "cxr.cfb267084a5a",
+              "status": "superseded",
+              "text": "My body fails; so does my heart;"
+            },
+            {
+              "created_at": "2026-12-08T18:12:42.511864+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0053",
+              "previous_text": "God is the rock of my heart,",
+              "proposal_id": "prp.0047",
+              "rationale": "Reorders the affirmation while retaining the required image.",
+              "run_id": "cxr.cfb267084a5a",
+              "status": "superseded",
+              "text": "The rock of my heart is God,"
+            },
+            {
+              "created_at": "2026-12-08T18:12:42.511864+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0054",
+              "previous_text": "my portion forever.",
+              "proposal_id": "prp.0048",
+              "rationale": "Keeps portion and its permanence without the flagged sequence.",
+              "run_id": "cxr.cfb267084a5a",
+              "status": "accepted",
+              "text": "and my portion through all time."
+            },
+            {
+              "created_at": "2026-12-08T18:12:42.511864+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0055",
+              "previous_text": "Look, those far from you will perish;",
+              "proposal_id": "prp.0049",
+              "rationale": "Rephrases the fate of those far from God and restores the causal opening.",
+              "run_id": "cxr.cfb267084a5a",
+              "status": "superseded",
+              "text": "For look, those distant from you will die;"
+            },
+            {
+              "created_at": "2026-12-08T18:12:42.511864+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0056",
+              "previous_text": "you destroy all who prostitute themselves away from you.",
+              "proposal_id": "prp.0050",
+              "rationale": "Retains the sexual metaphor and the destruction of all who depart from God.",
+              "run_id": "cxr.cfb267084a5a",
+              "status": "superseded",
+              "text": "you destroy everyone who whores away from you."
+            },
+            {
+              "created_at": "2026-12-08T18:12:42.511864+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0057",
+              "previous_text": "But for me, it is good to be near God.",
+              "proposal_id": "prp.0051",
+              "rationale": "Reorders the personal affirmation of God’s nearness as good.",
+              "run_id": "cxr.cfb267084a5a",
+              "status": "superseded",
+              "text": "But nearness to God is good for me."
+            },
+            {
+              "created_at": "2026-12-08T18:12:42.511864+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0058",
+              "previous_text": "I have made Adonai Yahweh my refuge,",
+              "proposal_id": "prp.0052",
+              "rationale": "Retains both divine names and the speaker’s choice of refuge.",
+              "run_id": "cxr.cfb267084a5a",
+              "status": "superseded",
+              "text": "Adonai Yahweh I have made my shelter,"
+            },
+            {
+              "created_at": "2026-12-08T18:12:42.511864+00:00",
+              "created_by": "mcp:claude",
+              "line_id": "ln.0059",
+              "previous_text": "so I can tell of all your works.",
+              "proposal_id": "prp.0053",
+              "rationale": "Recasts the intention to tell of all God’s works without the flagged phrase.",
+              "run_id": "cxr.cfb267084a5a",
+              "status": "superseded",
+              "text": "to recount everything you have done."
+            }
+          ],
+          "reported_at": "2026-12-08T17:36:52.551368+00:00",
+          "reported_by": "mcp:claude",
+          "resolution": null,
+          "service": "suno",
+          "status": "open"
+        }
+      ],
+      "omissions": [],
+      "prompt_template_version": "codex-arrangement-v2",
+      "psalm_id": "ps073",
+      "sections": [
+        {
+          "kind": "intro",
+          "label": "Intro",
+          "lines": [
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v001.t001",
+                    "ps073.v001.t002"
+                  ],
+                  "unit_id": "ps073.v001.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0001",
+              "rationale": "",
+              "text": "A psalm of Asaph."
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v001.t003",
+                    "ps073.v001.t004",
+                    "ps073.v001.t005",
+                    "ps073.v001.t006"
+                  ],
+                  "unit_id": "ps073.v001.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0002",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:35:33.279831+00:00",
+                  "created_by": "cli:claude",
+                  "finding": "low: American Standard Version (reproduces) — Restate the affirmation of God’s goodness toward Israel in a different word order.",
+                  "flag_id": "flg.0001",
+                  "note": "The old line was the six-word NIV/NASB95/TLV opening and the Reclaimed Praise title, Codex's line reorders BPW 73A, and the checker's 'nothing but good' turned out to be the title of Jesus Culture's and Mac Powell's 'Nothing But Good'. This keeps Codex's fronted 'To Israel' and renders אַךְ as 'make no mistake', avoiding every asseverative a version or hook already uses (truly, surely, indeed, certainly, for sure, no doubt, how good) and keeping it at line end so the break forms neither 'God is good to' nor MSG's 'God is good— good to'.",
+                  "overlap": {
+                    "ratio": 0.38,
+                    "risk": "low",
+                    "shared": "god is good",
+                    "source": "King James Version",
+                    "verse": 1,
+                    "words": 3
+                  },
+                  "previous_text": "Surely God is good to Israel,",
+                  "proposal_id": "prp.0001",
+                  "proposed_text": "Yes, to Israel God is good,",
+                  "reason": "too_close",
+                  "revision_id": "rev.0003",
+                  "run_id": "cxr.109714214f0c",
+                  "text": "To Israel, God is good, make no mistake,"
+                }
+              ],
+              "text": "To Israel, God is good, make no mistake,"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v001.t004",
+                    "ps073.v001.t007",
+                    "ps073.v001.t008"
+                  ],
+                  "unit_id": "ps073.v001.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "expanded",
+              "line_id": "ln.0003",
+              "rationale": "Repeats “good” for the second half of the parallel.",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:35:36.299215+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line ended in CSB/HCSB/TLV/MEV's exact 'to the pure in heart', and Codex's wording is a six-word NLT/ERV run; 'every pure heart' keeps the plain parallel with Israel (decision 6). After the new ln.0002 the break reads 'make no mistake, good to', so MSG's 'God is good— good to' run is broken and only 'good to' and 'pure heart' are shared.",
+                  "overlap": {
+                    "ratio": 0.4,
+                    "risk": "low",
+                    "shared": "good to",
+                    "source": "King James Version",
+                    "verse": 1,
+                    "words": 2
+                  },
+                  "previous_text": "good to the pure in heart.",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0004",
+                  "run_id": null,
+                  "text": "good to every pure heart."
+                }
+              ],
+              "text": "good to every pure heart."
+            }
+          ],
+          "repeat_of": null,
+          "section_id": "sec.0001"
+        },
+        {
+          "kind": "verse",
+          "label": "Verse 1",
+          "lines": [
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v002.t001",
+                    "ps073.v002.t002",
+                    "ps073.v002.t003",
+                    "ps073.v002.t004"
+                  ],
+                  "unit_id": "ps073.v002.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0004",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:35:39.468373+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line had NCB's 'I nearly lost my' and NLT's 'lost my footing', and Codex's shares 'But my feet had' with NIrV/GW/NOG; this renders the emphatic 'and I' as 'my own' and the turning feet as footing that 'gave way', with no bigram shared with NLT's 'I almost lost my footing'. 'Yet' replaces 'But' so the break no longer gives CEV's 'pure heart. But', and the checker's 'within a breath of falling' was not used because it drops the feet and echoes NLV's 'came close to falling'.",
+                  "overlap": {
+                    "ratio": 0.14,
+                    "risk": "low",
+                    "shared": "my",
+                    "source": "King James Version",
+                    "verse": 2,
+                    "words": 1
+                  },
+                  "previous_text": "But I nearly lost my footing;",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0005",
+                  "run_id": null,
+                  "text": "Yet my own footing almost gave way;"
+                }
+              ],
+              "text": "Yet my own footing almost gave way;"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v002.t005",
+                    "ps073.v002.t006",
+                    "ps073.v002.t007"
+                  ],
+                  "unit_id": "ps073.v002.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0005",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:35:42.730863+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line was NASB/LSB/AMP's 'My steps had almost slipped' without 'had', and the previous 'slid away' tracked TLV's 'My steps nearly slid'. 'Spilled' renders the Hebrew 'poured out' in place of every version's slipped or slid, so only 'my steps' is shared, and the line keeps its rhyme with 'gave way'; the checker's 'like water' was left out because it adds a simile.",
+                  "overlap": {
+                    "ratio": 0.33,
+                    "risk": "low",
+                    "shared": "my steps",
+                    "source": "King James Version",
+                    "verse": 2,
+                    "words": 2
+                  },
+                  "previous_text": "my steps almost slipped away.",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0006",
+                  "run_id": null,
+                  "text": "my steps all but spilled away."
+                }
+              ],
+              "text": "my steps all but spilled away."
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v003.t001",
+                    "ps073.v003.t002",
+                    "ps073.v003.t003"
+                  ],
+                  "unit_id": "ps073.v003.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "compressed",
+              "line_id": "ln.0006",
+              "rationale": "Leaves the causal “for” implicit in the sequence.",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:35:45.942454+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line was the exact 'I envied the arrogant' of NIV/CSB/TLV/BSB, and Codex's reversal still kept NIV's For/envy/arrogant/when-I-saw slots across the couplet. This is the checker's 'boasters made me burn with envy' with 'For' kept for כִּי, and it shares no two-word run with any version, avoiding NCB's 'with envy of the' and the 'jealous of' of GNT/NCV.",
+                  "overlap": {
+                    "ratio": 0.12,
+                    "risk": "low",
+                    "shared": "for",
+                    "source": "King James Version",
+                    "verse": 2,
+                    "words": 1
+                  },
+                  "previous_text": "I envied the arrogant",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0007",
+                  "run_id": null,
+                  "text": "For the boasters made me burn with envy"
+                }
+              ],
+              "text": "For the boasters made me burn with envy"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v003.t004",
+                    "ps073.v003.t005",
+                    "ps073.v003.t006"
+                  ],
+                  "unit_id": "ps073.v003.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0007",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:35:49.225706+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line opened 'when I saw the' (KJV, NIV, ESV, NKJV), and the previous 'when I watched the wicked thrive' kept NIV's 'when I saw' slot. Making the wicked the subject, with 'before my eyes' for 'I saw', breaks the NIV/NASB frame and CJB/NCB/CEB's 'how the wicked prosper'; the checker's 'the wicked's comfort caught my eye' was not used because the possessive 'wicked's' is awkward to sing.",
+                  "overlap": {
+                    "ratio": 0.29,
+                    "risk": "low",
+                    "shared": "the wicked",
+                    "source": "King James Version",
+                    "verse": 3,
+                    "words": 2
+                  },
+                  "previous_text": "when I saw the wicked prosper.",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0008",
+                  "run_id": null,
+                  "text": "as the wicked thrived before my eyes."
+                }
+              ],
+              "text": "as the wicked thrived before my eyes."
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v004.t001",
+                    "ps073.v004.t002",
+                    "ps073.v004.t003",
+                    "ps073.v004.t004"
+                  ],
+                  "unit_id": "ps073.v004.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "expanded",
+              "line_id": "ln.0008",
+              "rationale": "Follows Swete 1896, Greek Psalm 72:4, whose “no release” differs from the Hebrew's disputed pangs or bonds.",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:35:52.325155+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line was NASB/LSB/MEV/AMP's 'For there are no pains in their death' reordered, with only the noun changed. 'Their dying knows no release' keeps Swete's 'no release in their death' (decision 7) and the 'For' of כִּי, and shares only 'For their' with any version.",
+                  "overlap": {
+                    "ratio": 0.17,
+                    "risk": "low",
+                    "shared": "for",
+                    "source": "King James Version",
+                    "verse": 2,
+                    "words": 1
+                  },
+                  "previous_text": "For in their death there is no release;",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0009",
+                  "run_id": null,
+                  "text": "For their dying knows no release,"
+                }
+              ],
+              "text": "For their dying knows no release,"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v004.t005",
+                    "ps073.v004.t006"
+                  ],
+                  "unit_id": "ps073.v004.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "expanded",
+              "line_id": "ln.0009",
+              "rationale": "Follows Swete 1896, Greek Psalm 72:4, whose scourge differs from the Hebrew's difficult phrase about their body or strength.",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:35:55.415088+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "At four syllables the old line was far shorter than its neighbours, packed with consonants and missing the 'and' that links v4; this is the singing checker's line, in the decision's own words ('the strength of their scourge'). The copyright checker's 'their scourge stays strong' was not used because it keeps the short line, and the new line shares no bigram with NKJV's 'their strength is firm'.",
+                  "overlap": {
+                    "ratio": 0.38,
+                    "risk": "low",
+                    "shared": "the strength of",
+                    "source": "King James Version",
+                    "verse": 26,
+                    "words": 3
+                  },
+                  "previous_text": "their scourge holds strong.",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "singability",
+                  "revision_id": "rev.0010",
+                  "run_id": null,
+                  "text": "and the strength of their scourge holds fast."
+                }
+              ],
+              "text": "and the strength of their scourge holds fast."
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v005.t001",
+                    "ps073.v005.t002",
+                    "ps073.v005.t003"
+                  ],
+                  "unit_id": "ps073.v005.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0010",
+              "rationale": "",
+              "text": "They escape the troubles people bear;"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v005.t004",
+                    "ps073.v005.t005",
+                    "ps073.v005.t006",
+                    "ps073.v005.t007"
+                  ],
+                  "unit_id": "ps073.v005.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0011",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:35:58.463018+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line ended on NLT/CEV's 'like everyone else' inside ESV's 'they are not stricken like' frame. This keeps Codex's 'blows' but takes the singing checker's wording, because Codex's 'as on others' is a stilted, translation-like comparison; the only shared run is GNT's 'that others', and 'blows' now echoes ln.0028, which renders the same root נגע.",
+                  "overlap": {
+                    "ratio": 0.14,
+                    "risk": "low",
+                    "shared": "the",
+                    "source": "King James Version",
+                    "verse": 3,
+                    "words": 1
+                  },
+                  "previous_text": "they aren't struck like everyone else.",
+                  "proposal_id": "prp.0007",
+                  "proposed_text": "no blows fall on them as on other people.",
+                  "reason": "too_close",
+                  "revision_id": "rev.0011",
+                  "run_id": "cxr.109714214f0c",
+                  "text": "they're spared the blows that others take."
+                }
+              ],
+              "text": "they're spared the blows that others take."
+            }
+          ],
+          "repeat_of": null,
+          "section_id": "sec.0002"
+        },
+        {
+          "kind": "verse",
+          "label": "Verse 2",
+          "lines": [
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v006.t001",
+                    "ps073.v006.t002",
+                    "ps073.v006.t003"
+                  ],
+                  "unit_id": "ps073.v006.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0012",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:36:01.585257+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line followed NABRE's 'pride adorns them as a necklace', and the previous pseudo-cleft was ICB's 'So they wear pride like a necklace' rearranged, with filler. 'Flaunt a necklace of pride' (checker) keeps pride as a necklace (decision 8) without ESV/NASB's 'pride is their necklace'; the closest wording is VOICE's 'pearls of pride', which shares only 'of pride'.",
+                  "overlap": {
+                    "ratio": 0.14,
+                    "risk": "low",
+                    "shared": "a",
+                    "source": "King James Version",
+                    "verse": 1,
+                    "words": 1
+                  },
+                  "previous_text": "So pride hangs around them like a necklace;",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0012",
+                  "run_id": null,
+                  "text": "So they flaunt a necklace of pride;"
+                }
+              ],
+              "text": "So they flaunt a necklace of pride;"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v006.t004",
+                    "ps073.v006.t005",
+                    "ps073.v006.t006",
+                    "ps073.v006.t007"
+                  ],
+                  "unit_id": "ps073.v006.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0013",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:36:04.766427+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line was CJB's 'violence clothes them like a robe' with TLV's 'wraps', and Codex's was EHV's 'They wear violence' plus 'as a garment'. This keeps violence as a garment with no run of three or more words (NLV's 'like a coat' shares one word), and the checker said it can stay.",
+                  "overlap": {
+                    "ratio": 0.29,
+                    "risk": "low",
+                    "shared": "is the",
+                    "source": "King James Version",
+                    "verse": 26,
+                    "words": 2
+                  },
+                  "previous_text": "violence wraps them like a robe.",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0013",
+                  "run_id": null,
+                  "text": "violence is the coat on their backs."
+                }
+              ],
+              "text": "violence is the coat on their backs."
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v007.t001",
+                    "ps073.v007.t002",
+                    "ps073.v007.t003"
+                  ],
+                  "unit_id": "ps073.v007.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "expanded",
+              "line_id": "ln.0014",
+              "rationale": "Uses the saved reconstructed reading; the supplied Hebrew instead speaks of an eye coming out from fat, and no reconstructed source text is supplied.",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:35:05.643588+00:00",
+                  "created_by": "mcp:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line followed NABRE's 'Out of such blindness comes sin' frame, and Codex keeps decision 9's reconstructed reading in new words with no run of three or more. The checker notes it follows the slots of NETS's 'Their injustice will go forth as though from fat', but decision 9 dictates that content and only 'their' is shared.",
+                  "overlap": {
+                    "ratio": 0.14,
+                    "risk": "low",
+                    "shared": "their",
+                    "source": "King James Version",
+                    "verse": 4,
+                    "words": 1
+                  },
+                  "previous_text": "From inward corruption their wrongdoing comes;",
+                  "proposal_id": "prp.0010",
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0001",
+                  "run_id": "cxr.109714214f0c",
+                  "text": "Their wrongdoing wells up from corruption within;"
+                }
+              ],
+              "text": "Their wrongdoing wells up from corruption within;"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v007.t004",
+                    "ps073.v007.t005",
+                    "ps073.v007.t006"
+                  ],
+                  "unit_id": "ps073.v007.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "expanded",
+              "line_id": "ln.0015",
+              "rationale": "Follows the saved interpretation of evil thoughts, specifying their character beyond the supplied Hebrew's difficult phrase.",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:36:07.843268+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line was CJB's 'evil thoughts overflow from their hearts' without 'from', and the previous line stitched NIV's 'evil imaginations' to GNT's 'hearts pour out evil'. 'Dark designs' renders the imaginations as decision 9's evil thoughts, and 'the heart' follows the Hebrew's bare לֵבָב; the checker's 'out of the heart' was trimmed because that is the stock Matt 15:19 phrase, and EHV/GNT's 'schemes ... hearts' is avoided.",
+                  "overlap": {
+                    "ratio": 0.14,
+                    "risk": "low",
+                    "shared": "heart",
+                    "source": "King James Version",
+                    "verse": 1,
+                    "words": 1
+                  },
+                  "previous_text": "evil thoughts overflow their hearts.",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0014",
+                  "run_id": null,
+                  "text": "and dark designs burst from the heart."
+                }
+              ],
+              "text": "and dark designs burst from the heart."
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v008.t001",
+                    "ps073.v008.t002",
+                    "ps073.v008.t003",
+                    "ps073.v008.t004"
+                  ],
+                  "unit_id": "ps073.v008.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "compressed",
+              "line_id": "ln.0016",
+              "rationale": "Expresses oppression as crushing others while leaving the separate word for malice implicit.",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:36:10.999096+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line opened with the exact 'They scoff and speak' of ESV/NIV/NKJV/NLT and used NLT's 'crush others'; recasting the mockery as 'With a sneer' breaks the 'They [mock] and [speak]' opening every version has, and CEV's 'They sneer and'. 'Grinding people down' renders the oppression with an inclusive term; the checker's 'crushing the weak' was not used because it adds 'the weak' and NLT's verb.",
+                  "overlap": {
+                    "ratio": 0.11,
+                    "risk": "low",
+                    "shared": "a",
+                    "source": "King James Version",
+                    "verse": 1,
+                    "words": 1
+                  },
+                  "previous_text": "They scoff and speak of crushing others;",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0015",
+                  "run_id": null,
+                  "text": "With a sneer they talk of grinding people down;"
+                }
+              ],
+              "text": "With a sneer they talk of grinding people down;"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v008.t005",
+                    "ps073.v008.t006"
+                  ],
+                  "unit_id": "ps073.v008.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "expanded",
+              "line_id": "ln.0017",
+              "rationale": "Makes the arrogance implied by speaking from a height explicit.",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:36:15.247688+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line opened with NABRE/TLV's four-word 'from on high they'; 'hold forth from their lofty heights' renders speaking from on high and its arrogance with no run of three or more words. The checker's 'talk down to the world from above' was not used because it adds 'the world' and keeps the same order (mock, speak, speak from on high), which comes from the Hebrew.",
+                  "overlap": {
+                    "ratio": 0.14,
+                    "risk": "low",
+                    "shared": "their",
+                    "source": "King James Version",
+                    "verse": 4,
+                    "words": 1
+                  },
+                  "previous_text": "from on high they speak with arrogance.",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0016",
+                  "run_id": null,
+                  "text": "they hold forth from their lofty heights."
+                }
+              ],
+              "text": "they hold forth from their lofty heights."
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v009.t001",
+                    "ps073.v009.t002",
+                    "ps073.v009.t003"
+                  ],
+                  "unit_id": "ps073.v009.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "expanded",
+              "line_id": "ln.0018",
+              "rationale": "Reads the mouth's position in heaven as speech against heaven.",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:36:18.272796+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line was a six-word run with CSB/HCSB, NRSV and NJPS. 'Mouth defiance at heaven' keeps the mouth speaking arrogantly against heaven (decision 10) with no run of three or more words, and no checker raised it.",
+                  "overlap": {
+                    "ratio": 0.2,
+                    "risk": "low",
+                    "shared": "at",
+                    "source": "King James Version",
+                    "verse": 3,
+                    "words": 1
+                  },
+                  "previous_text": "They set their mouths against heaven;",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0017",
+                  "run_id": null,
+                  "text": "They mouth defiance at heaven,"
+                }
+              ],
+              "text": "They mouth defiance at heaven,"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v009.t004",
+                    "ps073.v009.t005",
+                    "ps073.v009.t006"
+                  ],
+                  "unit_id": "ps073.v009.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0019",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:36:21.329381+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line was CSB's 'their tongues strut across the earth' with NABRE/CEB's 'roam'. This keeps the tongue ranging over the whole earth and the heaven/earth pairing with ln.0018, and its only three-word overlap is the stock 'and there is'.",
+                  "overlap": {
+                    "ratio": 0.22,
+                    "risk": "low",
+                    "shared": "on earth",
+                    "source": "World English Bible",
+                    "verse": 25,
+                    "words": 2
+                  },
+                  "previous_text": "their tongues roam across the earth.",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0018",
+                  "run_id": null,
+                  "text": "and there's nowhere on earth their tongues won't go."
+                }
+              ],
+              "text": "and there's nowhere on earth their tongues won't go."
+            }
+          ],
+          "repeat_of": null,
+          "section_id": "sec.0003"
+        },
+        {
+          "kind": "verse",
+          "label": "Verse 3",
+          "lines": [
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v010.t001",
+                    "ps073.v010.t002",
+                    "ps073.v010.t003",
+                    "ps073.v010.t004"
+                  ],
+                  "unit_id": "ps073.v010.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "expanded",
+              "line_id": "ln.0020",
+              "rationale": "Interprets the obscure people's direction as toward the wicked and uses the turning verb represented in the supplied token evidence.",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:36:26.305335+00:00",
+                  "created_by": "cli:claude",
+                  "finding": "medium: World English Bible (adapts) — Reword the people’s turning back toward them, retaining the passage’s ambiguous reference.",
+                  "flag_id": "flg.0001",
+                  "note": "The old line was NCV/ICB/EXB v10a word for word, and the previous 'So their people come back to their side' still opened like NCV. 'No wonder' renders 'therefore' and 'come round to their side' keeps the people turning toward the wicked (decision 11); it avoids CEB's 'That's why people keep going back' and the checker's 'flock', which changes the turning verb.",
+                  "overlap": {
+                    "ratio": 0.22,
+                    "risk": "low",
+                    "shared": "their people",
+                    "source": "World English Bible",
+                    "verse": 10,
+                    "words": 2
+                  },
+                  "previous_text": "So their people turn to them",
+                  "proposal_id": "prp.0016",
+                  "proposed_text": "So their people turn back their way",
+                  "reason": "too_close",
+                  "revision_id": "rev.0019",
+                  "run_id": "cxr.926c9c3c5b0a",
+                  "text": "No wonder their people come round to their side"
+                }
+              ],
+              "text": "No wonder their people come round to their side"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v010.t005",
+                    "ps073.v010.t006",
+                    "ps073.v010.t007",
+                    "ps073.v010.t008"
+                  ],
+                  "unit_id": "ps073.v010.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "expanded",
+              "line_id": "ln.0021",
+              "rationale": "Interprets the difficult draining of water as the people's drinking from the wicked's abundance.",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:36:29.495618+00:00",
+                  "created_by": "cli:claude",
+                  "finding": "medium: World English Bible (adapts) — Recast the image of plentiful water being consumed.",
+                  "flag_id": "flg.0001",
+                  "note": "The old line followed NABRE's 'and drink deeply of their' with NIV/NASB's abundant waters; this keeps the drinking (decision 11) and the draining of full waters, with no run of three or more words. The checker's 'gulp ... to the last drop' was not used because it adds words, and the turn-then-drink order is the Hebrew's own.",
+                  "overlap": {
+                    "ratio": 0.17,
+                    "risk": "low",
+                    "shared": "their",
+                    "source": "King James Version",
+                    "verse": 4,
+                    "words": 1
+                  },
+                  "previous_text": "and drink deep from their abundant waters.",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0020",
+                  "run_id": null,
+                  "text": "and drink their brimming waters dry."
+                }
+              ],
+              "text": "and drink their brimming waters dry."
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v011.t001",
+                    "ps073.v011.t002",
+                    "ps073.v011.t003",
+                    "ps073.v011.t004"
+                  ],
+                  "unit_id": "ps073.v011.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0022",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:36:32.650392+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line was a six-word run with NJPS, and Codex's was NIV's exact question; 'How is God to know' breaks the modal frame. The only shared run is the stock 'They say, How' that KJV and most versions have.",
+                  "overlap": {
+                    "ratio": 0.43,
+                    "risk": "low",
+                    "shared": "they say how",
+                    "source": "King James Version",
+                    "verse": 11,
+                    "words": 3
+                  },
+                  "previous_text": "They say, “How could God know?",
+                  "proposal_id": "prp.0018",
+                  "proposed_text": "They ask, “How would God know?",
+                  "reason": "too_close",
+                  "revision_id": "rev.0021",
+                  "run_id": "cxr.926c9c3c5b0a",
+                  "text": "They say, “How is God to know?"
+                }
+              ],
+              "text": "They say, “How is God to know?"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v011.t005",
+                    "ps073.v011.t006",
+                    "ps073.v011.t007"
+                  ],
+                  "unit_id": "ps073.v011.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "expanded",
+              "line_id": "ln.0023",
+              "rationale": "Expresses the question about knowledge in Elyon as direct conversational speech.",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:36:35.593192+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line was NOG's exact question. This keeps Codex's yes/no shape and Elyon in plain word order, clear of TLV's 'does Elyon have knowledge' and the ESV/KJV 'knowledge in the Most High', with no run of three or more words; no checker raised it.",
+                  "overlap": {
+                    "ratio": 0.2,
+                    "risk": "low",
+                    "shared": "is",
+                    "source": "King James Version",
+                    "verse": 1,
+                    "words": 1
+                  },
+                  "previous_text": "Does Elyon know anything?”",
+                  "proposal_id": "prp.0019",
+                  "proposed_text": "Is knowledge there in Elyon?”",
+                  "reason": "too_close",
+                  "revision_id": "rev.0022",
+                  "run_id": "cxr.926c9c3c5b0a",
+                  "text": "Is anything known to Elyon?”"
+                }
+              ],
+              "text": "Is anything known to Elyon?”"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v012.t001",
+                    "ps073.v012.t002",
+                    "ps073.v012.t003"
+                  ],
+                  "unit_id": "ps073.v012.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0024",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:36:38.548525+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line followed CSB's 'Look at them—the wicked!' and CEB/NLT's 'Look at these wicked'. 'There go the wicked' (checker) points them out in words no version uses, avoiding ESV/NASB's 'These are the wicked' and NRSV's 'Such are the wicked'; 'Look' for הִנֵּה stays at ln.0055.",
+                  "overlap": {
+                    "ratio": 0.5,
+                    "risk": "low",
+                    "shared": "the wicked",
+                    "source": "King James Version",
+                    "verse": 3,
+                    "words": 2
+                  },
+                  "previous_text": "Look at the wicked:",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0023",
+                  "run_id": null,
+                  "text": "There go the wicked:"
+                }
+              ],
+              "text": "There go the wicked:"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v012.t004",
+                    "ps073.v012.t005",
+                    "ps073.v012.t006",
+                    "ps073.v012.t007"
+                  ],
+                  "unit_id": "ps073.v012.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0025",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:36:41.614511+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line paired 'always at ease' (ESV/NRSV/NASB/CSB) with CEB's 'piling up the wealth'. This renders lasting ease and growing wealth in words that neither any version nor the Psalter Project uses, and the checker said it can stay.",
+                  "overlap": {
+                    "ratio": 0.2,
+                    "risk": "low",
+                    "shared": "their",
+                    "source": "King James Version",
+                    "verse": 4,
+                    "words": 1
+                  },
+                  "previous_text": "always at ease, piling up wealth.",
+                  "proposal_id": "prp.0020",
+                  "proposed_text": "ever at ease, their wealth grows.",
+                  "reason": "too_close",
+                  "revision_id": "rev.0024",
+                  "run_id": "cxr.926c9c3c5b0a",
+                  "text": "forever untroubled, their fortunes swell."
+                }
+              ],
+              "text": "forever untroubled, their fortunes swell."
+            }
+          ],
+          "repeat_of": null,
+          "section_id": "sec.0004"
+        },
+        {
+          "kind": "verse",
+          "label": "Verse 4",
+          "lines": [
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v013.t001",
+                    "ps073.v013.t002",
+                    "ps073.v013.t003",
+                    "ps073.v013.t004"
+                  ],
+                  "unit_id": "ps073.v013.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0026",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:36:44.729001+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line had ESV/RSV's 'I kept my heart clean', and the previous line was NIV with each slot swapped. 'My spotless heart won me nothing' turns the futile purity into a result, keeps 'Surely' for אַךְ (which the checker's version dropped), and shares no two-word run with any version, avoiding 'kept my heart' and ERV's 'gain nothing'.",
+                  "overlap": {
+                    "ratio": 0.14,
+                    "risk": "low",
+                    "shared": "heart",
+                    "source": "King James Version",
+                    "verse": 1,
+                    "words": 1
+                  },
+                  "previous_text": "Surely I kept my heart clean for nothing,",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0025",
+                  "run_id": null,
+                  "text": "Surely my spotless heart won me nothing;"
+                }
+              ],
+              "text": "Surely my spotless heart won me nothing;"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v013.t005",
+                    "ps073.v013.t006",
+                    "ps073.v013.t007"
+                  ],
+                  "unit_id": "ps073.v013.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0027",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:36:47.658681+00:00",
+                  "created_by": "cli:claude",
+                  "finding": "medium: World English Bible (reproduces) — Recast the image of washing one’s hands to declare innocence.",
+                  "flag_id": "flg.0001",
+                  "note": "The old line was the stock 'washed my hands in innocence', and the previous 'bathed my palms in blamelessness' was hard to sing and tracked NIV. This keeps the literal palms and 'clean' for בְּנִקָּיוֹן (cleanness), linked to ln.0026 by 'nothing', and the checker's 'scrubbing' became 'washing' because VOICE has 'scrubbed my heart to keep it clean ... Nothing'.",
+                  "overlap": {
+                    "ratio": 0.14,
+                    "risk": "low",
+                    "shared": "of",
+                    "source": "King James Version",
+                    "verse": 1,
+                    "words": 1
+                  },
+                  "previous_text": "washed my hands in innocence.",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0026",
+                  "run_id": null,
+                  "text": "nothing came of washing my palms clean."
+                }
+              ],
+              "text": "nothing came of washing my palms clean."
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v014.t001",
+                    "ps073.v014.t002",
+                    "ps073.v014.t003",
+                    "ps073.v014.t004"
+                  ],
+                  "unit_id": "ps073.v014.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0028",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:36:50.723501+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line was NASB's 'stricken all day long' clause, and the previous 'I was struck the whole day through' followed the Psalter Project's struck-then-rebuked couplet. The checker's line keeps Codex's blows and whole day, echoes ln.0011's blows (the same root), avoids the 'all day long' of every version and shares no run of three or more words.",
+                  "overlap": {
+                    "ratio": 0.11,
+                    "risk": "low",
+                    "shared": "me",
+                    "source": "King James Version",
+                    "verse": 2,
+                    "words": 1
+                  },
+                  "previous_text": "I was struck all day long;",
+                  "proposal_id": "prp.0023",
+                  "proposed_text": "I bore blows through the whole day;",
+                  "reason": "too_close",
+                  "revision_id": "rev.0027",
+                  "run_id": "cxr.926c9c3c5b0a",
+                  "text": "The blows fell on me the whole day through;"
+                }
+              ],
+              "text": "The blows fell on me the whole day through;"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v014.t005",
+                    "ps073.v014.t006"
+                  ],
+                  "unit_id": "ps073.v014.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "expanded",
+              "line_id": "ln.0029",
+              "rationale": "Supplies “brought” and makes morning the subject of the correction.",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:36:53.642874+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line used the 'every morning brings' frame of NIV/NLT/NJPS. This has each morning meeting the speaker with rebuke, keeping 'my rebuke' and the plural mornings with no run of three or more words, and the checker said it can stay.",
+                  "overlap": {
+                    "ratio": 0.33,
+                    "risk": "low",
+                    "shared": "me with",
+                    "source": "King James Version",
+                    "verse": 24,
+                    "words": 2
+                  },
+                  "previous_text": "every morning brought correction.",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0028",
+                  "run_id": null,
+                  "text": "each sunrise met me with rebuke."
+                }
+              ],
+              "text": "each sunrise met me with rebuke."
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v015.t001",
+                    "ps073.v015.t002",
+                    "ps073.v015.t003",
+                    "ps073.v015.t004"
+                  ],
+                  "unit_id": "ps073.v015.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0030",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:36:56.742961+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line was an eight-word NASB 2020 run, and the previous 'Let me tell it so' used an archaic 'so'. 'In these words' keeps the cohortative and points back to the unquoted complaint (decision 12); no version has 'these words' (CSB and NJPS have 'say these things'), and it avoids the 'this way'/'like that' runs across the break.",
+                  "overlap": {
+                    "ratio": 0.1,
+                    "risk": "low",
+                    "shared": "me",
+                    "source": "King James Version",
+                    "verse": 2,
+                    "words": 1
+                  },
+                  "previous_text": "If I had said, “I'll speak this way,”",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0029",
+                  "run_id": null,
+                  "text": "Suppose I'd said, “Let me tell it in these words,”"
+                }
+              ],
+              "text": "Suppose I'd said, “Let me tell it in these words,”"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v015.t005",
+                    "ps073.v015.t006",
+                    "ps073.v015.t007",
+                    "ps073.v015.t008"
+                  ],
+                  "unit_id": "ps073.v015.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "compressed",
+              "line_id": "ln.0031",
+              "rationale": "Leaves the attention marker implicit.",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:37:00.100231+00:00",
+                  "created_by": "cli:claude",
+                  "finding": "medium: World English Bible (adapts) — Express that speaking this way would have been disloyal to the generation of God’s children.",
+                  "flag_id": "flg.0001",
+                  "note": "The old line had NIV/CSB's 'I would have betrayed your' and LEB's 'your children's generation', and the previous 15-syllable appositive matched Brenton and the Psalter Project's 'your children, of a generation'. 'Sold out' (copyright checker) with 'every child of yours' (singing checker) renders the whole generation of God's children in nine syllables, and the only shared run is the stock 'I would have'.",
+                  "overlap": {
+                    "ratio": 0.12,
+                    "risk": "low",
+                    "shared": "of",
+                    "source": "King James Version",
+                    "verse": 1,
+                    "words": 1
+                  },
+                  "previous_text": "I would have betrayed your children's generation.",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0030",
+                  "run_id": null,
+                  "text": "I'd have sold out every child of yours."
+                }
+              ],
+              "text": "I'd have sold out every child of yours."
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v016.t001",
+                    "ps073.v016.t002",
+                    "ps073.v016.t003"
+                  ],
+                  "unit_id": "ps073.v016.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0032",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:37:03.194428+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line was NIrV word for word and contained NIV/CSB's 'I tried to understand'. 'Set my mind to fathom this' renders 'I thought to know this' with no version run (NJPS has 'applied myself to understand'); the checker's concern about vv16-17 was at the next break, which is now changed.",
+                  "overlap": {
+                    "ratio": 0.14,
+                    "risk": "low",
+                    "shared": "to",
+                    "source": "King James Version",
+                    "verse": 1,
+                    "words": 1
+                  },
+                  "previous_text": "I tried to understand it all;",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0031",
+                  "run_id": null,
+                  "text": "I set my mind to fathom this;"
+                }
+              ],
+              "text": "I set my mind to fathom this;"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v016.t004",
+                    "ps073.v016.t005",
+                    "ps073.v016.t006"
+                  ],
+                  "unit_id": "ps073.v016.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0033",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:37:06.253376+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line was MEV/TLV/LEB's 'it was troublesome in my eyes' with one word swapped, and the previous 'looked like trouble' is an idiom for menace (fidelity checker). 'Misery' renders עָמָל as the pain KJV calls 'too painful', with 'to my eyes' fronted; both checker suggestions were not used because 'looked like toil' and 'seemed hard labor' track CEB's 'it just seemed like hard work' and ESV/NRSV's 'seemed to me a wearisome task'.",
+                  "overlap": {
+                    "ratio": 0.33,
+                    "risk": "low",
+                    "shared": "it was",
+                    "source": "King James Version",
+                    "verse": 16,
+                    "words": 2
+                  },
+                  "previous_text": "it was a burden in my eyes,",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0032",
+                  "run_id": null,
+                  "text": "to my eyes it was misery,"
+                }
+              ],
+              "text": "to my eyes it was misery,"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v017.t001",
+                    "ps073.v017.t002",
+                    "ps073.v017.t003",
+                    "ps073.v017.t004",
+                    "ps073.v017.t005"
+                  ],
+                  "unit_id": "ps073.v017.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "expanded",
+              "line_id": "ln.0034",
+              "rationale": "Follows the singular sanctuary in Swete 1896, Greek Psalm 72:17; the Hebrew sanctuary form is plural.",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:37:09.445505+00:00",
+                  "created_by": "cli:claude",
+                  "finding": "medium: World English Bible (reproduces) — Rephrase the entrance into God’s holy place while retaining the contrast with the preceding confusion.",
+                  "flag_id": "flg.0001",
+                  "note": "The old line was the exact clause of CSB/HCSB/WEB, and the previous one swapped only the verb. With Swete's singular sanctuary (decision 13) as subject, only 'God's sanctuary' is shared and the break no longer forms LEB/MEV's 'my eyes until I'; 'drew me in' still has the speaker entering, but makes the sanctuary the agent.",
+                  "overlap": {
+                    "ratio": 0.17,
+                    "risk": "low",
+                    "shared": "me",
+                    "source": "King James Version",
+                    "verse": 2,
+                    "words": 1
+                  },
+                  "previous_text": "until I entered God's sanctuary",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0033",
+                  "run_id": null,
+                  "text": "till God's sanctuary drew me in,"
+                }
+              ],
+              "text": "till God's sanctuary drew me in,"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v017.t006",
+                    "ps073.v017.t007"
+                  ],
+                  "unit_id": "ps073.v017.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "compressed",
+              "line_id": "ln.0035",
+              "rationale": "Follows the unqualified last things in Swete 1896, Greek Psalm 72:17, omitting the Hebrew possessive “their.”",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:37:12.548713+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line was one word off the 'Then I understood their end' of NKJV/MEV/EHV and made a seven-word CEB run with ln.0034. Following the fidelity checker, 'grasped' brings back the understanding (אָבִינָה, Swete συνῶ) that 'saw' had lost, while avoiding NKJV's 'understood their end', and 'the end of things' keeps Swete's unqualified end; CJB's 'and grasped what their destiny' shares no two-word run.",
+                  "overlap": {
+                    "ratio": 0.29,
+                    "risk": "low",
+                    "shared": "and i",
+                    "source": "King James Version",
+                    "verse": 21,
+                    "words": 2
+                  },
+                  "previous_text": "and understood the end.",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0034",
+                  "run_id": null,
+                  "text": "and I grasped the end of things."
+                }
+              ],
+              "text": "and I grasped the end of things."
+            }
+          ],
+          "repeat_of": null,
+          "section_id": "sec.0005"
+        },
+        {
+          "kind": "verse",
+          "label": "Verse 5",
+          "lines": [
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v018.t001",
+                    "ps073.v018.t002",
+                    "ps073.v018.t003",
+                    "ps073.v018.t004"
+                  ],
+                  "unit_id": "ps073.v018.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0036",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:37:15.548788+00:00",
+                  "created_by": "cli:claude",
+                  "finding": "medium: World English Bible (adapts) — Describe God placing them where their footing is treacherous using a different sentence shape.",
+                  "flag_id": "flg.0001",
+                  "note": "The old line was NIV v18a with one word changed, and the previous 'Yes, you set them where...' kept the 'you set them' slot of ESV's 'Truly you set them'. Making the ground the subject (checker) keeps the slippery places (decision 14) without the 'slippery ground' of NIV/NASB or any 'you set/put them' opening, and shares no two-word run.",
+                  "overlap": {
+                    "ratio": 0.12,
+                    "risk": "low",
+                    "shared": "is",
+                    "source": "King James Version",
+                    "verse": 1,
+                    "words": 1
+                  },
+                  "previous_text": "Surely you set them on slippery ground;",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0035",
+                  "run_id": null,
+                  "text": "Yes, the ground you give them is slippery,"
+                }
+              ],
+              "text": "Yes, the ground you give them is slippery,"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v018.t005",
+                    "ps073.v018.t006"
+                  ],
+                  "unit_id": "ps073.v018.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0037",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:37:18.540532+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line used the 'you make them fall to ruin' frame of ESV/NRSV; 'topple' keeps the downfall God causes and 'wreckage' the plural ruins, with no run of three or more words. The checker's 'bring them crashing down in ruin' was not used because NET has 'you bring them down to ruin'.",
+                  "overlap": {
+                    "ratio": 0.17,
+                    "risk": "low",
+                    "shared": "them",
+                    "source": "King James Version",
+                    "verse": 6,
+                    "words": 1
+                  },
+                  "previous_text": "you send them falling to ruin.",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0036",
+                  "run_id": null,
+                  "text": "and you topple them into wreckage."
+                }
+              ],
+              "text": "and you topple them into wreckage."
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v019.t001",
+                    "ps073.v019.t002",
+                    "ps073.v019.t003",
+                    "ps073.v019.t004"
+                  ],
+                  "unit_id": "ps073.v019.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0038",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:37:21.694452+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line shared 'How suddenly they are' with NABRE/BSB/CSB, and the previous 'How fast they turn to wasteland' tracked CSB's 'How suddenly they become a desolation'. 'All at once' renders 'in a moment' and the exclamation keeps אֵיךְ; the checker's 'In a flash' was not used because VOICE has 'a flash of terror ... desolation'.",
+                  "overlap": {
+                    "ratio": 0.14,
+                    "risk": "low",
+                    "shared": "a",
+                    "source": "King James Version",
+                    "verse": 1,
+                    "words": 1
+                  },
+                  "previous_text": "How suddenly they are ruined,",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0037",
+                  "run_id": null,
+                  "text": "All at once they're left a wasteland!"
+                }
+              ],
+              "text": "All at once they're left a wasteland!"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v019.t005",
+                    "ps073.v019.t006",
+                    "ps073.v019.t007",
+                    "ps073.v019.t008"
+                  ],
+                  "unit_id": "ps073.v019.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0039",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:37:24.958443+00:00",
+                  "created_by": "cli:claude",
+                  "finding": "low: World English Bible (adapts) — Recast the image of sudden destruction by terrors.",
+                  "flag_id": "flg.0001",
+                  "note": "The old line fused the 'swept away by terrors' of NIV/CSB/NLT with NKJV's 'consumed with terrors', and the previous line mirrored CSB's 'They come to an end'. The checker's line keeps both verbs (gone, through) and the terrors (decision 14) in present tense for judgment, avoids 'by terrors', and shares only 'take them' with NIrV.",
+                  "overlap": {
+                    "ratio": 0.14,
+                    "risk": "low",
+                    "shared": "gone",
+                    "source": "King James Version",
+                    "verse": 2,
+                    "words": 1
+                  },
+                  "previous_text": "swept away and consumed by terrors!",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0038",
+                  "run_id": null,
+                  "text": "Terrors take them; they're gone, they're through."
+                }
+              ],
+              "text": "Terrors take them; they're gone, they're through."
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v020.t001",
+                    "ps073.v020.t002"
+                  ],
+                  "unit_id": "ps073.v020.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0040",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:37:28.171191+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line was EHV's clause, and the previous one kept the 'Like a dream when' of ESV/NETS. The checker's line shares no two-word run with any version, and 'dissolve' states what the simile implies, as GNT's 'goes away' and CEB's 'departs' do.",
+                  "overlap": {
+                    "ratio": 0.17,
+                    "risk": "low",
+                    "shared": "as",
+                    "source": "King James Version",
+                    "verse": 1,
+                    "words": 1
+                  },
+                  "previous_text": "Like a dream when someone wakes,",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0039",
+                  "run_id": null,
+                  "text": "As dreams dissolve when sleepers wake,"
+                }
+              ],
+              "text": "As dreams dissolve when sleepers wake,"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v020.t003",
+                    "ps073.v020.t004",
+                    "ps073.v020.t005",
+                    "ps073.v020.t006"
+                  ],
+                  "unit_id": "ps073.v020.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "expanded",
+              "line_id": "ln.0041",
+              "rationale": "Follows “in your city” in Swete 1896, Greek Psalm 72:20, where the Hebrew is commonly read as “when you awake.”",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:37:31.664187+00:00",
+                  "created_by": "cli:claude",
+                  "finding": "low: American Standard Version (echoes) — Use different wording for God’s rejection of their image while preserving the reference to the city.",
+                  "flag_id": "flg.0001",
+                  "note": "The old line ended on the 'you will despise their image' of CSB/NASB/ISV, and Codex's 16-syllable line kept NETS's order of Lord, city, despise, image. Putting the city first and making 'their image' the subject of 'meets your scorn' leaves only Swete's required 'in your city' (decision 15) shared with NETS/Brenton, in 12 syllables and present tense for judgment.",
+                  "overlap": {
+                    "ratio": 0.22,
+                    "risk": "low",
+                    "shared": "their image",
+                    "source": "King James Version",
+                    "verse": 20,
+                    "words": 2
+                  },
+                  "previous_text": "Adonai, in your city you will despise their image.",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0040",
+                  "run_id": null,
+                  "text": "in your city, Adonai, their image meets your scorn."
+                }
+              ],
+              "text": "in your city, Adonai, their image meets your scorn."
+            }
+          ],
+          "repeat_of": null,
+          "section_id": "sec.0006"
+        },
+        {
+          "kind": "verse",
+          "label": "Verse 6",
+          "lines": [
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v021.t001",
+                    "ps073.v021.t002",
+                    "ps073.v021.t003"
+                  ],
+                  "unit_id": "ps073.v021.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0042",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:37:35.033913+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line was CEB/NASB's 'When my heart was bitter/embittered' with one word changed; this keeps the embittered heart (decision 16), avoids GW's 'filled with bitterness' and VOICE's 'overflowed', and shares only the stock 'in my heart'. Lamb's 'When I was bitter' shares no two-word run.",
+                  "overlap": {
+                    "ratio": 0.5,
+                    "risk": "low",
+                    "shared": "in my heart",
+                    "source": "American Standard Version",
+                    "verse": 21,
+                    "words": 3
+                  },
+                  "previous_text": "When my heart grew bitter",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0041",
+                  "run_id": null,
+                  "text": "As bitterness rose in my heart"
+                }
+              ],
+              "text": "As bitterness rose in my heart"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v021.t004",
+                    "ps073.v021.t005"
+                  ],
+                  "unit_id": "ps073.v021.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0043",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:37:38.422077+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line shared 'and my kidneys were' with NETS, and Codex's 'piercing reached my kidneys' used 'piercing' as a bare noun, which today reads as a body piercing. This is the singing checker's participle, keeping the kidneys as inner pain (decision 16); no version has 'piercing' or 'through my kidneys' (NET 'sharp pain', LEB 'stabbed in my kidneys').",
+                  "overlap": {
+                    "ratio": 0.14,
+                    "risk": "low",
+                    "shared": "my",
+                    "source": "King James Version",
+                    "verse": 2,
+                    "words": 1
+                  },
+                  "previous_text": "and my kidneys were pierced,",
+                  "proposal_id": "prp.0037",
+                  "proposed_text": "and piercing reached my kidneys,",
+                  "reason": "too_close",
+                  "revision_id": "rev.0042",
+                  "run_id": "cxr.512f460873ac",
+                  "text": "and pain went piercing through my kidneys,"
+                }
+              ],
+              "text": "and pain went piercing through my kidneys,"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v022.t001",
+                    "ps073.v022.t002",
+                    "ps073.v022.t003",
+                    "ps073.v022.t004"
+                  ],
+                  "unit_id": "ps073.v022.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0044",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:37:41.817934+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line joined NIV/NASB95's 'I was senseless' to CSB's 'didn't understand', and the previous 'I was witless; I failed to understand' kept the 'I was X; I could not Y' doublet of CJB/NABRE. Dropping 'I was' breaks it while keeping both ideas and the understand/hand rhyme with ln.0047; the checker's 'slow to understand' was not used because the Hebrew says the speaker did not know, not that the speaker was slow.",
+                  "overlap": {
+                    "ratio": 0.4,
+                    "risk": "low",
+                    "shared": "to understand",
+                    "source": "World English Bible",
+                    "verse": 16,
+                    "words": 2
+                  },
+                  "previous_text": "I was senseless; I didn't understand.",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0043",
+                  "run_id": null,
+                  "text": "witless, I failed to understand;"
+                }
+              ],
+              "text": "witless, I failed to understand;"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v022.t005",
+                    "ps073.v022.t006",
+                    "ps073.v022.t007"
+                  ],
+                  "unit_id": "ps073.v022.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0045",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:37:45.125691+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line was the 'I was like a beast' of ESV/NKJV/NASB95 with CJB's 'with you'; 'turned into' (Swete 'became') avoids those, and 'beside you' is now repeated at the start of ln.0046 to carry the Hebrew's repeated עִמָּךְ. The fidelity checker's 'With you, I turned into a beast' was not used because LEB has 'With you I was like the beasts', and 'a beast with you' is in LSV/CJB.",
+                  "overlap": {
+                    "ratio": 0.29,
+                    "risk": "low",
+                    "shared": "a beast",
+                    "source": "King James Version",
+                    "verse": 22,
+                    "words": 2
+                  },
+                  "previous_text": "I was like a beast with you.",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0044",
+                  "run_id": null,
+                  "text": "I turned into a beast beside you."
+                }
+              ],
+              "text": "I turned into a beast beside you."
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v023.t001",
+                    "ps073.v023.t002",
+                    "ps073.v023.t003"
+                  ],
+                  "unit_id": "ps073.v023.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0046",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:37:48.388744+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line was the NIV/CSB/NABRE clause and a sung refrain, and the previous 'And all the while I'm with you' read as a time clause and ran into ln.0047 as NASB's 'with you; you have'. This repeats ln.0045's 'beside you' as the Hebrew repeats 'with you' and renders 'continually' as 'is where I stay', avoiding 'I am with you' (title 'Yet Constantly I Am with You'), the checker's 'never far' (title 'Never Far') and 'all the while'; GNT's 'I always stay close to you' shares only 'stay'.",
+                  "overlap": {
+                    "ratio": 0.29,
+                    "risk": "low",
+                    "shared": "beside you",
+                    "source": "King James Version",
+                    "verse": 25,
+                    "words": 2
+                  },
+                  "previous_text": "Yet I am always with you;",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0045",
+                  "run_id": null,
+                  "text": "Yet beside you is where I stay;"
+                }
+              ],
+              "text": "Yet beside you is where I stay;"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v023.t004",
+                    "ps073.v023.t005",
+                    "ps073.v023.t006"
+                  ],
+                  "unit_id": "ps073.v023.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0047",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:37:51.626044+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line was NASB/LSB/AMP's 'You have taken hold of my right hand' without 'hold of'; this keeps the grasp and the understand/hand rhyme and shares only 'my right hand'. The checker's cross-break runs are fixed in ln.0046 and ln.0048 instead, so 'my right hand is held in your grip' was not needed and the rhyme stays.",
+                  "overlap": {
+                    "ratio": 0.38,
+                    "risk": "low",
+                    "shared": "my right hand",
+                    "source": "King James Version",
+                    "verse": 23,
+                    "words": 3
+                  },
+                  "previous_text": "you have taken my right hand.",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0046",
+                  "run_id": null,
+                  "text": "you've closed your grip around my right hand."
+                }
+              ],
+              "text": "you've closed your grip around my right hand."
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v024.t001",
+                    "ps073.v024.t002"
+                  ],
+                  "unit_id": "ps073.v024.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "reordered",
+              "line_id": "ln.0048",
+              "rationale": "Follows the past-tense guidance of Swete 1896, Greek Psalm 72:24, rather than the Hebrew's commonly rendered future.",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:37:54.848307+00:00",
+                  "created_by": "cli:claude",
+                  "finding": "medium: World English Bible (adapts) — Describe God directing the speaker through divine counsel with a different construction.",
+                  "flag_id": "flg.0001",
+                  "note": "The old line was the 'You guide me with your counsel' of NIV/ESV/CSB/NLT in past tense, and the previous one followed NETS's 'With your counsel you guided me' and CEV's 'Your advice has been my guide'. The cleft mirrors the Hebrew's fronted 'with your counsel', with 'steered my course' in Swete's past tense (decision 17), and opening 'It was' avoids CEV's 'my right hand. Your' and Lamb's 'my right hand, And guided me with your counsel' across the break; the checker's 'as I went' was left out as filler.",
+                  "overlap": {
+                    "ratio": 0.25,
+                    "risk": "low",
+                    "shared": "it was",
+                    "source": "King James Version",
+                    "verse": 16,
+                    "words": 2
+                  },
+                  "previous_text": "You guided me with your counsel;",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0047",
+                  "run_id": null,
+                  "text": "It was your counsel that steered my course,"
+                }
+              ],
+              "text": "It was your counsel that steered my course,"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v024.t003",
+                    "ps073.v024.t004",
+                    "ps073.v024.t005"
+                  ],
+                  "unit_id": "ps073.v024.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "compressed",
+              "line_id": "ln.0049",
+              "rationale": "Follows Swete 1896, Greek Psalm 72:24, with past reception and “with glory,” leaving the Hebrew “afterward” unexpressed.",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:37:58.043107+00:00",
+                  "created_by": "cli:claude",
+                  "finding": "medium: World English Bible (adapts) — Reword God’s receiving the speaker with glory, preserving the Hebrew’s interpretive openness.",
+                  "flag_id": "flg.0001",
+                  "note": "The old line was CEB's 'receive me with glory' in past tense, and the previous one followed NETS's clause order with ln.0048. The checker's 'gathered me in' renders Swete's 'took me to yourself' with glory in past tense (decision 17), and it shares only 'with glory' (NETS) and 'me in' (CEV 'welcome me in glory').",
+                  "overlap": {
+                    "ratio": 0.14,
+                    "risk": "low",
+                    "shared": "me",
+                    "source": "King James Version",
+                    "verse": 2,
+                    "words": 1
+                  },
+                  "previous_text": "you received me with glory.",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0048",
+                  "run_id": null,
+                  "text": "and you gathered me in with glory."
+                }
+              ],
+              "text": "and you gathered me in with glory."
+            }
+          ],
+          "repeat_of": null,
+          "section_id": "sec.0007"
+        },
+        {
+          "kind": "outro",
+          "label": "Outro",
+          "lines": [
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v025.t001",
+                    "ps073.v025.t002",
+                    "ps073.v025.t003"
+                  ],
+                  "unit_id": "ps073.v025.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "expanded",
+              "line_id": "ln.0050",
+              "rationale": "Supplies the implied answer “but you” as directed.",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:35:07.776179+00:00",
+                  "created_by": "mcp:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line ended on the four-word 'in heaven but you' of NIV/ESV/NKJV/NLT and the Rick Lee James and Sons of Korah titles. Codex's 'above' and early 'but you' break the famous question while keeping the decided 'but you' (decision 18), and no checker raised it.",
+                  "overlap": {
+                    "ratio": 0.33,
+                    "risk": "low",
+                    "shared": "but you",
+                    "source": "King James Version",
+                    "verse": 25,
+                    "words": 2
+                  },
+                  "previous_text": "Who is mine in heaven but you?",
+                  "proposal_id": "prp.0044",
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0002",
+                  "run_id": "cxr.cfb267084a5a",
+                  "text": "Who but you is mine above?"
+                }
+              ],
+              "text": "Who but you is mine above?"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v025.t004",
+                    "ps073.v025.t005",
+                    "ps073.v025.t006",
+                    "ps073.v025.t007"
+                  ],
+                  "unit_id": "ps073.v025.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "expanded",
+              "line_id": "ln.0051",
+              "rationale": "Supplies “nothing” to express the saved reading of exclusive desire.",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:38:01.290985+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line reordered NASB95/LSB/AMP's 'besides You, I desire nothing on earth', and Codex's was NCV/ICB/EXB's 'I want nothing on earth besides you' reordered, as in Mike Webster's lyric. 'I long for you alone' states the exclusive desire (decision 18) in no version's or song's words, with BSB/CEB's 'on earth I' (3 words) the longest run; the checker's 'down below' was not used because it can suggest the underworld or a bodily euphemism, and Darby Hughes's 'here on earth' is avoided.",
+                  "overlap": {
+                    "ratio": 0.29,
+                    "risk": "low",
+                    "shared": "on earth",
+                    "source": "World English Bible",
+                    "verse": 25,
+                    "words": 2
+                  },
+                  "previous_text": "On earth I desire nothing besides you.",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0049",
+                  "run_id": null,
+                  "text": "On earth, I long for you alone."
+                }
+              ],
+              "text": "On earth, I long for you alone."
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v026.t001",
+                    "ps073.v026.t002",
+                    "ps073.v026.t003"
+                  ],
+                  "unit_id": "ps073.v026.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0052",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:38:04.586802+00:00",
+                  "created_by": "cli:claude",
+                  "finding": "medium: World English Bible (adapts) — Express the failure of both body and heart in fresh wording.",
+                  "flag_id": "flg.0001",
+                  "note": "The old line matched the 'My flesh and my heart fail' of NKJV/LSB/EHV and opened NABRE v26 word for word. Separating the pair keeps 'flesh' and the direct statement of failure (decision 19) and avoids the 'my heart and (my) flesh' of Shane & Shane and Redman; no checker raised it.",
+                  "overlap": {
+                    "ratio": 0.25,
+                    "risk": "low",
+                    "shared": "my heart",
+                    "source": "King James Version",
+                    "verse": 13,
+                    "words": 2
+                  },
+                  "previous_text": "My flesh and my heart fail;",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0050",
+                  "run_id": null,
+                  "text": "My flesh gives out, my heart gives out;"
+                }
+              ],
+              "text": "My flesh gives out, my heart gives out;"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v026.t004",
+                    "ps073.v026.t005",
+                    "ps073.v026.t007"
+                  ],
+                  "unit_id": "ps073.v026.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0053",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:38:07.741618+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line was the NABRE/LSB/EHV/NCB clause and the Psalter Project title 'Rock of my Heart'. 'Has its rock in God' keeps the rock of the heart (decision 19) in a construction no version or song uses (CEB has 'my heart's rock'), and it now pairs with ln.0054's closing 'in God'.",
+                  "overlap": {
+                    "ratio": 0.29,
+                    "risk": "low",
+                    "shared": "my heart",
+                    "source": "King James Version",
+                    "verse": 13,
+                    "words": 2
+                  },
+                  "previous_text": "God is the rock of my heart,",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0051",
+                  "run_id": null,
+                  "text": "my heart has its rock in God,"
+                }
+              ],
+              "text": "my heart has its rock in God,"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v026.t006",
+                    "ps073.v026.t008"
+                  ],
+                  "unit_id": "ps073.v026.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0054",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:38:11.024551+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "'My portion forever' is Matt Papa's title and in Shane & Shane's chorus, and the previous 'my portion through all time' was that hook with a synonym. The checker's line puts the time phrase first so 'my portion' no longer sits beside it, and repeats 'in God' from ln.0053 because the Hebrew's one 'God' covers both rock and portion; it avoids 'God is my portion' (Brenton/JUB) and 'my portion is' (title 'My Portion Is You'), with 'rests' the one added verb.",
+                  "overlap": {
+                    "ratio": 0.22,
+                    "risk": "low",
+                    "shared": "for all",
+                    "source": "King James Version",
+                    "verse": 14,
+                    "words": 2
+                  },
+                  "previous_text": "my portion forever.",
+                  "proposal_id": "prp.0048",
+                  "proposed_text": "and my portion through all time.",
+                  "reason": "too_close",
+                  "revision_id": "rev.0052",
+                  "run_id": "cxr.cfb267084a5a",
+                  "text": "and for all time, my portion rests in God."
+                }
+              ],
+              "text": "and for all time, my portion rests in God."
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v027.t001",
+                    "ps073.v027.t002",
+                    "ps073.v027.t003",
+                    "ps073.v027.t004"
+                  ],
+                  "unit_id": "ps073.v027.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "compressed",
+              "line_id": "ln.0055",
+              "rationale": "Leaves the opening causal “for” implicit.",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:38:14.110598+00:00",
+                  "created_by": "cli:claude",
+                  "finding": "medium: World English Bible (adapts) — Rephrase the fate of those who remain distant from God.",
+                  "flag_id": "flg.0001",
+                  "note": "The old line was ISV's exact 'Those far from you will perish', and the previous 'Look, far from you, people perish' was NABRE with 'people' inserted and could be heard as the command 'Look far from you'. 'Doom awaits' keeps 'the people far from you' as one noun phrase (fidelity checker) and the future judgment, sharing only the stock 'far from you'; 'Look how people far from you perish' and 'people far away from you perish' were not used because they keep NABRE's 'far from you perish', and 'all who drift' adds 'all' and loses the far/near contrast with v28.",
+                  "overlap": {
+                    "ratio": 0.38,
+                    "risk": "low",
+                    "shared": "far from you",
+                    "source": "King James Version",
+                    "verse": 27,
+                    "words": 3
+                  },
+                  "previous_text": "Look, those far from you will perish;",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0053",
+                  "run_id": null,
+                  "text": "Look, doom awaits the people far from you;"
+                }
+              ],
+              "text": "Look, doom awaits the people far from you;"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v027.t005",
+                    "ps073.v027.t006",
+                    "ps073.v027.t007",
+                    "ps073.v027.t008"
+                  ],
+                  "unit_id": "ps073.v027.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0056",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:38:17.291812+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line opened with the 'you destroy all who' of NIV/CSB/GW/EHV, and Codex's 'whores' is ruled out by the brief. The checker's 'wipe out' replaces the 'you destroy' that every version has, while 'whoever cheats on you' keeps the sexual metaphor in contemporary words (decision 20), with no run of three or more words.",
+                  "overlap": {
+                    "ratio": 0.14,
+                    "risk": "low",
+                    "shared": "out",
+                    "source": "King James Version",
+                    "verse": 7,
+                    "words": 1
+                  },
+                  "previous_text": "you destroy all who prostitute themselves away from you.",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0054",
+                  "run_id": null,
+                  "text": "you wipe out whoever cheats on you."
+                }
+              ],
+              "text": "you wipe out whoever cheats on you."
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v028.t001",
+                    "ps073.v028.t002",
+                    "ps073.v028.t003",
+                    "ps073.v028.t004",
+                    "ps073.v028.t005"
+                  ],
+                  "unit_id": "ps073.v028.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0057",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:38:20.517987+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line was ESV/RSV/NRSV/TLV word for word, and the previous 'it does me good to have God near' kept NKJV/MEV's 'it is good for me to draw near to God' frame next to the hook 'The Nearness of God'. 'Having God close does me good' renders God's nearness as good for me without 'near', 'as for me' or 'my good', and 'But' plus a gerund avoids the 'you. But I am' run with NCV/NET; the checker's 'better off' was not used because it adds a comparison the Hebrew lacks.",
+                  "overlap": {
+                    "ratio": 0.14,
+                    "risk": "low",
+                    "shared": "god",
+                    "source": "King James Version",
+                    "verse": 1,
+                    "words": 1
+                  },
+                  "previous_text": "But for me, it is good to be near God.",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0055",
+                  "run_id": null,
+                  "text": "But having God close does me good;"
+                }
+              ],
+              "text": "But having God close does me good;"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v028.t006",
+                    "ps073.v028.t007",
+                    "ps073.v028.t008",
+                    "ps073.v028.t009"
+                  ],
+                  "unit_id": "ps073.v028.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0058",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:38:23.598907+00:00",
+                  "created_by": "cli:claude",
+                  "finding": null,
+                  "flag_id": "flg.0001",
+                  "note": "The old line used the 'I have made [name] my refuge' frame and was nearly NOG/CJB/TLV, and the previous 'I've taken shelter in' was MEV/CEB's 'taken my refuge in' with NLT's noun. The checker's line makes the divine names the subject, keeping both names and the perfect tense; 'claimed' was kept over 'made mine' because NET and NLT have 'made the Sovereign Lord my shelter'.",
+                  "overlap": {
+                    "ratio": 0.29,
+                    "risk": "low",
+                    "shared": "is the",
+                    "source": "King James Version",
+                    "verse": 26,
+                    "words": 2
+                  },
+                  "previous_text": "I have made Adonai Yahweh my refuge,",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0056",
+                  "run_id": null,
+                  "text": "Adonai Yahweh is the shelter I've claimed,"
+                }
+              ],
+              "text": "Adonai Yahweh is the shelter I've claimed,"
+            },
+            {
+              "anchors": [
+                {
+                  "token_ids": [
+                    "ps073.v028.t010",
+                    "ps073.v028.t011",
+                    "ps073.v028.t012"
+                  ],
+                  "unit_id": "ps073.v028.a"
+                }
+              ],
+              "approvals": [],
+              "liberty": "tracks",
+              "line_id": "ln.0059",
+              "rationale": "",
+              "revisions": [
+                {
+                  "created_at": "2026-12-08T19:38:26.827436+00:00",
+                  "created_by": "cli:claude",
+                  "finding": "low: World English Bible (adapts) — Rephrase the speaker’s intention to recount everything God has done.",
+                  "flag_id": "flg.0001",
+                  "note": "The old line had the 'tell of all your works' of ESV/NASB/WEB and CSB's 'so I can tell', and the previous 'to tell of every work' was NRSV with 'every' for 'all'. The checker's line keeps the purpose clause and the telling of all God's works (decision 21), and its longest shared run is the stock 'you have done' (ERV, NCV, NIrV; 3 words).",
+                  "overlap": {
+                    "ratio": 0.17,
+                    "risk": "low",
+                    "shared": "to",
+                    "source": "King James Version",
+                    "verse": 1,
+                    "words": 1
+                  },
+                  "previous_text": "so I can tell of all your works.",
+                  "proposal_id": null,
+                  "proposed_text": null,
+                  "reason": "too_close",
+                  "revision_id": "rev.0057",
+                  "run_id": null,
+                  "text": "to tell each deed you've done."
+                }
+              ],
+              "text": "to tell each deed you've done."
+            }
+          ],
+          "repeat_of": null,
+          "section_id": "sec.0008"
+        }
+      ],
+      "status": "proposed",
+      "title": "The End of Things",
+      "translation_id": "tr.ps073.0001",
+      "updated_at": "2026-12-08T21:24:53.438746+00:00"
+    }
+  ],
   "psalm_id": "ps073",
   "title": "Psalm 73",
+  "translations": [
+    {
+      "audit_ids": [
+        "aud.ps073.v001.a.0001"
+      ],
+      "collection_id": "col.0001",
+      "created_at": "2026-12-07T15:28:02.958364+00:00",
+      "created_by": "reviewer",
+      "created_via": "human",
+      "guidance": "target 6/8 meter, keep selah, maintain Yahweh as translation for name of GOD",
+      "psalm_id": "ps073",
+      "title": "Bone and Ash",
+      "translation_id": "tr.ps073.0001"
+    }
+  ],
   "unit_ids": [
     "ps073.v001.a",
     "ps073.v002.a",

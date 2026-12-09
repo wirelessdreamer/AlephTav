@@ -23,6 +23,8 @@ def _settings_template() -> dict[str, Any]:
             "output_provider": None,
             "output_voice": None,
         },
+        # The Python that runs the read-along voices; empty means the repo's .venv-tts.
+        "tts": {"python": ""},
     }
 
 
@@ -35,7 +37,7 @@ def load_settings() -> dict[str, Any]:
     stored = registry_service.read_json(path)
     merged = _settings_template()
     merged.update(stored)
-    for key in ("assistant", "openai", "voice"):
+    for key in ("assistant", "openai", "voice", "tts"):
         merged[key].update(stored.get(key, {}))
     return merged
 

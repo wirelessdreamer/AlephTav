@@ -19,6 +19,7 @@ import {
   syllables,
   verseOf,
 } from './arrangementShared';
+import { LineRevisions } from './LyricFlags';
 
 interface Props {
   view: ArrangementView;
@@ -203,6 +204,7 @@ function LineRow({
           Approved by {line.approvals.map((a) => `${a.reviewer} (${a.reviewer_role})`).join(', ')}
         </span>
       ) : null}
+      {line.revisions?.length ? <LineRevisions revisions={line.revisions} /> : null}
       {anchoring ? (
         <AnchorPicker
           units={units}

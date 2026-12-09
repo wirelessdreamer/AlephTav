@@ -140,6 +140,29 @@ def test_status_reports_not_installed_without_codex(monkeypatch) -> None:
     assert response.json()["local_only"] is True
 
 
+def test_setting_a_codex_path_that_does_not_exist_is_refused_with_the_reason(tmp_path) -> None:
+    response = client.put("/codex/executable", json={"path": str(tmp_path / "codex.exe")})
+
+    assert response.status_code == 400
+    assert "No file at" in response.json()["detail"]
+
+
+def test_setting_a_codex_path_reports_the_version_and_the_path_in_use(
+    monkeypatch, tmp_path
+) -> None:
+    chosen = tmp_path / "codex.exe"
+    chosen.write_text("")
+    monkeypatch.setattr(codex, "_codex_version", lambda path: "codex-cli 9.9.9")
+    try:
+        body = client.put("/codex/executable", json={"path": str(chosen)}).json()
+
+        assert body["version"] == "codex-cli 9.9.9"
+        assert body["executable"] == str(chosen)
+        assert body["executable_source"] == "configured"
+    finally:
+        client.put("/codex/executable", json={"path": ""})
+
+
 def test_turn_endpoints_require_a_connected_client() -> None:
     response = client.post("/codex/sessions", json={"psalm_id": "ps001"})
     assert response.status_code == 400

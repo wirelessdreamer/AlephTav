@@ -32,7 +32,8 @@ export default defineConfig({
       '/state': apiTarget,
       '/reports': apiTarget,
       '/export': apiTarget,
-      '/jobs': apiTarget
+      '/jobs': apiTarget,
+      '/read-along': apiTarget
     }
   },
   build: {
