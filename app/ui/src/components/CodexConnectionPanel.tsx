@@ -1,17 +1,16 @@
 import { useState } from 'react';
+import { CodexSetup } from './CodexSetup';
 import { RequestStatus } from './RequestStatus';
 
 import {
   useCancelCodexRun,
   useCodexModels,
   useCodexStatus,
-  useConnectCodex,
-  useCodexLogin,
   useCreateCodexSession,
   useSaveCodexCandidates,
   useStartCodexTurn,
 } from '../hooks/useCodex';
-import type { CodexRun, CodexStatusValue } from '../types';
+import type { CodexRun } from '../types';
 
 const QUICK_ACTIONS: Array<{ label: string; layer: string; constraints: string[] }> = [
   { label: 'Create a literal translation', layer: 'literal', constraints: ['direct translation'] },
@@ -32,15 +31,6 @@ const QUICK_ACTIONS: Array<{ label: string; layer: string; constraints: string[]
   },
 ];
 
-/** Messages shown when Codex cannot be used, per the failure table. */
-const UNAVAILABLE_DETAIL: Partial<Record<CodexStatusValue, string>> = {
-  not_installed:
-    'Codex is not installed on this computer. Install the Codex CLI, or keep using the local model providers.',
-  not_signed_in:
-    'Codex is installed but not signed in. Sign in through Codex itself — AlephTav never asks for an API key or a session token.',
-  error: 'The local Codex app server reported an error. Other local providers remain usable.',
-};
-
 interface Props {
   psalmId: string | null;
   unitId: string | null;
@@ -56,8 +46,6 @@ export function CodexConnectionPanel({ psalmId, unitId }: Props) {
   const ready = status?.status === 'ready';
   const modelsQuery = useCodexModels(Boolean(ready));
   const models = modelsQuery.data;
-  const connect = useConnectCodex();
-  const login = useCodexLogin();
   const createSession = useCreateCodexSession();
   const startTurn = useStartCodexTurn();
   const cancelRun = useCancelCodexRun();
@@ -90,9 +78,9 @@ export function CodexConnectionPanel({ psalmId, unitId }: Props) {
       <RequestStatus loading={statusQuery.isLoading} error={statusQuery.error}
         label={statusQuery.isLoading ? 'Checking Codex connection…' : 'Could not check Codex connection.'}
         onRetry={() => void statusQuery.refetch()} />
-      <RequestStatus loading={connect.isPending || login.isPending || createSession.isPending}
-        error={connect.error ?? login.error ?? createSession.error ?? startTurn.error ?? cancelRun.error ?? saveCandidates.error}
-        label={connect.isPending ? 'Connecting Codex…' : login.isPending ? 'Waiting for Codex sign-in…' : createSession.isPending ? 'Starting Codex session…' : 'Codex request failed.'} />
+      <RequestStatus loading={createSession.isPending}
+        error={createSession.error ?? startTurn.error ?? cancelRun.error ?? saveCandidates.error}
+        label={createSession.isPending ? 'Starting Codex session…' : 'Codex request failed.'} />
       <header className="codex-header">
         <h3>Codex</h3>
         <span className={`codex-status codex-status-${status?.status ?? 'unknown'}`}>
@@ -100,21 +88,7 @@ export function CodexConnectionPanel({ psalmId, unitId }: Props) {
         </span>
       </header>
 
-      <p className="codex-detail">{status?.detail}</p>
-      {status && UNAVAILABLE_DETAIL[status.status] && (
-        <p className="codex-unavailable">{UNAVAILABLE_DETAIL[status.status]}</p>
-      )}
-
-      {status?.status === 'available' && (
-        <button type="button" onClick={() => connect.mutate()} disabled={connect.isPending}>
-          {connect.isPending ? 'Connecting…' : 'Connect Codex'}
-        </button>
-      )}
-      {status?.status === 'not_signed_in' && (
-        <button type="button" onClick={() => login.mutate()} disabled={login.isPending}>
-          Sign in with ChatGPT through Codex
-        </button>
-      )}
+      <CodexSetup always />
 
       {ready && (
         <>

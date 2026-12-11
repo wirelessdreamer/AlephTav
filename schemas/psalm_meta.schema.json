@@ -96,7 +96,181 @@
           "enum": ["tracks", "compressed", "expanded", "reordered", "added"]
         },
         "rationale": { "type": "string" },
-        "approvals": { "type": "array", "items": { "$ref": "#/$defs/approval" } }
+        "approvals": { "type": "array", "items": { "$ref": "#/$defs/approval" } },
+        "revisions": {
+          "description": "Rewordings of the line, oldest first, each with the words it replaced and why. Absent until the line is first reworded.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/lineRevision" }
+        }
+      }
+    },
+    "lyricOverlap": {
+      "description": "The longest run of words a line shares with a public-domain translation of the psalm, found locally.",
+      "type": "object",
+      "required": ["source", "verse", "shared", "words", "ratio", "risk"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "type": "string" },
+        "verse": { "type": "integer", "minimum": 1 },
+        "shared": { "type": "string" },
+        "words": { "type": "integer", "minimum": 0 },
+        "ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+        "risk": { "type": "string", "enum": ["high", "medium", "low"] }
+      }
+    },
+    "lineRevision": {
+      "description": "One rewording of a sung line: the old and new words, the reason, and the flag or Codex proposal it answers.",
+      "type": "object",
+      "required": [
+        "revision_id",
+        "previous_text",
+        "text",
+        "reason",
+        "note",
+        "flag_id",
+        "proposal_id",
+        "proposed_text",
+        "run_id",
+        "finding",
+        "overlap",
+        "created_by",
+        "created_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "revision_id": { "type": "string", "pattern": "^rev\\.\\d{4}$" },
+        "previous_text": { "type": "string", "minLength": 1 },
+        "text": { "type": "string", "minLength": 1 },
+        "reason": {
+          "type": "string",
+          "enum": ["too_close", "singability", "fidelity", "review_request"]
+        },
+        "note": { "type": "string", "minLength": 1 },
+        "flag_id": { "type": ["string", "null"], "pattern": "^flg\\.\\d{4}$" },
+        "proposal_id": { "type": ["string", "null"], "pattern": "^prp\\.\\d{4}$" },
+        "proposed_text": {
+          "description": "Codex's wording, when the reviewer edited it before accepting.",
+          "type": ["string", "null"]
+        },
+        "run_id": { "type": ["string", "null"] },
+        "finding": {
+          "description": "The analysis finding for the line when it was reworded, in short.",
+          "type": ["string", "null"]
+        },
+        "overlap": { "anyOf": [{ "$ref": "#/$defs/lyricOverlap" }, { "type": "null" }] },
+        "created_by": { "type": "string" },
+        "created_at": { "type": "string" }
+      }
+    },
+    "lyricFlagLine": {
+      "description": "A written line as it stood when the flag was reported.",
+      "type": "object",
+      "required": ["line_id", "section_label", "text", "overlap"],
+      "additionalProperties": false,
+      "properties": {
+        "line_id": { "type": "string", "pattern": "^ln\\.\\d{4}$" },
+        "section_label": { "type": "string" },
+        "text": { "type": "string" },
+        "overlap": { "anyOf": [{ "$ref": "#/$defs/lyricOverlap" }, { "type": "null" }] }
+      }
+    },
+    "lyricFlagFinding": {
+      "description": "Why one line may have been flagged. Evidence from a recalled work is a few words at most.",
+      "type": "object",
+      "required": ["line_id", "risk", "resembles", "basis", "closeness", "evidence", "direction"],
+      "additionalProperties": false,
+      "properties": {
+        "line_id": { "type": "string", "pattern": "^ln\\.\\d{4}$" },
+        "risk": { "type": "string", "enum": ["high", "medium", "low"] },
+        "resembles": { "type": "string" },
+        "basis": { "type": "string", "enum": ["supplied", "recalled", "none"] },
+        "closeness": { "type": "string", "enum": ["reproduces", "adapts", "echoes", "none"] },
+        "evidence": { "type": "string" },
+        "direction": { "type": "string" }
+      }
+    },
+    "lyricFlagAnalysis": {
+      "type": "object",
+      "required": ["run_id", "analysed_at", "analysed_by", "summary", "findings"],
+      "additionalProperties": false,
+      "properties": {
+        "run_id": { "type": "string" },
+        "analysed_at": { "type": "string" },
+        "analysed_by": { "type": "string" },
+        "summary": { "type": "string" },
+        "findings": { "type": "array", "items": { "$ref": "#/$defs/lyricFlagFinding" } }
+      }
+    },
+    "lyricFlagProposal": {
+      "description": "A rewording Codex proposed for one line, waiting for a reviewer.",
+      "type": "object",
+      "required": [
+        "proposal_id",
+        "line_id",
+        "run_id",
+        "previous_text",
+        "text",
+        "rationale",
+        "status",
+        "created_by",
+        "created_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "proposal_id": { "type": "string", "pattern": "^prp\\.\\d{4}$" },
+        "line_id": { "type": "string", "pattern": "^ln\\.\\d{4}$" },
+        "run_id": { "type": "string" },
+        "previous_text": { "type": "string", "minLength": 1 },
+        "text": { "type": "string", "minLength": 1 },
+        "rationale": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "accepted", "superseded"] },
+        "created_by": { "type": "string" },
+        "created_at": { "type": "string" }
+      }
+    },
+    "lyricFlagResolution": {
+      "type": "object",
+      "required": ["outcome", "note", "next_flag_id", "resolved_by", "resolved_at"],
+      "additionalProperties": false,
+      "properties": {
+        "outcome": { "type": "string", "enum": ["accepted", "flagged_again"] },
+        "note": { "type": "string" },
+        "next_flag_id": { "type": ["string", "null"], "pattern": "^flg\\.\\d{4}$" },
+        "resolved_by": { "type": "string" },
+        "resolved_at": { "type": "string" }
+      }
+    },
+    "lyricFlag": {
+      "description": "A service's report that the setting's lyrics look copyrighted, with the lines as sent, the analysis of likely causes, Codex's proposed rewordings, and how it ended.",
+      "type": "object",
+      "required": [
+        "flag_id",
+        "service",
+        "message",
+        "status",
+        "previous_flag_id",
+        "reported_by",
+        "reported_at",
+        "lines",
+        "analysis",
+        "proposals",
+        "resolution"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "flag_id": { "type": "string", "pattern": "^flg\\.\\d{4}$" },
+        "service": { "type": "string", "minLength": 1 },
+        "message": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "enum": ["open", "accepted", "flagged_again"] },
+        "previous_flag_id": { "type": ["string", "null"], "pattern": "^flg\\.\\d{4}$" },
+        "reported_by": { "type": "string" },
+        "reported_at": { "type": "string" },
+        "lines": { "type": "array", "items": { "$ref": "#/$defs/lyricFlagLine" } },
+        "analysis": { "anyOf": [{ "$ref": "#/$defs/lyricFlagAnalysis" }, { "type": "null" }] },
+        "proposals": { "type": "array", "items": { "$ref": "#/$defs/lyricFlagProposal" } },
+        "resolution": {
+          "anyOf": [{ "$ref": "#/$defs/lyricFlagResolution" }, { "type": "null" }]
+        }
       }
     },
     "arrangementSection": {
@@ -172,7 +346,12 @@
         "created_at": { "type": "string" },
         "updated_at": { "type": "string" },
         "audit_ids": { "type": "array", "items": { "type": "string" } },
-        "translation_id": { "type": "string", "pattern": "^tr\\.ps\\d{3}\\.\\d{4}$" }
+        "translation_id": { "type": "string", "pattern": "^tr\\.ps\\d{3}\\.\\d{4}$" },
+        "lyric_flags": {
+          "description": "Copyright flags a music service raised on the setting's lyrics, oldest first. Absent until the first is reported.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/lyricFlag" }
+        }
       }
     },
     "nonSourceMaterial": {

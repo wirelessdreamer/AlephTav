@@ -529,7 +529,7 @@ def run_contract_turn(
         "payload": None,
         "error": None,
     }
-    if run["psalm_id"] and kind in {KIND_TRANSLATION, "briefing", "rebuild"}:
+    if run["psalm_id"] and kind in {KIND_TRANSLATION, "briefing", "rebuild", "rewording"}:
         from app.services import translation_context_service
 
         run["translation_context"] = translation_context_service.capture(

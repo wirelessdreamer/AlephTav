@@ -69,6 +69,7 @@ By default the scripts:
 
 - require Python `>=3.11`, Node.js, and npm
 - reuse the `.venv` created during installation
+- install the read-along voices into `.venv-tts` and download their models, if missing or out of date (see below)
 - start the API on `http://127.0.0.1:43174`
 - start the UI on `http://127.0.0.1:43173`
 
@@ -92,6 +93,17 @@ Useful setup options:
 .\setup.ps1 -SkipStart
 .\setup.ps1 -ApiPort 8010 -UiPort 5174
 ```
+
+### Read-along voices
+
+Every verse has a **Read along** panel (open a verse on the comparison page) that speaks the Hebrew or the LXX Greek with the words highlighted as they are read. The voices run in their own Python environment, `.venv-tts`, so the app's `.venv` stays light. The setup scripts build it for you:
+
+- The first run downloads about 4 GB of packages and 4 GB of voice models, which takes a while. Later runs check one file and move on.
+- It is redone automatically when `requirements-tts.txt` changes.
+- An NVIDIA GPU makes new verses generate in seconds. Without one the voices still work on the CPU, more slowly. Generated audio is cached under `data/derived/read_along/`, so each verse is generated once per voice.
+- If the install fails (no network, for example), setup warns and the app still starts without voices. Re-run setup to try again.
+- To skip it, pass `--skip-voices` / `-SkipVoices`. To build it on its own, run `python scripts/setup_tts.py` (add `--force` to rebuild).
+- To use a different Python that already has the voice packages, set `tts.python` in the assistant settings.
 
 ## Rebuild And Validate Content
 
