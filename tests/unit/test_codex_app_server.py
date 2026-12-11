@@ -754,19 +754,20 @@ def test_the_child_path_adds_only_missing_system_entries(monkeypatch) -> None:
     """Regression: appending the whole system PATH to a fresh one doubled it past the
     8191 characters cmd.exe can search, so codex.cmd could not find node."""
     sep = codex.os.pathsep
-    monkeypatch.setenv("PATH", sep.join([r"C:\Windows\System32", r"C:\Program Files\nodejs"]))
+    # No drive letters: os.pathsep is ":" off Windows, which would split "C:\...".
+    monkeypatch.setenv("PATH", sep.join([r"\Windows\System32", r"\Program Files\nodejs"]))
     monkeypatch.setattr(
         codex,
         "_system_path",
-        lambda: sep.join([r"C:\Windows\System32", r"C:\Users\me\AppData\Roaming\npm\\", ""]),
+        lambda: sep.join([r"\Windows\System32", r"\Users\me\AppData\Roaming\npm\\", ""]),
     )
 
     path = codex._child_env()["PATH"].split(sep)
 
     assert path == [
-        r"C:\Windows\System32",
-        r"C:\Program Files\nodejs",
-        r"C:\Users\me\AppData\Roaming\npm\\",
+        r"\Windows\System32",
+        r"\Program Files\nodejs",
+        r"\Users\me\AppData\Roaming\npm\\",
     ]
 
 
