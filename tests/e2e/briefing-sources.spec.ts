@@ -241,7 +241,7 @@ test('briefing answers and notes save automatically and restore after reload wit
   const panel = page.locator('.briefing-panel');
   await panel.getByRole('radio', { name: /Ask for vindication/ }).check();
   await panel.getByLabel('Notes: The opening judgment').fill('Keep the request confident.');
-  await expect(panel.getByRole('status')).toHaveText('Briefing decisions saved.');
+  await expect(panel.getByRole('status')).toContainText('✓ Saved');
   await page.reload();
   await page.getByRole('button', { name: /^Briefing/ }).click();
   await expect(panel.getByRole('radio', { name: /Ask for vindication/ })).toBeChecked();
@@ -250,14 +250,14 @@ test('briefing answers and notes save automatically and restore after reload wit
   await own.check();
   await expect(own).toBeChecked();
   await panel.getByLabel('Your own answer: The opening judgment').fill('Keep the verdict open.');
-  await expect(panel.getByRole('status')).toHaveText('Briefing decisions saved.');
+  await expect(panel.getByRole('status')).toContainText('✓ Saved');
   await page.reload();
   await page.getByRole('button', { name: /^Briefing/ }).click();
   await expect(own).toBeChecked();
   await expect(panel.getByLabel('Your own answer: The opening judgment')).toHaveValue('Keep the verdict open.');
   await panel.getByRole('button', { name: 'Leave open', exact: true }).click();
   await panel.getByLabel('Notes: The opening judgment').fill('');
-  await expect(panel.getByRole('status')).toHaveText('No briefing decisions selected yet. Answers and notes save automatically.');
+  await expect(panel.getByRole('status')).toContainText('Nothing answered yet.');
   await page.reload();
   await page.getByRole('button', { name: /^Briefing/ }).click();
   await expect(panel.getByRole('radio', { name: /Ask for vindication/ })).not.toBeChecked();
@@ -275,15 +275,15 @@ test('failed briefing saves remain recoverable after reload and retry', async ({
   const panel = page.locator('.briefing-panel');
   await panel.getByLabel('Your own answer: The opening judgment').fill('Preserve the open request.');
   await panel.getByLabel('Notes: The opening judgment').fill('Do not lose this note.');
-  await expect(panel.getByRole('status')).toContainText('Could not save to history');
+  await expect(panel.getByRole('status')).toContainText('Not saved yet.');
   await page.reload();
   await page.getByRole('button', { name: /^Briefing/ }).click();
   await expect(panel.getByLabel('Your own answer: The opening judgment')).toHaveValue('Preserve the open request.');
   await expect(panel.getByLabel('Notes: The opening judgment')).toHaveValue('Do not lose this note.');
-  await expect(panel.getByRole('status')).toContainText('Could not save to history');
+  await expect(panel.getByRole('status')).toContainText('Not saved yet.');
   failed = false;
-  await panel.getByRole('button', { name: 'Retry saving decisions' }).click();
-  await expect(panel.getByRole('status')).toHaveText('Briefing decisions saved.');
+  await panel.getByRole('button', { name: 'Retry saving' }).click();
+  await expect(panel.getByRole('status')).toContainText('✓ Saved');
   await expect.poll(() => page.evaluate(() => Object.keys(localStorage)
     .filter(key => key.startsWith('aleph-tav.briefing-decisions:')).length)).toBe(0);
   await page.reload();
@@ -313,11 +313,11 @@ test('translation waits for an in-flight briefing save and stops on save failure
       run_ids: [], rendering_ids: [] } });
   });
   await page.getByRole('radio', { name: /Ask for judgment/ }).check();
-  await page.getByRole('button', { name: 'Translate psalm', exact: true }).click();
+  await page.locator('.comparison-toolbar').getByRole('button', { name: 'Translate psalm', exact: true }).click();
   await expect(page.locator('.batch-report')).toContainText('Briefing decisions could not be saved');
   expect(calls).toBe(0);
   fail = false;
-  await page.getByRole('button', { name: 'Translate psalm', exact: true }).click();
+  await page.locator('.comparison-toolbar').getByRole('button', { name: 'Translate psalm', exact: true }).click();
   await expect(page.locator('.batch-report')).toContainText('Translation finished: 1 of 1 succeeded.');
   expect(calls).toBe(1);
 });
@@ -333,7 +333,7 @@ test('a slow save cannot replace a newer briefing edit', async ({ page }) => {
   await input.fill('Earlier note.');
   await first;
   await input.fill('The final note, entered while the earlier save was running.');
-  await expect(page.locator('.briefing-save-status')).toHaveText('Briefing decisions saved.');
+  await expect(page.locator('.briefing-footer__state')).toContainText('✓ Saved');
   await page.reload();
   await page.getByRole('button', { name: /^Briefing/ }).click();
   await expect(input).toHaveValue('The final note, entered while the earlier save was running.');
@@ -346,7 +346,7 @@ test('saved answers automatically guide translation and inferred answers remain 
   await expect(panel).toContainText('Saved answers and notes automatically guide translation.');
   const radio = panel.getByRole('radio', { name: /Ask for vindication/ });
   await expect(radio).not.toBeChecked();
-  await expect(panel.getByRole('status')).toContainText('No briefing decisions selected yet');
+  await expect(panel.getByRole('status')).toContainText('Nothing answered yet.');
   const suggestion = panel.locator('.briefing-inference');
   await suggestion.locator('summary').click();
   await expect(suggestion).toContainText('not a recovered original answer');
@@ -354,7 +354,7 @@ test('saved answers automatically guide translation and inferred answers remain 
   await suggestion.getByRole('button', { name: 'Use this inferred answer' }).click();
   await expect(radio).toBeChecked();
   await expect(panel.getByLabel('Notes: The opening judgment')).toHaveValue(/Adopted inference.*vindicate me/);
-  await expect(panel.getByRole('status')).toHaveText('Briefing decisions saved.');
+  await expect(panel.getByRole('status')).toContainText('✓ Saved');
   await page.reload();
   await page.getByRole('button', { name: /^Briefing/ }).click();
   await expect(radio).toBeChecked();
