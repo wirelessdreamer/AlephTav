@@ -6,6 +6,12 @@ test('welcome page renders without requiring the api-backed workbench route', as
   await expect(page.getByRole('heading', { name: 'Psalms Copyleft Workbench' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Quick local startup' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Open Workbench' })).toBeVisible();
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.reload();
+  await expect(page.getByRole('link', { name: 'Open Workbench' })).toBeInViewport();
+  await expect(page.getByRole('link', { name: 'Open Workbench' })).toHaveAttribute('href', '#/workbench');
+  await page.getByRole('link', { name: 'Open Workbench' }).click();
+  await expect(page).toHaveURL(/#\/workbench$/);
 });
 
 test('assistant docks beside the workbench and can be reopened after closing', async ({ page }) => {

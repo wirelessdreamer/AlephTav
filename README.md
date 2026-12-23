@@ -1,49 +1,66 @@
-# AlephTav — Psalms Translation Workbench
+# AlephTav · Psalms Translation Workbench
 
-Local-first Psalms translation and song-arrangement workbench. Study Hebrew and edition-mapped Greek word by word, save briefing decisions that guide translation, and follow source contributions into English lyrics through a visible flow map and decision trail.
+Translate the Psalms into English lyrics you can sing. Follow a line back to the Hebrew or Greek, see what changed to fit the music, and keep a record of why you chose those words.
 
-GitHub Pages welcome site: https://wirelessdreamer.github.io/AlephTav/
+**[▶ Watch the walkthrough on YouTube (15:28)](https://youtu.be/-vwQj9QbHfw)** · [Visual tour](https://wirelessdreamer.github.io/AlephTav/) · [Run locally](#run-the-workbench) · [Docs](docs/README.md)
 
-## Features in the current application
+[![Psalm 26 in Sources. Gold ribbons connect Hebrew verse 3 to lines 10–12 of the English song. A blue-green ribbon from Greek Psalm 25:3 joins line 12.](app/ui/public/screenshots/current/source-flow.jpg)](app/ui/public/screenshots/current/source-flow.jpg)
 
-The desktop workbench brings together Verses, Arrangement, Sources, Liberties, and Raw text. A focused phone interface offers verse comparison, word evidence, and review, with a Full workbench option for the advanced tools.
+**Why does line 12 say “I please you in your truth”?** The literal reading of Psalm 26:3 says “I walk in your truth.” Follow the blue-green ribbon to the Greek verb for “please” in Psalm 25:3 of the Septuagint. The two editions number this psalm differently. [See the choice in the video at 14:14](https://youtu.be/-vwQj9QbHfw?t=854).
 
-```mermaid
-flowchart LR
-  A["Hebrew source"] --> B["Word study and translator briefing"]
-  G["Edition-mapped Greek source"] --> B
-  B --> C["Saved answers and guidance"]
-  C --> D["English translation and song arrangement"]
-  A --> E["Source flow and phrase contributions"]
-  G --> E
-  D --> E
-  E --> F["Decision history, review, and permitted exports"]
+## Inside the Psalm 26 draft
+
+In the *Bone and Ash* project, the writer asked for a song in 6/8 time. [Watch the draft begin at 9:40](https://youtu.be/-vwQj9QbHfw?t=580) or select a screenshot to enlarge it.
+
+| Choose the opening words | Shape the song |
+| --- | --- |
+| [![Translator’s briefing with the Hebrew, Greek and two readings of the opening request](app/ui/public/screenshots/current/translator-briefing.jpg)](app/ui/public/screenshots/current/translator-briefing.jpg) | [![Arrangement with source verses, repeated sections, and notes on two expanded lines](app/ui/public/screenshots/current/song-arrangement.jpg)](app/ui/public/screenshots/current/song-arrangement.jpg) |
+| **“Judge me” or “vindicate me”?** Compare the readings in the briefing. Saved answers and notes guide the translation. | **“Refine in the fire”** makes an image explicit. Mark the line as expanded, explain the choice, and arrange stanzas and repeats around it. |
+
+### Check a word on your phone
+
+<p align="center">
+  <a href="app/ui/public/screenshots/current/phone-compare.png"><img src="app/ui/public/screenshots/current/phone-compare.png" width="36%" alt="Psalm 26:3 on a phone with the Hebrew verb highlighted above the literal and lyrical English readings"></a>
+  &nbsp;
+  <a href="app/ui/public/screenshots/current/phone-evidence.png"><img src="app/ui/public/screenshots/current/phone-evidence.png" width="36%" alt="Word evidence for the verb meaning to walk, including morphology, the Greek reading and a note questioning the English choice"></a>
+</p>
+
+Tap the Hebrew word glossed **“and I walk about”**. **Word evidence** flags “please you” because the Hebrew verb describes walking or living. Switch to **Full workbench** to see where the writer drew on the Greek.
+
+### Revisit a decision
+
+Why does the closing line promise to bless the LORD instead of addressing God directly? Open **Briefing & guidance history** to read the question, the decision, and the musical instructions saved with it.
+
+[![The saved briefing history shows the choice to keep a promise to bless YHWH alongside the instruction to aim for a 6/8 meter](app/ui/public/screenshots/current/translation-history.jpg)](app/ui/public/screenshots/current/translation-history.jpg)
+
+Keep separate translations in projects and import existing lyrics. **Liberties** identifies expansions, omissions, and additions for review. Take the **Raw text** into rehearsal, export the verse comparison as Markdown or CSV, or print it to PDF.
+
+These examples show a proposed translation with optional Greek resources. Word glosses and preview matches are study aids. [Screenshot credits and licenses](https://wirelessdreamer.github.io/AlephTav/#source-credits) · [Source policy](docs/DATA_SOURCES.md)
+
+## Video walkthrough
+
+[Watch the full walkthrough by WirelessDreamer](https://youtu.be/-vwQj9QbHfw) or jump to a topic below.
+
+| Time | In the workbench |
+| --- | --- |
+| [0:28](https://youtu.be/-vwQj9QbHfw?t=28) | Open a verse and inspect a word’s lemma and morphology. |
+| [1:35](https://youtu.be/-vwQj9QbHfw?t=95) | Trace a line to its source and check whether the lyric preserves repetition. |
+| [4:11](https://youtu.be/-vwQj9QbHfw?t=251) | Review creative liberties, musical directions and song structure. |
+| [5:55](https://youtu.be/-vwQj9QbHfw?t=355) | Explore projects, licensing and *Bone and Ash*. |
+| [9:40](https://youtu.be/-vwQj9QbHfw?t=580) | Start Psalm 26 and work through the translator’s briefing. |
+| [11:43](https://youtu.be/-vwQj9QbHfw?t=703) | Compare images of walking, sitting and standing across the psalm. |
+| [14:14](https://youtu.be/-vwQj9QbHfw?t=854) | Read the Hebrew and Greek highlights in the finished arrangement. |
+
+## Run the workbench
+
+The [public tour](https://wirelessdreamer.github.io/AlephTav/) needs no installation. The editor, saved projects and API run on your machine. Start with Git, Python 3.11+, Node.js 20+ and npm.
+
+```sh
+git clone https://github.com/wirelessdreamer/AlephTav.git
+cd AlephTav
 ```
 
-- **Hebrew and Greek word study:** interlinear meanings, lexical details, morphology, matching hover outlines, and click-to-open studies in Sources. Pinned studies support keyboard access and close on outside clicks.
-- **Translator briefing:** contextual questions include Hebrew, Greek, and literal reading aids. Answers and notes save automatically, restore with the translation, and guide subsequent translation without a separate copy into guidance.
-- **Source flow and decision trail:** a visible left-to-right map links sources to the English setting, shows Hebrew and Greek contributions to mixed phrases, follows the source verse while scrolling, and highlights matching English lines.
-- **Arrangements and context:** edit stanzas, choruses, repeats, and added lines. Saved line explanations also appear as a Context section in Sources, with unanchored additions labeled clearly.
-- **Projects, imports, and history:** organize separate translations, import lyrics, compare literal and lyrical readings, annotate accuracy and creative liberties, and inspect the guidance and decisions used for translations and rebuilds.
-- **Reading and recovery:** focused phone views and a full-workbench switch; task-specific loading messages, failure feedback, and retries; saved content remains visible during comparison refreshes.
-- **Assistant and export tools:** configured Codex assistance for briefing, translation, and analysis; contextual chat; Markdown, CSV, and print/PDF controls, plus policy-gated release bundles.
-
-The translation workspace focuses on Psalms. Greek lexical lookup resources cover Septuagint and Greek New Testament forms; that does not imply a complete New Testament translation interface. Preview sources, proposed lexical matches, and unresolved words remain labeled. Word glosses are reading aids rather than reviewed sentence translations. Display, generation, and export depend on installed source packages and their permissions; canonical promotion and release retain reviewer approval requirements.
-
-GitHub Pages hosts the feature and setup site. The actual workbench, saved projects, and assistant connections run locally against the API.
-
-## What The Project Includes
-
-- Git-friendly JSON content as the canonical text source of truth.
-- Vendored Psalms source inputs under `data/raw/` so the Hebrew corpus rebuild works offline.
-- SQLite-derived indexes for concordance, lexical cards, witnesses, retrieval, jobs, and review state.
-- FastAPI backend, Typer CLI, and React + TypeScript visual workbench UI.
-- Deterministic composer logic plus model-assisted candidate generation hooks for local and configured assistants.
-- Audit, provenance, review, validation, release-export, and generated research-report workflows.
-
-## Run The Workbench
-
-Run the setup script for your platform from the repo root. Install dependencies on the first run and when they need updating. On subsequent launches, the scripts reuse installed dependencies and rebuild only when required data or index files are missing.
+Choose the script for your platform. The install flag sets up or updates dependencies. Later launches reuse them.
 
 ### macOS / Linux
 
@@ -65,29 +82,30 @@ Run the setup script for your platform from the repo root. Install dependencies 
 .\setup.ps1
 ```
 
-By default the scripts:
+### First visit
+
+Open the [local workbench](http://127.0.0.1:43173/#/workbench). Choose **Bone and Ash** under **Project**, select **Psalm 26**, then open **Sources** and select line **12** to see its evidence. To try the phone view on the same computer, narrow the browser to 720 pixels or less and open verse 3 in **Compare**.
+
+A fresh setup may show Hebrew alone. The Greek preview requires separately installed and approved source data. You can inspect saved work without running an assistant. New Codex-assisted briefings, translations and analyses require a configured Codex connection.
+
+### Startup options
+
+Both setup scripts follow the same defaults.
 
 - require Python `>=3.11`, Node.js, and npm
 - reuse the `.venv` created during installation
 - start the API on `http://127.0.0.1:43174`
 - start the UI on `http://127.0.0.1:43173`
 
-Open:
-
-- `http://127.0.0.1:43173/` for the welcome page
-- `http://127.0.0.1:43173/workbench` or `http://127.0.0.1:43173/#/workbench` for the live workbench
-
-Useful setup options:
+Use these options to rebuild indexes, prepare data without starting the servers, or change ports.
 
 ```bash
-./setup.sh --fixture
 ./setup.sh --rebuild
 ./setup.sh --skip-start
 ./setup.sh --api-port 8010 --ui-port 5174
 ```
 
 ```powershell
-.\setup.ps1 -DataMode fixture
 .\setup.ps1 -Rebuild
 .\setup.ps1 -SkipStart
 .\setup.ps1 -ApiPort 8010 -UiPort 5174
@@ -106,37 +124,26 @@ python scripts/validate_content.py
 python -m uvicorn app.api.main:app --host 127.0.0.1 --port 43174 --reload
 ```
 
-Common commands:
+With the virtual environment active, you can validate content, check licenses, export an approved release, or run tests.
 
 ```bash
 psalms-workbench validate-content
 psalms-workbench audit-licenses
-psalms-workbench export-release --release-id v0.1.0
+psalms-workbench export-release v0.1.0
 npm run build
 npm test
-npm run test:e2e
+npx playwright install chromium
+ALEPHTAV_ROOT_DIR="$(mktemp -d)" npm run test:e2e
+npx playwright test -c playwright.pages.config.ts
 ```
 
-## Screenshots
-
-The committed capture below is a development reference; the feature list above describes the current workbench:
-
-- `app/ui/public/screenshots/live-translation-flow.png`
-
-The repo also includes committed SVG reference views used by the welcome page and GitHub-rendered docs:
-
-- `app/ui/public/screenshots/translation-workflow.svg`
-- `app/ui/public/screenshots/lexical-analysis.svg`
+The browser tests use a disposable workspace. The separate Pages test builds the public site and checks desktop and phone layouts without the API.
 
 ## Documentation
 
-- [`docs/README.md`](docs/README.md): documentation index
-- [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md): contributor workflow
-- [`docs/TRANSLATION_POLICY.md`](docs/TRANSLATION_POLICY.md): canonical vs alternate policy
-- [`docs/AUDIT_POLICY.md`](docs/AUDIT_POLICY.md): audit requirements and reports
-- [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md): upstream source and license policy
-- [`docs/RELEASE_PROCESS.md`](docs/RELEASE_PROCESS.md): release workflow and protections
+AlephTav stores canonical text as Git-tracked JSON under [`content/`](content/). The FastAPI server and CLI share services and rebuildable SQLite indexes. The [React and TypeScript UI](app/ui/) connects to the local server. For scripted work, run `psalms-workbench tool list` to see the available MCP tools.
 
-## Branch Protection
-
-The committed `.github/settings.yml` and `docs/RELEASE_PROCESS.md` capture the intended GitHub protection rules for `main`: required approvals, required CODEOWNERS review, and required passing workflows.
+- [Documentation index](docs/README.md) and [contributor workflow](docs/CONTRIBUTING.md)
+- [How translation choices are recorded](docs/TRANSLATION_CHOICES.md) and [how evidence is reviewed](docs/REVIEW_EVIDENCE_CONTRACT.md)
+- [Translation policy](docs/TRANSLATION_POLICY.md), [review approvals](docs/REVIEW_POLICY.md) and [audit requirements](docs/AUDIT_POLICY.md)
+- [Source permissions](docs/DATA_SOURCES.md) and [release process and branch protections](docs/RELEASE_PROCESS.md)
