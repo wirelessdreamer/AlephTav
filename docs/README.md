@@ -1,11 +1,13 @@
 # Documentation Index
 
-This project publishes a static GitHub Pages welcome page, but the actual translation workbench runs locally against the FastAPI backend.
+Explore the [visual tour](https://wirelessdreamer.github.io/AlephTav/) or [watch the 15-minute walkthrough](https://youtu.be/-vwQj9QbHfw). The editor runs locally against the FastAPI backend.
 
 Start here:
 
-- [`../README.md`](../README.md): local setup, quick demo run, screenshot refresh, and test commands
-- [`../README.md#features-in-the-current-application`](../README.md#features-in-the-current-application): implemented briefing, source flow, word study, arrangement, history, and phone workflows
+- [Set up the workbench](../README.md#run-the-workbench) and [find the Psalm 26 draft](../README.md#first-visit)
+- [Follow the draft through the desktop and phone views](../README.md#inside-the-psalm-26-draft)
+- [Jump to a video chapter](../README.md#video-walkthrough) or [go straight to the Psalm 26 briefing](https://youtu.be/-vwQj9QbHfw?t=580)
+- [Rebuild indexes, validate content and run tests](../README.md#rebuild-and-validate-content)
 - [`LOADING_FEEDBACK_AUDIT.md`](LOADING_FEEDBACK_AUDIT.md): loading, failure recovery, and browser verification across the application
 
 Core workflow and policy docs:
@@ -54,7 +56,8 @@ Core workflow and policy docs:
 - Score local model benchmark results: `python scripts/score_local_model_benchmark_results.py`
 - Generate review signoff plan and CSV: `python scripts/generate_review_signoff_plan.py`
 
-Visual reference:
+## Visual references
 
-- Lexical analysis reference view: [`../app/ui/public/screenshots/lexical-analysis.svg`](../app/ui/public/screenshots/lexical-analysis.svg)
-- Translation workflow reference view: [`../app/ui/public/screenshots/translation-workflow.svg`](../app/ui/public/screenshots/translation-workflow.svg)
+The [README](../README.md) and [welcome page](../app/ui/src/pages/WelcomePage.tsx) share [screenshots from the running application](../app/ui/public/screenshots/current/). When refreshing them, use the *Bone and Ash* draft of Psalm 26. Check line 12 in **Sources** and the verb glossed “and I walk about” in verse 3 on a phone. Keep preview labels visible and update the [source credits](https://wirelessdreamer.github.io/AlephTav/#source-credits) if the resources change.
+
+Run `npx playwright test -c playwright.pages.config.ts` to check the production tour without a backend. The older [lexical analysis](../app/ui/public/screenshots/lexical-analysis.svg) and [workflow](../app/ui/public/screenshots/translation-workflow.svg) illustrations are design references.

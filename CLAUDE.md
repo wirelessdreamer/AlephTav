@@ -7,13 +7,17 @@ working in this repo. Read it in full before opening other files.
 
 ## What this repo is
 
-Local-first workbench for translating the Hebrew Psalms into English with full
-lexical traceability, layered renderings, alignment review, audit trail, and
-release export. Canonical text is committed JSON under `content/`. Derived
+Local-first workbench for translating the Hebrew Psalms into English and
+arranging them as songs. Optional edition-mapped Greek readings, word study,
+and saved briefing decisions inform the draft. The source map connects
+verses to sung lines for review. Canonical text is committed JSON under `content/`. Derived
 artifacts (SQLite indexes, caches, reports) live under `data/derived/` and
 `reports/` and are rebuildable from the canonical content plus `data/raw/`.
 
-GitHub Pages welcome site: https://wirelessdreamer.github.io/AlephTav/
+The [GitHub Pages tour](https://wirelessdreamer.github.io/AlephTav/) and root
+README share the real Psalm 26 screenshots under `app/ui/public/screenshots/current/`.
+See [visual references](docs/README.md#visual-references) and the
+[creator’s walkthrough](https://youtu.be/-vwQj9QbHfw). The editor runs locally.
 
 ---
 
@@ -180,7 +184,7 @@ Activate the venv first (`source .venv/bin/activate`).
 | Promote alternate | `psalms-workbench promote-alternate <rendering_id>` |
 | Link issue / PR | `psalms-workbench link-issue <unit_id> <#>` / `link-pr` |
 | Any MCP tool, no API needed | `psalms-workbench tool list` / `tool describe <name>` / `tool call <name> key=value ...` |
-| Fixture-only fast bootstrap | `./setup.sh --fixture --skip-start` |
+| Fixture-only fast bootstrap (disposable workspace) | `ALEPHTAV_ROOT_DIR="$(mktemp -d)" python scripts/bootstrap_fixture_repo.py` |
 | Run API | `python -m uvicorn app.api.main:app --host 127.0.0.1 --port 43174 --reload` |
 
 Slash-command shortcuts for these live in `.claude/commands/` (see below).
@@ -194,8 +198,9 @@ python -m pytest tests/unit -q          # fast, run constantly
 python -m pytest tests/integration -q   # FastAPI + service flows
 python -m pytest tests/golden -q        # translation/quality goldens
 python -m pytest -m corpus_audit        # full-corpus audit pass (slow)
-npm test                                 # UI unit tests
-npm run test:e2e                         # Playwright e2e
+npm test                                      # Python unit, integration and golden tests
+ALEPHTAV_ROOT_DIR="$(mktemp -d)" npm run test:e2e  # local UI with disposable fixtures
+npx playwright test -c playwright.pages.config.ts  # public build without the API
 ```
 
 Markers: `no_seeded_repo` (skips fixture bootstrap),
@@ -266,9 +271,10 @@ Defined in `.claude/commands/`. Notable: `/validate`, `/lint`, `/fix-lint`,
 
 ---
 
-## Known gaps (informational)
+## CI and publishing
 
-- `.github/settings.yml` requires the `validate`, `test`, and `audit` status
-  checks on `main`, but `.github/workflows/` does not exist yet. The local
-  `validate_content.py` and pytest suites are the substitute today; adding
-  those workflows is a separate task.
+The [workflows](.github/workflows/) include the `validate`, `test`, and `audit`
+checks listed in `.github/settings.yml`. The test job includes the separate
+Pages suite. On changes to `app/ui/`, the npm manifests or the Pages workflow
+on `main`, `pages.yml` builds with `VITE_PUBLIC_SITE=true` and deploys
+`dist/ui` under `/AlephTav/`. Keep the public tour independent of the API.
