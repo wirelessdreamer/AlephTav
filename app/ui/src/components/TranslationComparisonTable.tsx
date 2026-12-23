@@ -8,7 +8,6 @@ import {
   useBriefing,
   useBriefingGreekSources,
   useCodexStatus,
-  useConnectCodex,
   useCreateCodexSession,
   useFillPsalmPassage,
   useIdentifyPsalm,
@@ -34,6 +33,7 @@ import {
 } from '../hooks/useTranslations';
 import { type ArrangementPane, ArrangementWorkspace } from './ArrangementWorkspace';
 import { BriefingPanel } from './BriefingPanel';
+import { CodexSetup } from './CodexSetup';
 import {
   type ImportOptions,
   type ImportRequest,
@@ -340,7 +340,6 @@ export function TranslationComparisonTable({
 
   const codexStatusQuery = useCodexStatus();
   const codexStatus = codexStatusQuery.data;
-  const connectCodex = useConnectCodex();
   const saveVerseText = useSaveVerseText(psalmId, translationId);
   const guidanceQuery = useTranslationGuidance(psalmId, translationId);
   const guidance = guidanceQuery.data;
@@ -371,8 +370,12 @@ export function TranslationComparisonTable({
   const [pane, setPane] = useState<'verses' | ArrangementPane>('verses');
   const [arrangementId, setArrangementId] = useState<string | null>(null);
   const codexReady = codexStatus?.status === 'ready';
-  /** Why Codex actions are disabled, in the server's words. */
-  const codexHint = codexReady ? undefined : (codexStatus?.detail ?? 'Codex is not connected');
+  /** Why Codex actions are disabled: busy is a wait, anything else has a fix in the Codex panel. */
+  const codexHint = codexReady
+    ? undefined
+    : codexStatus?.status === 'busy'
+      ? 'Codex is busy with another task. This unlocks when it finishes.'
+      : `${codexStatus?.detail ?? 'Codex is not connected.'} The Codex panel at the top of this page shows how to fix it.`;
   const analysis = data?.analysis ?? null;
 
   useEffect(() => {
@@ -944,6 +947,25 @@ export function TranslationComparisonTable({
     () => rows.filter((row) => row.english_status === 'proposed' || row.english_status === 'draft'),
     [rows],
   );
+  /** Translate psalm, offered in the toolbar and again at the end of the briefing. */
+  const translateLabel = missingRows.length > 0 ? 'Translate psalm' : 'Retranslate psalm';
+  const nothingToTranslate = missingRows.length === 0 && replaceableRows.length === 0;
+  const translateDisabled = !codexReady || fillPassage.isPending || nothingToTranslate;
+  const translateHint =
+    codexHint ??
+    (nothingToTranslate ? 'No verse shown has English a retranslation would replace' : undefined);
+  function startTranslation() {
+    if (missingRows.length > 0) {
+      translate(missingRows);
+      return;
+    }
+    setRetranslation({
+      verses: replaceableRows.length,
+      kept: rows.length - replaceableRows.length,
+      unsavedGuidance: guidanceDraft.trim() !== (guidance?.translation_guidance ?? ''),
+      sameGuidance: replaceableRows.every((row) => row.english_guidance === 'current'),
+    });
+  }
 
   /** The section a row starts, so a band can be rendered above it. */
   function sectionOpening(row: ComparisonTableRow): PsalmAnalysisSection | null {
@@ -1109,48 +1131,13 @@ export function TranslationComparisonTable({
               </>
             ) : (
               <>
-                {codexStatus?.status === 'available' ? (
-                  <button
-                    type="button"
-                    disabled={connectCodex.isPending}
-                    onClick={() => connectCodex.mutate()}
-                  >
-                    {connectCodex.isPending ? 'Connecting…' : 'Connect Codex'}
-                  </button>
-                ) : null}
-                {connectCodex.isError ? (
-                  <span className="comparison-error">
-                    {readableError(connectCodex.error.message)}
-                  </span>
-                ) : null}
                 <button
                   type="button"
-                  disabled={
-                    !codexReady ||
-                    fillPassage.isPending ||
-                    (missingRows.length === 0 && replaceableRows.length === 0)
-                  }
-                  title={
-                    codexHint ??
-                    (missingRows.length === 0 && replaceableRows.length === 0
-                      ? 'No verse shown has English a retranslation would replace'
-                      : undefined)
-                  }
-                  onClick={() =>
-                    missingRows.length > 0
-                      ? translate(missingRows)
-                      : setRetranslation({
-                          verses: replaceableRows.length,
-                          kept: rows.length - replaceableRows.length,
-                          unsavedGuidance:
-                            guidanceDraft.trim() !== (guidance?.translation_guidance ?? ''),
-                          sameGuidance: replaceableRows.every(
-                            (row) => row.english_guidance === 'current',
-                          ),
-                        })
-                  }
+                  disabled={translateDisabled}
+                  title={translateHint}
+                  onClick={startTranslation}
                 >
-                  {missingRows.length > 0 ? 'Translate psalm' : 'Retranslate psalm'}
+                  {translateLabel}
                 </button>
                 <button
                   type="button"
@@ -1194,6 +1181,8 @@ export function TranslationComparisonTable({
           </div>
         </div>
       </header>
+
+      <CodexSetup />
 
       {report ? (
         <div
@@ -1283,6 +1272,12 @@ export function TranslationComparisonTable({
           savedGuidance={guidance?.translation_guidance ?? ''}
           codex={{ ready: codexReady, hint: codexHint, busy: Boolean(batch) }}
           onPrepare={() => void brief()}
+          translate={{
+            label: translateLabel,
+            disabled: translateDisabled,
+            hint: translateHint,
+            run: startTranslation,
+          }}
         /> : null}
         {briefingSources.error ? <p className="comparison-error" role="alert">
           Could not load Greek reading context. Your saved briefing is available.{' '}
@@ -1306,6 +1301,7 @@ export function TranslationComparisonTable({
             hint: codexHint,
             busy: Boolean(batch),
             draft: () => void draftSetting(),
+            session: ensureSession,
           }}
         />
       ) : null}

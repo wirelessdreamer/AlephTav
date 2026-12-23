@@ -9,7 +9,8 @@ param(
     [int]$UiPort = 43173,
     [switch]$Yes,
     [switch]$Install,
-    [switch]$Rebuild
+    [switch]$Rebuild,
+    [switch]$SkipVoices
 )
 
 $ErrorActionPreference = 'Stop'
@@ -393,6 +394,17 @@ function Install-ProjectDependencies {
     }
 }
 
+function Ensure-ReadAlongVoices {
+    # Builds .venv-tts and downloads the voice models when missing or out of date; instant
+    # otherwise. Read-along is optional, so a failure warns and the app still starts.
+    $PSNativeCommandUseErrorActionPreference = $false
+    Write-Setup 'Checking read-along voices'
+    & $VenvPython 'scripts/setup_tts.py'
+    if ($LASTEXITCODE -ne 0) {
+        Write-Warning '[setup] Read-along voices could not be installed; the rest of the app works. Re-run setup to try again.'
+    }
+}
+
 function Run-DataPipeline {
     if ($DataMode -eq 'fixture') {
         Invoke-Step 'Bootstrapping fixture data' {
@@ -595,6 +607,13 @@ try {
     }
     else {
         Write-Setup 'Skipping data bootstrap/rebuild.'
+    }
+
+    if (-not $SkipVoices) {
+        Ensure-ReadAlongVoices
+    }
+    else {
+        Write-Setup 'Skipping read-along voices.'
     }
 
     if (-not $SkipStart) {

@@ -19,16 +19,20 @@ waiting forever.
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import threading
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any, Protocol
 
-from app.core.errors import GenerationError
+from app.core.config import get_settings
+from app.core.errors import GenerationError, ValidationError
 
 CLIENT_NAME = "alephtav-workbench"
 CLIENT_VERSION = "0.1.0"
@@ -70,6 +74,11 @@ INPUT_METHODS = frozenset({"item/tool/requestUserInput"})
 
 DENIED_MESSAGE = "Translation mode does not permit system changes."
 
+NOT_FOUND_MESSAGE = (
+    "The codex program could not be found. Open the Codex setup panel to see where "
+    "AlephTav looked, then set the path to codex there."
+)
+
 #: How long a turn may go without a single message from Codex before it is stopped.
 #: A healthy turn streams events throughout; silence this long means the upstream
 #: model stream has stalled, and waiting on it would hold the client indefinitely.
@@ -106,15 +115,18 @@ class StdioTransport:
         # reads AGENTS.md and explores the codebase before every answer, which slows each
         # turn and adds commentary; the prompt already carries all the evidence.
         self._workdir = tempfile.mkdtemp(prefix="alephtav-codex-")
+        # Kept so a Codex that fails to start can say why ("node" not found, say).
+        self._stderr = tempfile.TemporaryFile("w+", encoding="utf-8")  # noqa: SIM115
         self._process = subprocess.Popen(  # noqa: S603
             [resolved, "app-server", "--listen", "stdio://"],
             cwd=self._workdir,
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
-            stderr=subprocess.DEVNULL,
+            stderr=self._stderr,
             text=True,
             encoding="utf-8",
             bufsize=1,
+            env=_child_env(),
         )
 
     def send(self, message: dict[str, Any]) -> None:
@@ -128,6 +140,15 @@ class StdioTransport:
             return ""
         return self._process.stdout.readline()
 
+    def stderr_tail(self, chars: int = 1500) -> str:
+        """The end of what Codex wrote to stderr: its reason, when it exits early."""
+        try:
+            self._stderr.flush()
+            self._stderr.seek(0)
+            return self._stderr.read()[-chars:].strip()
+        except (OSError, ValueError):
+            return ""
+
     def close(self) -> None:
         if self._process.poll() is None:
             try:
@@ -135,12 +156,187 @@ class StdioTransport:
                 self._process.wait(timeout=5)
             except Exception:  # pragma: no cover - best effort shutdown
                 self._process.kill()
+        self._stderr.close()
         shutil.rmtree(self._workdir, ignore_errors=True)
 
 
+def _said(transport: Transport) -> str:
+    """What Codex printed before it went away, to append to the error."""
+    tail = getattr(transport, "stderr_tail", lambda: "")()
+    return f". Codex said: {tail}" if tail else ""
+
+
+def _settings_file() -> Path:
+    """Where the path chosen in the workbench is kept: this machine only, never committed."""
+    return get_settings().root_dir / "data" / "local" / "codex.json"
+
+
+def configured_executable() -> str | None:
+    """The codex path set in the workbench, if one was set."""
+    try:
+        value = json.loads(_settings_file().read_text(encoding="utf-8")).get("executable")
+    except (OSError, ValueError, AttributeError):
+        return None
+    return str(value).strip() or None if isinstance(value, str) else None
+
+
+def _system_path() -> str:
+    """PATH as Windows has it now, not as it was when this server started.
+
+    A server started from a long-lived terminal keeps that terminal's PATH, so a
+    program installed since (or a PATH edited since) stays invisible to it.
+    """
+    if sys.platform != "win32":
+        return ""
+    import winreg
+
+    system_key = r"SYSTEM\CurrentControlSet\Control\Session Manager\Environment"
+    parts: list[str] = []
+    for hive, key in (
+        (winreg.HKEY_LOCAL_MACHINE, system_key),
+        (winreg.HKEY_CURRENT_USER, "Environment"),
+    ):
+        try:
+            with winreg.OpenKey(hive, key) as handle:
+                parts.append(os.path.expandvars(str(winreg.QueryValueEx(handle, "Path")[0])))
+        except OSError:
+            continue
+    return os.pathsep.join(parts)
+
+
+def _known_locations() -> list[Path]:
+    """Where the Codex installers put the binary, newest desktop build first."""
+    home = Path.home()
+    if sys.platform == "win32":
+        appdata = Path(os.environ.get("APPDATA", home / "AppData" / "Roaming"))
+        local = Path(os.environ.get("LOCALAPPDATA", home / "AppData" / "Local"))
+        bundled = sorted(
+            (local / "OpenAI" / "Codex" / "bin").glob("*/codex.exe"),
+            key=lambda path: path.stat().st_mtime,
+            reverse=True,
+        )
+        return [appdata / "npm" / "codex.cmd", *bundled]
+    return [
+        home / ".local" / "bin" / "codex",
+        home / ".npm-global" / "bin" / "codex",
+        Path("/usr/local/bin/codex"),
+        Path("/opt/homebrew/bin/codex"),
+    ]
+
+
+def locate_codex() -> dict[str, Any]:
+    """Find the codex binary and say where it was found, or everywhere it was looked for.
+
+    Order: the path set in the workbench, this server's PATH, the system PATH as it
+    is now, then where the installers put it.
+    """
+    searched: list[str] = []
+    configured = configured_executable()
+    configured_problem = None
+    if configured:
+        searched.append(f"Path set in the workbench: {configured}")
+        if Path(configured).is_file():
+            return _located(configured, "configured", searched, configured)
+        configured_problem = f"The path set in the workbench does not exist: {configured}"
+
+    searched.append("This server's PATH")
+    found = shutil.which("codex")
+    if found:
+        return _located(found, "path", searched, configured)
+
+    system_path = _system_path()
+    if system_path:
+        searched.append("The Windows PATH as it is now (user and system)")
+        found = shutil.which("codex", path=system_path)
+        if found:
+            return _located(found, "system_path", searched, configured)
+
+    for location in _known_locations():
+        searched.append(str(location))
+        if location.is_file():
+            return _located(str(location), "known_location", searched, configured)
+
+    return {
+        "path": None,
+        "source": None,
+        "searched": searched,
+        "configured": configured,
+        "configured_problem": configured_problem,
+    }
+
+
+def _located(path: str, source: str, searched: list[str], configured: str | None) -> dict[str, Any]:
+    return {
+        "path": path,
+        "source": source,
+        "searched": searched,
+        "configured": configured,
+        "configured_problem": None,
+    }
+
+
 def codex_executable() -> str | None:
-    """Path to the local ``codex`` binary, or None when it is not installed."""
-    return shutil.which("codex")
+    """Path to the local ``codex`` binary, or None when it cannot be found."""
+    return locate_codex()["path"]
+
+
+def set_configured_executable(path: str | None) -> dict[str, Any]:
+    """Use this codex binary from now on; empty or None goes back to searching for it.
+
+    The path is checked by running ``codex --version`` so a wrong file is refused
+    here rather than failing later, mid-briefing.
+    """
+    if _ACTIVE_CLIENT is not None and _ACTIVE_CLIENT.active_turn is not None:
+        raise ValidationError("Codex is running a turn. Change its path when the turn finishes.")
+    value = (path or "").strip().strip('"')
+    target = _settings_file()
+    if not value:
+        target.unlink(missing_ok=True)
+        return {"configured": None}
+    if not Path(value).is_file():
+        raise ValidationError(f"No file at {value}")
+    version = _codex_version(value)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps({"executable": value}, indent=2) + "\n", encoding="utf-8")
+    shutdown()  # the next connect starts the binary just chosen
+    return {"configured": value, "version": version}
+
+
+def _codex_version(executable: str) -> str:
+    try:
+        completed = subprocess.run(  # noqa: S603
+            [executable, "--version"],
+            capture_output=True,
+            text=True,
+            timeout=30,
+            env=_child_env(),
+        )
+    except (OSError, subprocess.TimeoutExpired) as error:
+        raise ValidationError(f"Could not run {executable}: {error}") from error
+    output = (completed.stdout or completed.stderr).strip()
+    if completed.returncode != 0 or "codex" not in output.lower():
+        raise ValidationError(f"{executable} does not look like Codex: {output or 'no output'}")
+    return output
+
+
+def _child_env() -> dict[str, str]:
+    """This server's environment with the current system PATH's missing entries appended.
+
+    The npm ``codex.cmd`` launches ``node`` from PATH, which a stale PATH may lack too.
+    Entries already present are not repeated: ``cmd.exe``, which runs ``codex.cmd``,
+    stops finding anything on a PATH longer than 8191 characters, and appending a
+    whole second copy of a long PATH crosses that.
+    """
+    env = dict(os.environ)
+    seen: set[str] = set()
+    merged: list[str] = []
+    for entry in [*env.get("PATH", "").split(os.pathsep), *_system_path().split(os.pathsep)]:
+        key = os.path.normcase(entry.strip().rstrip("\\/"))
+        if key and key not in seen:
+            seen.add(key)
+            merged.append(entry.strip())
+    env["PATH"] = os.pathsep.join(merged)
+    return env
 
 
 @dataclass
@@ -148,7 +344,8 @@ class CodexAppServerClient:
     """JSON-RPC client for a managed app-server process."""
 
     transport: Transport | None = None
-    executable: str = "codex"
+    #: None finds the binary with :func:`codex_executable`.
+    executable: str | None = None
     _next_id: int = 1
     initialized: bool = False
     denied_events: list[dict[str, Any]] = field(default_factory=list)
@@ -179,9 +376,10 @@ class CodexAppServerClient:
 
     def _ensure_transport(self) -> Transport:
         if self.transport is None:
-            if shutil.which(self.executable) is None:
-                raise GenerationError(f"Codex executable not found on PATH: {self.executable}")
-            self.transport = StdioTransport(self.executable)
+            executable = self.executable or codex_executable()
+            if executable is None or shutil.which(executable) is None:
+                raise GenerationError(NOT_FOUND_MESSAGE)
+            self.transport = StdioTransport(executable)
         return self.transport
 
     # -- JSON-RPC plumbing -------------------------------------------------
@@ -232,7 +430,9 @@ class CodexAppServerClient:
         while True:
             line = transport.readline()
             if not line:
-                raise GenerationError(f"Codex app server disconnected during {method}")
+                raise GenerationError(
+                    f"Codex app server disconnected during {method}{_said(transport)}"
+                )
             line = line.strip()
             if not line:
                 continue
@@ -324,7 +524,9 @@ class CodexAppServerClient:
             line = transport.readline()
             self._last_message_at = time.monotonic()
             if not line:
-                raise GenerationError("Codex app server disconnected during turn")
+                raise GenerationError(
+                    f"Codex app server disconnected during turn{_said(transport)}"
+                )
             line = line.strip()
             if not line:
                 continue
@@ -477,14 +679,26 @@ def active_client() -> CodexAppServerClient | None:
     return _ACTIVE_CLIENT
 
 
-def connect() -> CodexAppServerClient:
-    """Start and initialise the managed app server (idempotent)."""
+def connect(restart: bool = False) -> CodexAppServerClient:
+    """Start and initialise the managed app server (idempotent).
+
+    ``restart`` stops the running one first, for an app server that has died.
+    """
     global _ACTIVE_CLIENT
+    if restart and _ACTIVE_CLIENT is not None:
+        if _ACTIVE_CLIENT.active_turn is not None:
+            raise ValidationError("Codex is running a turn. Restart it when the turn finishes.")
+        shutdown()
     if _ACTIVE_CLIENT is None or not _ACTIVE_CLIENT.initialized:
-        if codex_executable() is None:
-            raise GenerationError("Codex executable not found on PATH")
-        client = CodexAppServerClient()
-        client.connect()
+        executable = codex_executable()
+        if executable is None:
+            raise GenerationError(NOT_FOUND_MESSAGE)
+        client = CodexAppServerClient(executable=executable)
+        try:
+            client.connect()
+        except (OSError, GenerationError) as error:
+            client.close()
+            raise GenerationError(f"Codex at {executable} did not start: {error}") from error
         _ACTIVE_CLIENT = client
     return _ACTIVE_CLIENT
 
@@ -537,17 +751,37 @@ def _is_signed_in(account: dict[str, Any]) -> bool:
     return bool(account.get("account") or account.get("authMode") or account.get("planType"))
 
 
+def _location_fields(client: CodexAppServerClient | None) -> dict[str, Any]:
+    """Which codex binary is in use and how it was found, for troubleshooting.
+
+    When none was found, ``searched`` lists every place that was looked.
+    """
+    location = locate_codex()
+    running = client.executable if client is not None and client.transport is not None else None
+    executable = running or codex_executable()
+    return {
+        "executable": executable,
+        "executable_source": location["source"] if location["path"] == executable else None,
+        "configured_executable": location["configured"],
+        "configured_problem": location["configured_problem"],
+        "searched": location["searched"],
+    }
+
+
 def describe_status(client: CodexAppServerClient | None = None) -> dict[str, Any]:
     """Local provider status for the settings panel (FR-1, FR-2).
 
     Never includes tokens or any credential material.
     """
-    if codex_executable() is None and (client is None or client.transport is None):
+    location = _location_fields(client)
+    if location["executable"] is None:
         return {
             "provider": PROVIDER_NAME,
             "status": STATUS_NOT_INSTALLED,
-            "detail": "The codex executable was not found on PATH.",
+            "detail": location["configured_problem"]
+            or "AlephTav could not find the codex program on this computer.",
             "local_only": True,
+            **location,
         }
     if client is None or not client.initialized:
         return {
@@ -555,6 +789,7 @@ def describe_status(client: CodexAppServerClient | None = None) -> dict[str, Any
             "status": STATUS_AVAILABLE,
             "detail": "Codex is installed. Connect to start the local app server.",
             "local_only": True,
+            **location,
         }
     if client.active_turn is not None:
         # Asking for the account would queue behind the turn, so the status check
@@ -564,6 +799,7 @@ def describe_status(client: CodexAppServerClient | None = None) -> dict[str, Any
             "status": STATUS_BUSY,
             "detail": "Codex is running a turn.",
             "local_only": True,
+            **location,
         }
     try:
         account = client.account()
@@ -573,6 +809,7 @@ def describe_status(client: CodexAppServerClient | None = None) -> dict[str, Any
             "status": STATUS_ERROR,
             "detail": str(error),
             "local_only": True,
+            **location,
         }
     if not _is_signed_in(account):
         return {
@@ -580,12 +817,14 @@ def describe_status(client: CodexAppServerClient | None = None) -> dict[str, Any
             "status": STATUS_NOT_SIGNED_IN,
             "detail": "Sign in with ChatGPT through Codex to continue.",
             "local_only": True,
+            **location,
         }
     return {
         "provider": PROVIDER_NAME,
         "status": STATUS_READY,
         "detail": "Connected to the local Codex app server.",
         "local_only": True,
+        **location,
         # Only mode and plan; the account record also carries an email, which
         # the panel has no need for.
         **_account_details(account),

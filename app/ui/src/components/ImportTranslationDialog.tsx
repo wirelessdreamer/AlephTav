@@ -2,6 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 
 import type { Collection, PsalmIdentification, PsalmSummary } from '../types';
 import type { ArrangementPane } from './ArrangementWorkspace';
+import { CodexSetup } from './CodexSetup';
 
 export interface ImportStep {
   key: string;
@@ -186,6 +187,8 @@ export function ImportTranslationDialog({
           ×
         </button>
       </header>
+
+      {!started ? <CodexSetup /> : null}
 
       {!started ? (
         <form

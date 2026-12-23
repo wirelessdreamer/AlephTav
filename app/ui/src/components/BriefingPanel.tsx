@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useId, useState } from 'react';
+import { Fragment, useEffect, useId, useRef, useState } from 'react';
 import { useBriefingDecisions } from '../hooks/useBriefingDecisions';
 
 import type { BriefingGreekSources, BriefingQuestion, ComparisonTableRow, PsalmBriefing, TranslationContextEvent } from '../types';
@@ -15,6 +15,8 @@ interface Props {
   savedGuidance: string;
   codex: { ready: boolean; hint?: string; busy: boolean };
   onPrepare: () => void;
+  /** Translate psalm, offered as the next step once the questions are answered. */
+  translate?: { label: string; disabled: boolean; hint?: string; run: () => void };
   rows: ComparisonTableRow[];
   greekSources?: BriefingGreekSources;
   sourcesLoading?: boolean;
@@ -66,6 +68,7 @@ export function BriefingPanel({
   savedGuidance,
   codex,
   onPrepare,
+  translate,
   rows, greekSources, sourcesLoading = false, history, englishLayer,
 }: Props) {
   const recorded = useBriefingDecisions(psalmId, translationId, briefing, history);
@@ -84,6 +87,17 @@ export function BriefingPanel({
   }
   const [collapsed, setCollapsed] = useState(false);
   const bodyId = useId();
+  const panelRef = useRef<HTMLElement>(null);
+  /** Fold the briefing away and bring its heading, and the toolbar above it, into view. */
+  function close() {
+    setCollapsed(true);
+    panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  const answered = Object.values(recorded.decisions).filter(note => note.answer.trim()).length;
+  const anyRecorded = Object.values(recorded.decisions).some(note => note.answer.trim() || note.notes.trim());
+  /** When the last answer or note for this briefing reached the history. */
+  const savedAt = [...history].reverse().find(event => event.kind === 'briefing_decision'
+    && event.annotations?.some(note => note.briefing_run_id === briefing?.run_id))?.created_at;
   useEffect(() => { setCollapsed(false); }, [briefing?.run_id]);
 
   function answer(index: number, value: Answer | null) {
@@ -93,7 +107,7 @@ export function BriefingPanel({
   }
 
   return (
-    <section className="guidance-panel briefing-panel" aria-label="Translator's briefing">
+    <section ref={panelRef} className="guidance-panel briefing-panel" aria-label="Translator's briefing">
       <div className="briefing-panel__head">
         <div className="briefing-panel__intro">
           <h3><button type="button" className="briefing-panel__toggle" aria-expanded={!collapsed}
@@ -105,6 +119,7 @@ export function BriefingPanel({
             Explore the psalm's background and key translation choices with Codex. Answer the
             questions you want to settle. Saved answers and notes automatically guide translation.
           </p>
+          {!codex.ready ? <p className="codex-blocked" role="note">{codex.hint ?? 'Codex is not connected.'}</p> : null}
           {briefing && sourcesLoading ? <p role="status">Loading Greek reading context… Your saved answers are ready.</p> : null}
           {briefing ? <p className="briefing-saved-summary">
             {Object.values(recorded.decisions).filter(note => note.answer.trim()).length} of {briefing.questions.length} questions answered
@@ -228,14 +243,35 @@ export function BriefingPanel({
             })}
           </ol>
 
-          <div role="status" className="briefing-save-status">
-            {recorded.error ? <>Could not save to history. Your edits are kept on this device.
-              <button type="button" onClick={recorded.retry}>Retry saving decisions</button>
-              <span className="basis">{recorded.error}</span>
-            </> : recorded.pending ? 'Saving briefing decisions…'
-              : Object.values(recorded.decisions).some(note => note.answer.trim() || note.notes.trim())
-                ? 'Briefing decisions saved.' : 'No briefing decisions selected yet. Answers and notes save automatically.'}
-          </div>
+          <footer className={`briefing-footer${recorded.error ? ' briefing-footer--error' : ''}`}>
+            <div role="status" className="briefing-footer__state">
+              {recorded.error ? <>
+                <strong>Not saved yet.</strong> Your edits are kept on this device until they reach the history.
+                <span className="basis">{recorded.error}</span>
+              </> : recorded.pending ? <strong>Saving your answers…</strong>
+                : anyRecorded ? <>
+                  <span><strong>✓ Saved</strong> · {answered} of {briefing.questions.length} answered
+                    {savedAt ? <> · {new Date(savedAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}</> : null}</span>
+                  <span className="basis">Your answers and notes guide every translation run of this psalm here.</span>
+                </> : <>
+                  <strong>Nothing answered yet.</strong>
+                  <span className="basis">Answers and notes save as you go.</span>
+                </>}
+            </div>
+            <div className="briefing-footer__actions">
+              <button type="button" disabled={!recorded.pending && !recorded.error}
+                onClick={() => void recorded.flush()}>
+                {recorded.error ? 'Retry saving' : recorded.pending ? 'Saving…' : 'Saved'}
+              </button>
+              {translate ? <button type="button" className="btn-primary"
+                disabled={translate.disabled || codex.busy || Boolean(recorded.error)}
+                title={recorded.error ? 'Save your answers first' : codex.busy ? 'A translation is already running' : translate.hint}
+                onClick={() => { translate.run(); close(); }}>
+                {codex.busy ? 'Translation running…' : <>{translate.label} <span aria-hidden="true">→</span></>}
+              </button> : null}
+              <button type="button" className="btn-ghost" onClick={close}>Done — close briefing</button>
+            </div>
+          </footer>
         </>
       )}
       <TranslationContextHistory events={history} />

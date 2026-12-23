@@ -17,7 +17,7 @@ from typing import Any
 
 import pytest
 
-from app.core.errors import GenerationError
+from app.core.errors import GenerationError, ValidationError
 from app.llm.adapters import ADAPTERS, build_adapter
 from app.llm.adapters.codex_app_server import CodexAppServerAdapter
 from app.llm.base import GenerationRequest
@@ -639,12 +639,172 @@ def test_transport_runs_codex_in_an_empty_directory_outside_the_repository(monke
     assert not workdir.exists()
 
 
-def test_client_reports_a_clear_error_when_codex_is_not_on_path(monkeypatch) -> None:
-    monkeypatch.setattr(codex.shutil, "which", lambda name: None)
+def test_client_reports_a_clear_error_when_codex_is_not_found(monkeypatch) -> None:
+    monkeypatch.setattr(codex, "codex_executable", lambda: None)
     client = codex.CodexAppServerClient()
 
-    with pytest.raises(GenerationError, match="not found on PATH"):
+    with pytest.raises(GenerationError, match="could not be found"):
         client.connect()
+
+
+@pytest.fixture
+def no_codex_anywhere(monkeypatch, tmp_path):
+    """No codex on this server's PATH, the system PATH or an install folder; no saved path."""
+    monkeypatch.setattr(codex, "_settings_file", lambda: tmp_path / "local" / "codex.json")
+    monkeypatch.setattr(codex.shutil, "which", lambda name, path=None: None)
+    monkeypatch.setattr(codex, "_system_path", lambda: "")
+    monkeypatch.setattr(codex, "_known_locations", lambda: [tmp_path / "npm" / "codex.cmd"])
+    return tmp_path
+
+
+def test_codex_is_found_on_the_current_system_path_when_this_servers_path_is_stale(
+    monkeypatch, no_codex_anywhere
+) -> None:
+    """Regression: a server started from an old terminal kept a PATH without codex on it,
+    so every Codex button said codex was not installed."""
+    npm = r"C:\Users\me\AppData\Roaming\npm"
+    monkeypatch.setattr(codex, "_system_path", lambda: npm)
+    monkeypatch.setattr(
+        codex.shutil, "which", lambda name, path=None: npm + r"\codex.CMD" if path else None
+    )
+
+    found = codex.locate_codex()
+
+    assert found["path"] == npm + r"\codex.CMD"
+    assert found["source"] == "system_path"
+
+
+def test_codex_is_found_in_its_install_folder_when_no_path_has_it(no_codex_anywhere) -> None:
+    installed = no_codex_anywhere / "npm" / "codex.cmd"
+    installed.parent.mkdir()
+    installed.write_text("@echo off\n")
+
+    found = codex.locate_codex()
+
+    assert found["path"] == str(installed)
+    assert found["source"] == "known_location"
+
+
+def test_status_lists_every_place_looked_when_codex_is_missing(no_codex_anywhere) -> None:
+    status = codex.describe_status(None)
+
+    assert status["status"] == codex.STATUS_NOT_INSTALLED
+    assert status["executable"] is None
+    assert status["searched"] == [
+        "This server's PATH",
+        str(no_codex_anywhere / "npm" / "codex.cmd"),
+    ]
+
+
+def test_a_path_set_in_the_workbench_is_checked_saved_and_used_first(
+    monkeypatch, no_codex_anywhere
+) -> None:
+    chosen = no_codex_anywhere / "bin" / "codex.exe"
+    chosen.parent.mkdir()
+    chosen.write_text("")
+    monkeypatch.setattr(codex, "_codex_version", lambda path: "codex-cli 9.9.9")
+
+    result = codex.set_configured_executable(f'"{chosen}"')
+
+    assert result == {"configured": str(chosen), "version": "codex-cli 9.9.9"}
+    status = codex.describe_status(None)
+    assert status["status"] == codex.STATUS_AVAILABLE
+    assert status["executable"] == str(chosen)
+    assert status["executable_source"] == "configured"
+
+    assert codex.set_configured_executable("") == {"configured": None}
+    assert codex.describe_status(None)["status"] == codex.STATUS_NOT_INSTALLED
+
+
+def test_a_path_to_a_missing_file_is_refused(no_codex_anywhere) -> None:
+    with pytest.raises(ValidationError, match="No file at"):
+        codex.set_configured_executable(str(no_codex_anywhere / "nope.exe"))
+    assert codex.configured_executable() is None
+
+
+def test_a_path_to_something_other_than_codex_is_refused(monkeypatch, no_codex_anywhere) -> None:
+    other = no_codex_anywhere / "python.exe"
+    other.write_text("")
+
+    class Completed:
+        returncode = 0
+        stdout = "Python 3.11.9"
+        stderr = ""
+
+    monkeypatch.setattr(codex.subprocess, "run", lambda *args, **kwargs: Completed())
+
+    with pytest.raises(ValidationError, match="does not look like Codex"):
+        codex.set_configured_executable(str(other))
+    assert codex.configured_executable() is None
+
+
+def test_a_saved_path_that_has_gone_missing_is_reported(no_codex_anywhere) -> None:
+    settings = no_codex_anywhere / "local" / "codex.json"
+    settings.parent.mkdir()
+    settings.write_text(json.dumps({"executable": str(no_codex_anywhere / "gone.exe")}))
+
+    status = codex.describe_status(None)
+
+    assert status["status"] == codex.STATUS_NOT_INSTALLED
+    assert "does not exist" in status["detail"]
+    assert status["configured_executable"] == str(no_codex_anywhere / "gone.exe")
+
+
+def test_the_child_path_adds_only_missing_system_entries(monkeypatch) -> None:
+    """Regression: appending the whole system PATH to a fresh one doubled it past the
+    8191 characters cmd.exe can search, so codex.cmd could not find node."""
+    sep = codex.os.pathsep
+    # No drive letters: os.pathsep is ":" off Windows, which would split "C:\...".
+    monkeypatch.setenv("PATH", sep.join([r"\Windows\System32", r"\Program Files\nodejs"]))
+    monkeypatch.setattr(
+        codex,
+        "_system_path",
+        lambda: sep.join([r"\Windows\System32", r"\Users\me\AppData\Roaming\npm\\", ""]),
+    )
+
+    path = codex._child_env()["PATH"].split(sep)
+
+    assert path == [
+        r"\Windows\System32",
+        r"\Program Files\nodejs",
+        r"\Users\me\AppData\Roaming\npm\\",
+    ]
+
+
+def test_a_codex_that_exits_at_start_reports_what_it_printed() -> None:
+    class DeadTransport(FakeTransport):
+        def readline(self) -> str:
+            return ""
+
+        def stderr_tail(self) -> str:
+            return "'\"node\"' is not recognized as an internal or external command"
+
+    client = codex.CodexAppServerClient(transport=DeadTransport(lambda message, t: []))
+
+    with pytest.raises(GenerationError, match="node.*is not recognized"):
+        client.connect()
+
+
+def test_connect_with_restart_replaces_a_dead_app_server(monkeypatch) -> None:
+    dead = codex.CodexAppServerClient(transport=FakeTransport(lambda message, t: []))
+    dead.initialized = True
+    codex.set_active_client(dead)
+    started: list[str] = []
+
+    def fake_connect(self) -> dict[str, Any]:
+        started.append(str(self.executable))
+        self.initialized = True
+        return {}
+
+    monkeypatch.setattr(codex, "codex_executable", lambda: "/usr/bin/codex")
+    monkeypatch.setattr(codex.CodexAppServerClient, "connect", fake_connect)
+    try:
+        assert codex.connect() is dead
+        fresh = codex.connect(restart=True)
+        assert fresh is not dead and dead.transport is None
+        assert started == ["/usr/bin/codex"]
+    finally:
+        codex.set_active_client(None)
 
 
 def test_adapter_is_registered_and_normalises_a_turn_into_a_generation_response() -> None:

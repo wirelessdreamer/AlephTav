@@ -63,11 +63,32 @@ export function useCodexModels(enabled: boolean) {
 export function useConnectCodex() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: () => postJson<CodexStatus>('/codex/connect', {}),
+    /** `restart` stops a Codex app server that has died and starts a new one. */
+    mutationFn: (restart?: boolean) =>
+      postJson<CodexStatus>('/codex/connect', restart ? { restart: true } : {}),
     onSuccess: (status) => {
       queryClient.setQueryData(['codex-status'], status);
       queryClient.invalidateQueries({ queryKey: ['codex-models'] });
     },
+  });
+}
+
+/** Use this codex program; an empty path goes back to searching for one. */
+export function useSetCodexExecutable() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (path: string) => {
+      const response = await fetch('/codex/executable', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ path }),
+      });
+      if (!response.ok) {
+        throw new Error(await response.text());
+      }
+      return response.json() as Promise<CodexStatus>;
+    },
+    onSuccess: (status) => queryClient.setQueryData(['codex-status'], status),
   });
 }
 

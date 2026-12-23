@@ -3,6 +3,7 @@ import { useState, type ReactNode } from 'react';
 import { useOccurrenceContext } from '../hooks/useComparisonAssessments';
 import type { BriefingGreekSources, ComparisonTableRow, StudyToken, VerseNote } from '../types';
 import { ArrangementGreekSource } from './ArrangementGreekSource';
+import { ReadAlong } from './ReadAlong';
 import { RebuildReview } from './RebuildReview';
 import { positionHint, type RebuildProgress, type VerseCodex } from './verseActions';
 import { VerseHistoryPanel } from './VerseHistoryPanel';
@@ -609,6 +610,10 @@ export function VerseDetail({
 
       {tab === 'verse' ? (
         <>
+      <ReadAlong
+        unitId={unitId}
+        hasGreek={Boolean(greekSources?.by_mt_unit?.[unitId]?.units?.length)}
+      />
       {tokens.length > 0 ? (
         <div className="interlinear" dir="rtl" lang="he">
           {tokens.map((token) => {

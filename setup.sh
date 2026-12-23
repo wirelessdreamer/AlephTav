@@ -15,6 +15,7 @@ SKIP_INSTALL=0
 REBUILD=0
 SKIP_REBUILD=0
 SKIP_START=0
+SKIP_VOICES=0
 NONINTERACTIVE=0
 API_PORT=43174
 UI_PORT=43173
@@ -36,6 +37,7 @@ Options:
   --rebuild          Rebuild data even if the required outputs exist
   --skip-rebuild     Skip data bootstrap/rebuild
   --skip-start       Prepare the workspace without starting the app
+  --skip-voices      Don't install or check the read-along voices (.venv-tts)
   --api-port PORT    Override the API port (default: 43174)
   --ui-port PORT     Override the UI port (default: 43173)
   --yes              With --install, auto-approve system package manager commands
@@ -255,6 +257,10 @@ while [[ $# -gt 0 ]]; do
       ;;
     --skip-start)
       SKIP_START=1
+      shift
+      ;;
+    --skip-voices)
+      SKIP_VOICES=1
       shift
       ;;
     --api-port)
@@ -543,6 +549,14 @@ install_project_deps() {
   run_step "Installing Node dependencies" npm install
 }
 
+# Builds .venv-tts and downloads the voice models when missing or out of date; instant
+# otherwise. Read-along is optional, so a failure warns and the app still starts.
+ensure_read_along_voices() {
+  log "Checking read-along voices"
+  "${VENV_PYTHON}" scripts/setup_tts.py \
+    || warn "Read-along voices could not be installed; the rest of the app works. Re-run setup to try again."
+}
+
 run_data_pipeline() {
   if [[ "${DATA_MODE}" == "fixture" ]]; then
     run_step "Bootstrapping fixture data" "${VENV_PYTHON}" scripts/bootstrap_fixture_repo.py
@@ -673,6 +687,12 @@ if [[ "${SKIP_REBUILD}" -eq 0 ]]; then
   maybe_run_data_pipeline
 else
   log "Skipping data bootstrap/rebuild."
+fi
+
+if [[ "${SKIP_VOICES}" -eq 0 ]]; then
+  ensure_read_along_voices
+else
+  log "Skipping read-along voices."
 fi
 
 if [[ "${SKIP_START}" -eq 0 ]]; then

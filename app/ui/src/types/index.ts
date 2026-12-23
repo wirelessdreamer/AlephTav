@@ -1057,6 +1057,18 @@ export interface CodexStatus {
   local_only: boolean;
   auth_mode?: string | null;
   plan_type?: string | null;
+  /** The codex program in use or found, for troubleshooting; null when none was found. */
+  executable?: string | null;
+  /** How it was found: set in the workbench, this server's PATH, the current system PATH, or an install folder. */
+  executable_source?: 'configured' | 'path' | 'system_path' | 'known_location' | null;
+  /** The path set in the workbench, if any. */
+  configured_executable?: string | null;
+  /** Why the path set in the workbench was not used. */
+  configured_problem?: string | null;
+  /** Every place looked for codex, in order. */
+  searched?: string[];
+  /** `codex --version`, returned when a path is set. */
+  version?: string | null;
 }
 
 export interface CodexSession {
@@ -1450,6 +1462,8 @@ export interface ArrangementLine {
   liberty: LineLiberty;
   rationale: string;
   approvals: Approval[];
+  /** Each rewording of the line, oldest first: the old words, the new, and why. */
+  revisions?: LineRevision[];
 }
 
 export interface ArrangementSection {
@@ -1478,6 +1492,8 @@ export interface Arrangement {
   created_at: string;
   updated_at: string;
   audit_ids: string[];
+  /** Music services' copyright flags on the lyrics, oldest first. */
+  lyric_flags?: LyricFlag[];
 }
 
 export interface SungLine {
@@ -1586,6 +1602,109 @@ export interface ArrangementDraft {
   view: ArrangementView | null;
 }
 
+/* ---- Copyright flags on a setting's lyrics, and rewording with a reason ---- */
+
+export type RewordReason = 'too_close' | 'singability' | 'fidelity' | 'review_request';
+export type FlagRisk = 'high' | 'medium' | 'low';
+
+/** The longest word run a line shares with a public-domain translation, found locally. */
+export interface LyricOverlap {
+  source: string;
+  verse: number;
+  shared: string;
+  words: number;
+  ratio: number;
+  risk: FlagRisk;
+}
+
+export interface LineRevision {
+  revision_id: string;
+  previous_text: string;
+  text: string;
+  reason: RewordReason;
+  note: string;
+  flag_id: string | null;
+  proposal_id: string | null;
+  /** Codex's wording, when the reviewer edited it before accepting. */
+  proposed_text: string | null;
+  run_id: string | null;
+  finding: string | null;
+  overlap: LyricOverlap | null;
+  created_by: string;
+  created_at: string;
+}
+
+export interface LyricFlagLine {
+  line_id: string;
+  section_label: string;
+  text: string;
+  overlap: LyricOverlap | null;
+}
+
+export interface LyricFlagFinding {
+  line_id: string;
+  risk: FlagRisk;
+  /** The work the line resembles; empty when none. */
+  resembles: string;
+  basis: 'supplied' | 'recalled' | 'none';
+  closeness: 'reproduces' | 'adapts' | 'echoes' | 'none';
+  evidence: string;
+  direction: string;
+}
+
+export interface RewordProposal {
+  proposal_id: string;
+  line_id: string;
+  run_id: string;
+  previous_text: string;
+  text: string;
+  rationale: string;
+  status: 'open' | 'accepted' | 'superseded';
+  created_by: string;
+  created_at: string;
+}
+
+export interface LyricFlag {
+  flag_id: string;
+  service: string;
+  message: string;
+  status: 'open' | 'accepted' | 'flagged_again';
+  previous_flag_id: string | null;
+  reported_by: string;
+  reported_at: string;
+  /** Every written line as it was sent. */
+  lines: LyricFlagLine[];
+  analysis: {
+    run_id: string;
+    analysed_at: string;
+    analysed_by: string;
+    summary: string;
+    findings: LyricFlagFinding[];
+  } | null;
+  proposals: RewordProposal[];
+  resolution: {
+    outcome: 'accepted' | 'flagged_again';
+    note: string;
+    next_flag_id: string | null;
+    resolved_by: string;
+    resolved_at: string;
+  } | null;
+}
+
+/** Reporting or resolving a flag: the flag now open (or the one resolved), and the setting. */
+export interface LyricFlagChange {
+  flag_id: string;
+  view: ArrangementView;
+}
+
+/** One Codex turn on a flag; view is null when nothing was stored. */
+export interface LyricFlagRun {
+  status: CodexRun['status'];
+  error: string | null;
+  run_id: string;
+  view: ArrangementView | null;
+}
+
 /** What importing a pasted translation placed, and where. */
 export interface ImportResult {
   psalm_id: string;
@@ -1609,4 +1728,44 @@ export interface ImportResult {
   unplaced: Array<{ text: string; reason: string }>;
   /** Verses the paste does not translate. */
   missing: string[];
+}
+
+export type ReadAlongLang = 'he' | 'grc';
+export type ReadAlongMode = 'flow' | 'words';
+
+export interface ReadAlongVoice {
+  voice_id: string;
+  lang: ReadAlongLang;
+  label: string;
+  note: string;
+}
+
+export interface ReadAlongVoices {
+  voices: ReadAlongVoice[];
+  runtime: { available: boolean; python: string | null; message: string | null };
+  divine_name: string;
+}
+
+export interface ReadAlongWord {
+  token_id: string;
+  display: string;
+  /** a-z reading used for timing; shown when there is no IPA or transliteration. */
+  roman: string;
+  ipa: string | null;
+  transliteration?: string | null;
+  gloss?: string | null;
+  lemma?: string | null;
+  divine_name?: boolean;
+}
+
+export interface ReadAlongVerse {
+  unit_id: string;
+  lang: ReadAlongLang;
+  voice_id: string;
+  ref: string;
+  dir: 'rtl' | 'ltr';
+  cached: boolean;
+  words: ReadAlongWord[];
+  /** Per mode: the recording and each word's [start, end] in seconds. */
+  modes: Record<ReadAlongMode, { audio_url: string; spans: Array<[number, number]> }>;
 }

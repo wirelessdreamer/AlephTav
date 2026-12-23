@@ -47,10 +47,20 @@ def codex_status() -> dict:
 
 
 @router.post("/codex/connect")
-def codex_connect() -> dict:
+def codex_connect(payload: dict | None = None) -> dict:
     try:
-        client = codex.connect()
+        client = codex.connect(restart=bool((payload or {}).get("restart")))
         return codex.describe_status(client)
+    except Exception as error:
+        raise_as_http(error)
+
+
+@router.put("/codex/executable")
+def codex_set_executable(payload: dict) -> dict:
+    """Use this codex binary; an empty path goes back to searching for one."""
+    try:
+        result = codex.set_configured_executable(payload.get("path"))
+        return {**codex.describe_status(codex.active_client()), "version": result.get("version")}
     except Exception as error:
         raise_as_http(error)
 

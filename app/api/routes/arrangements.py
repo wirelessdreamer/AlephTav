@@ -6,6 +6,8 @@ from app.api.deps import raise_as_http
 from app.services import arrangement_service as arrangements
 from app.services import codex_app_server_service as codex
 from app.services import codex_arrangement_service as drafting
+from app.services import codex_lyric_flag_service as codex_flags
+from app.services import lyric_flag_service as flags
 
 router = APIRouter(tags=["arrangements"])
 
@@ -186,6 +188,124 @@ def approve_omission(psalm_id: str, arrangement_id: str, payload: dict) -> dict:
             reviewer_role=str(payload.get("reviewer_role", "")),
             rationale=str(payload.get("rationale", "")),
             note=str(payload.get("note", "")),
+        )
+    except Exception as error:
+        raise_as_http(error)
+
+
+def _text(payload: dict, key: str, default: str = "") -> str:
+    """A body field as text. Missing or JSON null reads as the default, not as "None"."""
+    value = payload.get(key)
+    return default if value is None else str(value)
+
+
+@router.get("/arrangements/reword-reasons")
+def list_reword_reasons() -> dict:
+    """The reasons a sung line may be reworded for, in order."""
+    reasons = flags.REWORD_REASONS.items()
+    return {"reasons": [{"key": key, "label": label} for key, label in reasons]}
+
+
+@router.post(BASE + "/{arrangement_id}/flags")
+def report_lyric_flag(psalm_id: str, arrangement_id: str, payload: dict) -> dict:
+    """Record that a music service refused the lyrics, with the lines as they were sent."""
+    try:
+        return flags.report_flag(
+            psalm_id,
+            arrangement_id,
+            message=_text(payload, "message"),
+            created_by=payload.get("created_by", "reviewer"),
+            service=_text(payload, "service", "suno"),
+            previous_flag_id=payload.get("previous_flag_id") or None,
+        )
+    except Exception as error:
+        raise_as_http(error)
+
+
+@router.post(BASE + "/{arrangement_id}/flags/{flag_id}/resolution")
+def resolve_lyric_flag(psalm_id: str, arrangement_id: str, flag_id: str, payload: dict) -> dict:
+    """Close a flag: the service accepted the lyrics, or flagged them again."""
+    try:
+        return flags.resolve_flag(
+            psalm_id,
+            arrangement_id,
+            flag_id,
+            outcome=str(payload.get("outcome", "")),
+            created_by=payload.get("created_by", "reviewer"),
+            note=_text(payload, "note"),
+            message=payload.get("message"),
+            service=payload.get("service"),
+        )
+    except Exception as error:
+        raise_as_http(error)
+
+
+@router.post(BASE + "/{arrangement_id}/lines/{line_id}/reword")
+def reword_line(psalm_id: str, arrangement_id: str, line_id: str, payload: dict) -> dict:
+    """Change a sung line's words with a reason and a note; the old words stay on the line."""
+    try:
+        return flags.reword_line(
+            psalm_id,
+            arrangement_id,
+            line_id,
+            text=_text(payload, "text"),
+            reason=str(payload.get("reason", "")),
+            note=_text(payload, "note"),
+            created_by=payload.get("created_by", "reviewer"),
+            flag_id=payload.get("flag_id") or None,
+        )
+    except Exception as error:
+        raise_as_http(error)
+
+
+@router.post(BASE + "/{arrangement_id}/flags/{flag_id}/proposals/{proposal_id}/accept")
+def accept_rewording(
+    psalm_id: str, arrangement_id: str, flag_id: str, proposal_id: str, payload: dict
+) -> dict:
+    """Reword a line as Codex proposed, or as the reviewer edited the proposal."""
+    try:
+        return flags.accept_proposal(
+            psalm_id,
+            arrangement_id,
+            flag_id,
+            proposal_id,
+            note=_text(payload, "note"),
+            created_by=payload.get("created_by", "reviewer"),
+            reason=str(payload.get("reason", "too_close")),
+            text=payload.get("text"),
+        )
+    except Exception as error:
+        raise_as_http(error)
+
+
+@router.post("/codex/psalms/{psalm_id}/arrangements/{arrangement_id}/flags/{flag_id}/analyse")
+def analyse_lyric_flag(psalm_id: str, arrangement_id: str, flag_id: str, payload: dict) -> dict:
+    """Have Codex find the lines that likely caused a flag."""
+    try:
+        return codex_flags.analyse_flag(
+            codex.require_client(),
+            _text(payload, "session_id"),
+            psalm_id,
+            arrangement_id,
+            flag_id,
+            created_by=payload.get("created_by", "codex"),
+        )
+    except Exception as error:
+        raise_as_http(error)
+
+
+@router.post("/codex/psalms/{psalm_id}/arrangements/{arrangement_id}/flags/{flag_id}/proposals")
+def propose_rewording(psalm_id: str, arrangement_id: str, flag_id: str, payload: dict) -> dict:
+    """Have Codex propose new words for a flag's lines at risk, or the lines named."""
+    try:
+        return codex_flags.propose_rewording(
+            codex.require_client(),
+            _text(payload, "session_id"),
+            psalm_id,
+            arrangement_id,
+            flag_id,
+            line_ids=payload.get("line_ids") or None,
+            created_by=payload.get("created_by", "codex"),
         )
     except Exception as error:
         raise_as_http(error)

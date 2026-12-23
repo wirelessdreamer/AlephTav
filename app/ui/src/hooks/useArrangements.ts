@@ -5,6 +5,9 @@ import type {
   ArrangementList,
   ArrangementSources,
   ArrangementView,
+  LyricFlagChange,
+  LyricFlagRun,
+  RewordReason,
 } from '../types';
 
 async function sendJson<T>(url: string, method: string, payload?: unknown): Promise<T> {
@@ -138,5 +141,152 @@ function useSettingTurn(psalmId: string | null, kind: 'draft' | 'import') {
       }
       void queryClient.invalidateQueries({ queryKey: ['arrangements', psalmId] });
     },
+  });
+}
+
+/* ---- Copyright flags on the lyrics, and rewording a line with its reason ---- */
+
+/**
+ * Show the setting's new view at once, then reread the setting and the list. A reworded
+ * line also changes what translation choices and source choices point at, as an edit does.
+ */
+function useFlagChanged(psalmId: string | null, arrangementId: string | null) {
+  const queryClient = useQueryClient();
+  return (view: ArrangementView | null) => {
+    if (view) queryClient.setQueryData(['arrangement', psalmId, arrangementId], view);
+    void queryClient.invalidateQueries({ queryKey: ['arrangement', psalmId, arrangementId] });
+    void queryClient.invalidateQueries({ queryKey: ['arrangements', psalmId] });
+    void queryClient.invalidateQueries({ queryKey: ['translation-choices', psalmId] });
+    void queryClient.invalidateQueries({
+      queryKey: ['arrangement-sources', psalmId, arrangementId],
+    });
+  };
+}
+
+const flagsPath = (psalmId: string | null, arrangementId: string | null) =>
+  `${base(psalmId as string)}/${arrangementId}/flags`;
+
+/** Record that a music service refused the lyrics, with the lines as they were sent. */
+export function useReportFlag(psalmId: string | null, arrangementId: string | null) {
+  const changed = useFlagChanged(psalmId, arrangementId);
+  return useMutation({
+    mutationFn: (payload: {
+      message: string;
+      service?: string;
+      previous_flag_id?: string | null;
+      created_by?: string;
+    }) => sendJson<LyricFlagChange>(flagsPath(psalmId, arrangementId), 'POST', payload),
+    onSuccess: (result) => changed(result.view),
+  });
+}
+
+/** Close an open flag: the service accepted the lyrics, or flagged them again. */
+export function useResolveFlag(psalmId: string | null, arrangementId: string | null) {
+  const changed = useFlagChanged(psalmId, arrangementId);
+  return useMutation({
+    mutationFn: ({
+      flagId,
+      ...payload
+    }: {
+      flagId: string;
+      outcome: 'accepted' | 'flagged_again';
+      note?: string;
+      message?: string;
+      service?: string;
+      created_by?: string;
+    }) =>
+      sendJson<LyricFlagChange>(
+        `${flagsPath(psalmId, arrangementId)}/${flagId}/resolution`,
+        'POST',
+        payload,
+      ),
+    onSuccess: (result) => changed(result.view),
+  });
+}
+
+/** Change a sung line's words, saying why. The old words stay on the line. */
+export function useRewordLine(psalmId: string | null, arrangementId: string | null) {
+  const changed = useFlagChanged(psalmId, arrangementId);
+  return useMutation({
+    mutationFn: ({
+      lineId,
+      ...payload
+    }: {
+      lineId: string;
+      text: string;
+      reason: RewordReason;
+      note: string;
+      flag_id?: string | null;
+      created_by?: string;
+    }) =>
+      sendJson<ArrangementView>(
+        `${base(psalmId as string)}/${arrangementId}/lines/${lineId}/reword`,
+        'POST',
+        payload,
+      ),
+    onSuccess: (view) => changed(view),
+  });
+}
+
+/** Reword a line as Codex proposed, or as the reviewer edited the proposal. */
+export function useAcceptProposal(psalmId: string | null, arrangementId: string | null) {
+  const changed = useFlagChanged(psalmId, arrangementId);
+  return useMutation({
+    mutationFn: ({
+      flagId,
+      proposalId,
+      ...payload
+    }: {
+      flagId: string;
+      proposalId: string;
+      note: string;
+      reason?: RewordReason;
+      text?: string;
+      created_by?: string;
+    }) =>
+      sendJson<ArrangementView>(
+        `${flagsPath(psalmId, arrangementId)}/${flagId}/proposals/${proposalId}/accept`,
+        'POST',
+        payload,
+      ),
+    onSuccess: (view) => changed(view),
+  });
+}
+
+const codexFlagPath = (psalmId: string | null, arrangementId: string | null, flagId: string) =>
+  `/codex/psalms/${psalmId as string}/arrangements/${arrangementId}/flags/${flagId}`;
+
+/** One Codex turn: which lines likely triggered the flag, and what they resemble. */
+export function useAnalyseFlag(psalmId: string | null, arrangementId: string | null) {
+  const changed = useFlagChanged(psalmId, arrangementId);
+  return useMutation({
+    mutationFn: ({ flagId, ...payload }: { flagId: string; session_id: string }) =>
+      sendJson<LyricFlagRun>(
+        `${codexFlagPath(psalmId, arrangementId, flagId)}/analyse`,
+        'POST',
+        payload,
+      ),
+    onSuccess: (result) => changed(result.view),
+  });
+}
+
+/** One Codex turn: new wording for the chosen lines, stored as proposals to review. */
+export function useProposeRewording(psalmId: string | null, arrangementId: string | null) {
+  const changed = useFlagChanged(psalmId, arrangementId);
+  return useMutation({
+    mutationFn: ({
+      flagId,
+      ...payload
+    }: {
+      flagId: string;
+      session_id: string;
+      line_ids?: string[];
+    }) =>
+      sendJson<LyricFlagRun>(
+        `${codexFlagPath(psalmId, arrangementId, flagId)}/proposals`,
+        'POST',
+        payload,
+      ),
+    onSuccess: (result) => changed(result.view),
   });
 }

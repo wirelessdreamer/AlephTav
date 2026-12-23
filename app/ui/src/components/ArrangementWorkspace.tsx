@@ -14,6 +14,7 @@ import { ArrangementEditor } from './ArrangementEditor';
 import { ArrangementLiberties } from './ArrangementLiberties';
 import { ArrangementSources } from './ArrangementSources';
 import { ArrangementText } from './ArrangementText';
+import { LyricFlags } from './LyricFlags';
 import { SourceOrigins } from './SourceOrigins';
 import { RequestStatus } from './RequestStatus';
 import { TranslationChoices } from './TranslationChoices';
@@ -31,7 +32,14 @@ interface Props {
   englishLayer: string;
   selectedId: string | null;
   onSelect: (arrangementId: string) => void;
-  codex: { ready: boolean; hint?: string; busy: boolean; draft: () => void };
+  codex: {
+    ready: boolean;
+    hint?: string;
+    busy: boolean;
+    draft: () => void;
+    /** The Codex session for this translation, started when first needed. */
+    session: () => Promise<string>;
+  };
 }
 
 function readable(error: unknown): string {
@@ -109,6 +117,11 @@ export function ArrangementWorkspace({
       >
         {arrangements.length === 0 ? 'Draft with Codex' : 'Draft another with Codex'}
       </button>
+      {!codex.ready ? (
+        <span className="codex-blocked" role="note">
+          {codex.hint ?? 'Codex is not connected.'}
+        </span>
+      ) : null}
       <button
         type="button"
         disabled={create.isPending}
@@ -218,6 +231,16 @@ export function ArrangementWorkspace({
       {create.error ? <p className="comparison-error">{readable(create.error)}</p> : null}
       {view.data && view.data.sung.length === 0 && pane !== 'arrangement' ?
         <p className="comparison-empty">This setting has no lines yet. Add lines in Arrangement to see its sources, liberties, and text.</p> : null}
+
+      {view.data && pane !== 'sources' ? (
+        <LyricFlags
+          key={view.data.arrangement.arrangement_id}
+          psalmId={psalmId}
+          view={view.data}
+          codex={codex}
+          readable={readable}
+        />
+      ) : null}
 
       {view.data ? (
         pane === 'arrangement' ? (

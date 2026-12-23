@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LyricFlagAnalysisOutput",
+  "description": "Why a music service may have refused a song setting's lyrics as copyrighted: the lines most likely to have caused it, most likely first.",
+  "type": "object",
+  "required": ["summary", "findings"],
+  "additionalProperties": false,
+  "properties": {
+    "summary": {
+      "description": "What most likely caused the flag, in a sentence or two.",
+      "type": "string",
+      "minLength": 1
+    },
+    "findings": {
+      "description": "Lines at some risk, most likely first. A line not listed is low risk.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["line_id", "risk", "resembles", "basis", "closeness", "evidence", "direction"],
+        "additionalProperties": false,
+        "properties": {
+          "line_id": {
+            "description": "The line's id exactly as given in the prompt.",
+            "type": "string",
+            "minLength": 1
+          },
+          "risk": {
+            "description": "How likely this line caused the flag.",
+            "type": "string",
+            "enum": ["high", "medium", "low"]
+          },
+          "resembles": {
+            "description": "The work the line resembles by name, e.g. 'King James Version' or a hymn's title; empty when none.",
+            "type": "string"
+          },
+          "basis": {
+            "description": "supplied: compared with text given in the prompt. recalled: recognised from the analyst's own knowledge of a published work, which the reviewer cannot check here. none: no work named.",
+            "type": "string",
+            "enum": ["supplied", "recalled", "none"]
+          },
+          "closeness": {
+            "description": "reproduces: its wording, small changes aside. adapts: follows it closely, reworded or re-metered. echoes: shares distinctive phrasing. none: no work named.",
+            "type": "string",
+            "enum": ["reproduces", "adapts", "echoes", "none"]
+          },
+          "evidence": {
+            "description": "The wording the line shares with the work, a few words at most (twelve at the very most); empty when none.",
+            "type": "string"
+          },
+          "direction": {
+            "description": "What to change in the line, in a sentence, keeping the Hebrew's sense.",
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

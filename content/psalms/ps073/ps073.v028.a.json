@@ -1,9 +1,112 @@
 {
   "alignments": [],
-  "alternate_rendering_ids": [],
-  "audit_ids": [],
-  "audit_records": [],
+  "alternate_rendering_ids": [
+    "rnd.ps073.v028.a.literal.alt.0001",
+    "rnd.ps073.v028.a.lyric.alt.0001"
+  ],
+  "audit_ids": [
+    "aud.ps073.v028.a.0001",
+    "aud.ps073.v028.a.0002",
+    "aud.ps073.v028.a.0003"
+  ],
+  "audit_records": [
+    {
+      "after_hash": "288149aca9cd49520c0fb8d839dbd5106c52d3fbee9980a92af8c0ca6f21122f",
+      "audit_id": "aud.ps073.v028.a.0001",
+      "before_hash": "bbce5344fe717549db4346d7bdd6194b5df0c121029d48b3ac436822ad4b39ad",
+      "change_type": "create",
+      "checks": [],
+      "created_at": "2026-12-08T12:54:46.922834+00:00",
+      "created_by": "codex",
+      "entity_id": "rnd.ps073.v028.a.literal.alt.0001",
+      "entity_type": "rendering",
+      "rationale": "Answers the preceding distance with nearness, repeats the opening's goodness, and retains the Hebrew ending.",
+      "review_signoff": {},
+      "summary": "Create rendering",
+      "triggered_by_issue": null,
+      "triggered_by_pr": null
+    },
+    {
+      "after_hash": "44313057f71889c1bd81b65381ba2d9032e0667fef3815a525c7beb186bedae7",
+      "audit_id": "aud.ps073.v028.a.0002",
+      "before_hash": "5817b3be49dfd2b51c8ea326a27bac3cb961278ccad9986d97a3dbc493e92390",
+      "change_type": "create",
+      "checks": [],
+      "created_at": "2026-12-08T12:55:43.223484+00:00",
+      "created_by": "codex",
+      "entity_id": "rnd.ps073.v028.a.lyric.alt.0001",
+      "entity_type": "rendering",
+      "rationale": "Nearness answers verse 27, while “good” returns to the opening confession.",
+      "review_signoff": {},
+      "summary": "Create rendering",
+      "triggered_by_issue": null,
+      "triggered_by_pr": null
+    },
+    {
+      "after_hash": "136d9ae4c6f1c7a42fdf3e57ce17ac379a6cd8b65959f688c6ef3106d9938bad",
+      "audit_id": "aud.ps073.v028.a.0003",
+      "before_hash": "31019c2880af0368be7cb278187f451fea864995aab3c5c2269cbb7d68f0a37f",
+      "change_type": "create",
+      "checks": [],
+      "created_at": "2026-12-08T13:10:17.579454+00:00",
+      "created_by": "codex-analysis",
+      "entity_id": "cmp.ps073.v028.a.0001",
+      "entity_type": "comparison_assessment",
+      "rationale": "codex analysis pass",
+      "review_signoff": {},
+      "summary": "Create comparison assessment",
+      "triggered_by_issue": null,
+      "triggered_by_pr": null
+    }
+  ],
   "canonical_rendering_ids": [],
+  "comparison_assessments": [
+    {
+      "accuracy_note": "Both versions preserve the speaker’s contrastive affirmation that nearness to God is good, the choice of Adonai Yahweh as refuge, and the intention to tell of all the addressee’s works.",
+      "accuracy_rating": "very_close",
+      "analyzed_text_hash": "90a397ae70ed6668e3429d0046c64c5bd0ea33a3107350f3a2b2c13bea8d4575",
+      "audit_ids": [
+        "aud.ps073.v028.a.0003"
+      ],
+      "comparison_id": "cmp.ps073.v028.a.0001",
+      "created_by": "codex-analysis",
+      "created_via": "codex",
+      "creative_liberties_note": "The lyric expresses “nearness to God” as “to be near God” and renders the final purpose clause conversationally.",
+      "display_reference": "Psalm 73:28",
+      "english_rendering_id": "rnd.ps073.v028.a.lyric.alt.0001",
+      "generation_run_id": "cxr.80c16c397bae",
+      "generator_provider": "codex-app-server",
+      "hebrew_text": "וַאֲנִ֤י׀ קִֽרֲבַ֥ת אֱלֹהִ֗ים לִ֫י־ט֥וֹב שַׁתִּ֤י׀ בַּאדֹנָ֣י יְהֹוִ֣ה מַחְסִ֑י לְ֝סַפֵּ֗ר כָּל־מַלְאֲכוֹתֶֽיךָ׃",
+      "literal_backbone": [
+        "But as for me, nearness to God is good for me.",
+        "I have made Adonai Yahweh my refuge.",
+        "To tell of all your works."
+      ],
+      "literal_rendering_id": "rnd.ps073.v028.a.literal.alt.0001",
+      "mt_reference": "Psalm 73:28",
+      "non_source_material": [],
+      "psalm_id": "ps073",
+      "reviewed_at": null,
+      "reviewer_id": null,
+      "revision_of": null,
+      "status": "proposed",
+      "translation_id": "tr.ps073.0001",
+      "unit_id": "ps073.v028.a",
+      "word_notes": [
+        {
+          "lexical_gloss": "in the Lord; the divine name YHWH",
+          "note": "Both versions retain the Hebrew title and render the divine name as Yahweh.",
+          "rendered_as": "Adonai Yahweh",
+          "token_ids": [
+            "ps073.v028.t007",
+            "ps073.v028.t008"
+          ],
+          "transliteration": "baʾḏōnāy yhwh",
+          "verdict": "defensible"
+        }
+      ]
+    }
+  ],
   "concept_ids": [
     "cpt.ps073.v028.a.0001"
   ],
@@ -15,7 +118,2521 @@
   "pr_links": [],
   "psalm_id": "ps073",
   "ref": "Psalm 73:28",
-  "renderings": [],
+  "renderings": [
+    {
+      "alignment_ids": [],
+      "delivery_profile": "6/8 pulse; variable line lengths",
+      "differentiator": "Nearness and goodness close the psalm",
+      "drift_flags": [],
+      "grounding_confidence": 0.99,
+      "issue_links": [],
+      "layer": "literal",
+      "metric_profile": null,
+      "metrics": {},
+      "pr_links": [],
+      "preserved_source_images": [
+        {
+          "label": "nearness and refuge",
+          "note": "Nearness answers the distance in verse 27; refuge remains concrete.",
+          "source_id": "uxlc",
+          "token_ids": [
+            "ps073.v028.t002",
+            "ps073.v028.t009"
+          ]
+        }
+      ],
+      "provenance": {
+        "alignment_hints": [
+          "ps073.v028.t001–t005: for me, nearness to God is good",
+          "ps073.v028.t006–t009: I have made Adonai Yahweh my refuge",
+          "ps073.v028.t010–t012: to tell of all your works"
+        ],
+        "contract_validated": true,
+        "generated_at": "2026-12-08T12:54:46.572977+00:00",
+        "generator": "codex",
+        "guidance": "target 6/8 meter, keep selah, maintain Yahweh as translation for name of GOD",
+        "model": "gpt-6.1-terra",
+        "prompt_template_version": "codex-passage-v4",
+        "provider": "codex-app-server",
+        "run_id": "cxr.88fbb5d908ac",
+        "source_ids": [
+          "uxlc"
+        ],
+        "thread_id": "01a2535c-354d-7053-a460-35c778b4e673",
+        "translation_basis": {
+          "basis_note": "Hebrew baseline.",
+          "basis_type": "hebrew_to_english",
+          "source_ids": [
+            "uxlc"
+          ],
+          "source_language": "he",
+          "source_version": "vendored-2026.04"
+        },
+        "translation_context": {
+          "annotations": [
+            {
+              "answer": "Treat 6/8 as a musical pulse and allow variable syllable counts and line lengths.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "The guidance specifies 6/8 but does not specify a syllable count, number of musical bars per line, or whether each Hebrew verse must fit one musical unit. Hebrew poetic lines vary in length; verse 28 is especially full.",
+                "options": [
+                  {
+                    "choice": "Treat 6/8 as a musical pulse and allow variable syllable counts and line lengths.",
+                    "effect": "Preserves more wording and parallelism, but may require melisma or varied rhythms.",
+                    "held_by": "A musical setting using flexible text underlay; this is a setting choice rather than a claim about an English Bible."
+                  },
+                  {
+                    "choice": "Choose a regular syllabic pattern within 6/8 and compress or carry material across lines as needed.",
+                    "effect": "Makes repeated musical phrasing easier, but may compress images or detach them from Hebrew verse boundaries.",
+                    "held_by": "Metrical psalm-singing practice; the precise pattern remains a new choice for this setting."
+                  }
+                ],
+                "question": "How should the requested 6/8 meter govern line length and the handling of Hebrew parallel lines?",
+                "topic": "Meter and compression",
+                "verses": []
+              },
+              "question_index": 0
+            },
+            {
+              "answer": "el as God, retain elyon, adonai, and yahweh",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "The Hebrew uses Elohim, El, Elyon and Adonai; verse 28 combines Adonai with YHWH. The saved guidance settles YHWH as “Yahweh,” but does not settle these titles.",
+                "options": [
+                  {
+                    "choice": "Render Elohim and El as “God,” Elyon as “Most High,” and Adonai as “Lord,” retaining “Lord Yahweh” in verse 28.",
+                    "effect": "Uses familiar English titles and preserves the doubled title, though El and Elohim become indistinguishable.",
+                    "held_by": "The ASV broadly distinguishes these titles and renders the combination “the Lord Jehovah.”"
+                  },
+                  {
+                    "choice": "Retain selected Hebrew titles, such as El or Elyon, alongside “Yahweh.”",
+                    "effect": "Makes distinctions in Hebrew more visible, but requires readers or singers to learn unfamiliar words.",
+                    "held_by": "Transliteration-based translation practice; the ASV and WEB instead generally translate these titles."
+                  }
+                ],
+                "question": "How should the divine titles other than the already specified name Yahweh be distinguished?",
+                "topic": "Divine titles",
+                "verses": []
+              },
+              "question_index": 1
+            },
+            {
+              "answer": "Use past forms for the speaker’s crisis and present or future forms for continuing trust and judgment.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "Hebrew verbal forms do not map mechanically onto English past, present and future. Verses 18–19 and 23–24 especially permit different relationships between what God has done, does and will do.",
+                "options": [
+                  {
+                    "choice": "Use past forms for the speaker’s crisis and present or future forms for continuing trust and judgment.",
+                    "effect": "Clarifies the story’s movement for English readers, but specifies time where Hebrew may leave it open.",
+                    "held_by": "WEB broadly follows this approach, including present verbs in verse 18 and future verbs in verse 24."
+                  },
+                  {
+                    "choice": "Preserve more of the apparent shifts, including completed forms for God’s acts where practical.",
+                    "effect": "Retains the force of completed acts, but can make the English chronology less smooth.",
+                    "held_by": "KJV uses past forms in verse 18; Swete’s Greek has past forms in verse 24."
+                  }
+                ],
+                "question": "How should the English setting handle shifts between remembered experience, general description and anticipated judgment?",
+                "topic": "Verb time",
+                "verses": []
+              },
+              "question_index": 2
+            },
+            {
+              "answer": "Use inclusive terms such as “people” and “children” for groups, while preserving the sexual metaphor where it occurs.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "Verses 5 and 15 use words that can refer to human beings and children, while verse 27 uses sexual unfaithfulness as a metaphor. Hebrew grammatical gender does not by itself require the people described to be exclusively male.",
+                "options": [
+                  {
+                    "choice": "Use inclusive terms such as “people” and “children” for groups, while preserving the sexual metaphor where it occurs.",
+                    "effect": "Makes the likely breadth of reference clear, while still leaving the metaphor to be interpreted.",
+                    "held_by": "WEB uses “children” in verse 15; many contemporary translations use inclusive group language."
+                  },
+                  {
+                    "choice": "Retain traditional terms such as “men” and a literal sexual image where the Hebrew allows them.",
+                    "effect": "Keeps familiar wording and the imagery’s sharpness, but modern English can imply male-only groups or a narrowly literal accusation.",
+                    "held_by": "KJV and ASV use “men” in verse 5 and retain sexual language in verse 27."
+                  }
+                ],
+                "question": "How should masculine grammatical forms and the psalm’s human imagery sound in English?",
+                "topic": "Gender and human reference",
+                "verses": [
+                  5,
+                  15,
+                  27
+                ]
+              },
+              "question_index": 3
+            },
+            {
+              "answer": "Retain an open heading such as “A psalm of Asaph.”",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "The heading מִזְמוֹר לְאָסָף is part of Masoretic verse 1. The preposition לְ can mark association without settling whether Asaph composed, received or performed the poem.",
+                "options": [
+                  {
+                    "choice": "Retain an open heading such as “A psalm of Asaph.”",
+                    "effect": "Preserves the heading and its ambiguity, though “of” can sound like authorship.",
+                    "held_by": "KJV and ASV."
+                  },
+                  {
+                    "choice": "Retain the heading but specify “by Asaph” or “for Asaph.”",
+                    "effect": "Gives singers an immediately clear relationship, but resolves an ambiguity in the Hebrew.",
+                    "held_by": "WEB chooses “by Asaph”; “for Asaph” is another recognized reading of the preposition."
+                  },
+                  {
+                    "choice": "Omit the heading from the sung text and identify it separately.",
+                    "effect": "Avoids fitting the heading into the tune, but removes the Asaph association from the sung words.",
+                    "held_by": "Some liturgical and metrical adaptations separate superscriptions from the sung psalm."
+                  }
+                ],
+                "question": "Should the Asaph heading be retained, and how specifically should its relationship be expressed?",
+                "topic": "Heading",
+                "verses": [
+                  1
+                ]
+              },
+              "question_index": 4
+            },
+            {
+              "answer": "Place the phrases in parallel without supplying the relationship.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "The two phrases “to Israel” and “to the pure of heart” stand in parallel without an explicit word such as “even.” Swete’s Greek likewise places Israel and the upright in heart side by side.",
+                "options": [
+                  {
+                    "choice": "Make the second phrase identify or qualify Israel.",
+                    "effect": "Makes the relationship explicit, but narrows a connection the Hebrew leaves unstated.",
+                    "held_by": "KJV and ASV supply “even.”"
+                  },
+                  {
+                    "choice": "Place the phrases in parallel without supplying the relationship.",
+                    "effect": "Retains the open parallelism, though its logic may be less immediate in song.",
+                    "held_by": "WEB."
+                  }
+                ],
+                "question": "Should the pure in heart be identified with Israel or presented as a related second group?",
+                "topic": "Israel and the pure in heart",
+                "verses": [
+                  1
+                ]
+              },
+              "question_index": 5
+            },
+            {
+              "answer": "Translate Swete’s Greek wording about no release or respite in their death and the strength of their scourge.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "The supplied Masoretic text has אֵין חַרְצֻבּוֹת לְמוֹתָם, commonly read as no pains or bonds “in their death”; both the rare noun and the phrase are debated. Some modern translations reconstruct a reference to healthy bodies. Swete’s Greek instead says there is no ἀνάνευσις in their death and continues with a difficult phrase about their scourge.",
+                "options": [
+                  {
+                    "choice": "Retain a reference to their death and render the rare term as pains, pangs or bonds.",
+                    "effect": "Keeps the Masoretic reference to death, but the meaning of the unusual noun remains uncertain.",
+                    "held_by": "ASV has “no pangs in their death”; KJV has “no bands in their death.”"
+                  },
+                  {
+                    "choice": "Follow a reconstructed Hebrew reading describing freedom from pain and healthy bodies.",
+                    "effect": "Fits the surrounding picture of prosperous life, but does not translate the supplied consonants straightforwardly.",
+                    "held_by": "NABRE reads “they suffer no pain; their bodies are healthy and sleek.”"
+                  },
+                  {
+                    "choice": "Translate Swete’s Greek wording about no release or respite in their death and the strength of their scourge.",
+                    "effect": "Represents the Greek witness, but produces a different and itself difficult account; it should be marked as Greek-based.",
+                    "held_by": "Swete 1896, Greek Psalm 72:4."
+                  }
+                ],
+                "question": "Should the first line describe an easy death, or should the difficult Hebrew be read as describing health during life?",
+                "topic": "Life and death of the wicked",
+                "verses": [
+                  4
+                ]
+              },
+              "question_index": 6
+            },
+            {
+              "answer": "Express pride as a necklace and violence as a garment.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "עֲנָקַתְמוֹ evokes wearing a necklace, while the second clause is difficult in detail and describes violence covering them. Swete’s Greek says pride seized them and that they clothed themselves in injustice and impiety.",
+                "options": [
+                  {
+                    "choice": "Express pride as a necklace and violence as a garment.",
+                    "effect": "Makes the paired adornment images clear, though “garment” is an interpretive completion.",
+                    "held_by": "ASV and WEB."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek: pride has seized them, and they put on injustice and impiety.",
+                    "effect": "Preserves the Greek’s active clothing image, but replaces the Hebrew necklace and violence imagery.",
+                    "held_by": "Swete 1896, Greek Psalm 72:6."
+                  }
+                ],
+                "question": "Should the images of a necklace and garment be made explicit?",
+                "topic": "Pride and violence as clothing",
+                "verses": [
+                  6
+                ]
+              },
+              "question_index": 7
+            },
+            {
+              "answer": "Use a reconstructed reading in which wrongdoing and evil thoughts emerge from inward corruption.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "The Hebrew reads roughly “their eye comes out from fat,” followed by a difficult phrase involving the imaginings of the heart. Swete’s Greek has “their injustice” coming out as from fat, not their eye.",
+                "options": [
+                  {
+                    "choice": "Keep the eyes and fat and render the second line as overflowing wishes or thoughts.",
+                    "effect": "Preserves the striking Masoretic image, though its precise sense remains obscure.",
+                    "held_by": "KJV and ASV retain eyes protruding with fat; WEB retains the eyes and speaks of conceit."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek and describe injustice emerging as from fat, then render its reference to the heart’s disposition.",
+                    "effect": "Makes injustice the subject in the Greek witness, but loses the Hebrew’s eyes and still leaves the second phrase difficult.",
+                    "held_by": "Swete 1896, Greek Psalm 72:7."
+                  },
+                  {
+                    "choice": "Use a reconstructed reading in which wrongdoing and evil thoughts emerge from inward corruption.",
+                    "effect": "Makes moral sense readily audible, but moves further from the supplied Masoretic wording.",
+                    "held_by": "NABRE renders the line as sin coming out of blindness and evil thoughts flooding hearts."
+                  }
+                ],
+                "question": "Should this difficult verse retain the Masoretic image of eyes and fat, or follow a different textual tradition?",
+                "topic": "Eyes, fat and heart",
+                "verses": [
+                  7
+                ]
+              },
+              "question_index": 8
+            },
+            {
+              "answer": "Render the mouth as speaking against heaven and the speech as arrogant.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "The Hebrew says they set their mouth בַּשָּׁמַיִם, literally “in the heavens”; the preceding מִמָּרוֹם can suggest speech from a height or lofty speech. Swete’s Greek has their mouth directed into heaven.",
+                "options": [
+                  {
+                    "choice": "Keep the spatial image of a mouth set in heaven and a tongue traversing earth.",
+                    "effect": "Preserves the enormous heaven-and-earth image, but leaves its target implicit.",
+                    "held_by": "ASV and WEB."
+                  },
+                  {
+                    "choice": "Render the mouth as speaking against heaven and the speech as arrogant.",
+                    "effect": "Makes the defiant force clear, but supplies a hostile relationship not stated as a separate verb.",
+                    "held_by": "KJV and NABRE."
+                  }
+                ],
+                "question": "Should the arrogant speech be presented as directed against heaven or as reaching into heaven?",
+                "topic": "Heavenward speech",
+                "verses": [
+                  8,
+                  9
+                ]
+              },
+              "question_index": 9
+            },
+            {
+              "answer": "Understand the people as turning toward the wicked and drinking in their abundance or words.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "The supplied verse omits a verb at this point, while Masoretic textual tradition has a written/read distinction: the consonantal reading can mean “he brings back,” and the marginal reading “returns.” עַמּוֹ means “his people”; the image of full waters being drained is obscure. Swete 1896 instead has “my people will return here” and “full days will be found for them.”",
+                "options": [
+                  {
+                    "choice": "Follow the Masoretic reading tradition and leave “his people” and the water image relatively open.",
+                    "effect": "Retains the obscurity and imagery, but may leave singers unsure who is acting or speaking.",
+                    "held_by": "KJV and ASV, though they differ on how the water is expressed."
+                  },
+                  {
+                    "choice": "Understand the people as turning toward the wicked and drinking in their abundance or words.",
+                    "effect": "Connects the line with the wicked’s influence, but makes disputed referents and imagery explicit.",
+                    "held_by": "WEB reads “their people return to them”; NABRE interprets the water as drinking their words."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek: “my people” return here and full days are found for them.",
+                    "effect": "Preserves a distinct ancient reading, but replaces the Hebrew water image and changes “his” to “my.”",
+                    "held_by": "Swete 1896, Greek Psalm 72:10."
+                  }
+                ],
+                "question": "Who turns or is brought back, who receives the water, and whose words begin in verse 11?",
+                "topic": "The people and the water",
+                "verses": [
+                  10,
+                  11
+                ]
+              },
+              "question_index": 10
+            },
+            {
+              "answer": "Leave the complaint unquoted and let the movement into verse 15 establish the relationship.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "Hebrew manuscripts do not supply modern quotation marks. Verse 13 begins with אַךְ, as in verses 1 and 18. Swete’s Greek adds “and I said” at verse 13; verse 15 contemplates the consequences of speaking this way.",
+                "options": [
+                  {
+                    "choice": "Mark verses 13–14 as the speaker’s complaint, with verse 15 reporting the decision not to say it.",
+                    "effect": "Clarifies the distinction between private doubt and public speech, but imposes quotation boundaries.",
+                    "held_by": "Swete 1896 explicitly introduces speech at verse 13; many modern editions use quotation marks around the complaint."
+                  },
+                  {
+                    "choice": "Leave the complaint unquoted and let the movement into verse 15 establish the relationship.",
+                    "effect": "Keeps the transition open and can suit continuous singing, but makes the imagined speech less explicit.",
+                    "held_by": "KJV, ASV and WEB do not add quotation marks around verses 13–14."
+                  }
+                ],
+                "question": "Where should the speaker’s inward complaint begin and end, and should it be marked as quoted speech?",
+                "topic": "The speaker’s complaint",
+                "verses": [
+                  12,
+                  13,
+                  14,
+                  15
+                ]
+              },
+              "question_index": 11
+            },
+            {
+              "answer": "Follow Swete’s Greek with a singular sanctuary and “the last things” or “the end.”",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "Hebrew מִקְדְּשֵׁי is plural in form and אַחֲרִיתָם carries “their.” Swete’s Greek has a singular sanctuary and “the last things,” without an explicit “their.”",
+                "options": [
+                  {
+                    "choice": "Use “God’s sanctuary” and explicitly retain “their end.”",
+                    "effect": "Fits idiomatic English and makes the wicked the referent, but does not display the Hebrew plural form.",
+                    "held_by": "KJV, ASV and WEB."
+                  },
+                  {
+                    "choice": "Retain “sanctuaries” and the Hebrew’s “their end.”",
+                    "effect": "Makes the Hebrew form visible, but can suggest several separate holy sites.",
+                    "held_by": "Literal renderings of the Masoretic plural; the Hebrew wording is discussed in scholarly commentary."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek with a singular sanctuary and “the last things” or “the end.”",
+                    "effect": "Preserves the broader Greek wording, but omits the Hebrew possessive “their.”",
+                    "held_by": "Swete 1896, Greek Psalm 72:17."
+                  }
+                ],
+                "question": "Should the sanctuary be singular or plural, and should the speaker understand the wicked’s end or the end more generally?",
+                "topic": "Sanctuary and understanding",
+                "verses": [
+                  17
+                ]
+              },
+              "question_index": 12
+            },
+            {
+              "answer": "Retain slippery places, downfall and terrors from the Hebrew.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "The Masoretic text has slippery places and destruction by terrors. Swete’s Greek uses “because of deceits” and “because of their lawlessness”; the proposed verse mapping places the Hebrew’s second clause of verse 18 differently from the supplied Greek division, so the units need review before use.",
+                "options": [
+                  {
+                    "choice": "Retain slippery places, downfall and terrors from the Hebrew.",
+                    "effect": "Preserves the link with the speaker’s nearly slipping feet, but leaves the precise nature of the terrors unspecified.",
+                    "held_by": "KJV, ASV and WEB."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek references to deceit and destruction because of lawlessness.",
+                    "effect": "Highlights wrongdoing as the reason for judgment, but loses the Hebrew’s slippery-ground and terror imagery.",
+                    "held_by": "Swete 1896, Greek Psalm 72:18–19."
+                  }
+                ],
+                "question": "Should the wicked be placed on slippery ground and destroyed by terrors, or should the Greek account of their deceit and lawlessness be used?",
+                "topic": "Slippery places and ruin",
+                "verses": [
+                  18,
+                  19
+                ]
+              },
+              "question_index": 13
+            },
+            {
+              "answer": "Follow Swete’s Greek and say the Lord despises their image in the divine city.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "The Masoretic בָּעִיר can be understood in connection with awakening; the preceding dream image also includes awakening. Swete’s Greek reads ἐν τῇ πόλει σου, “in your city.” The final noun צֶלֶם can mean image or appearance.",
+                "options": [
+                  {
+                    "choice": "Address the Lord as awakening and despising their image.",
+                    "effect": "Preserves the vivid dream comparison and personal address, but specifies God as the one awakening.",
+                    "held_by": "KJV and ASV."
+                  },
+                  {
+                    "choice": "Keep the awakening comparison without explicitly identifying the dreamer, and render their image as an appearance.",
+                    "effect": "Leaves the comparison more open, but makes the grammar less direct.",
+                    "held_by": "Some modern interpretations of the Masoretic dream image; the KJV supplies an unspecified person in the first clause."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek and say the Lord despises their image in the divine city.",
+                    "effect": "Preserves the Greek city reading, but changes the second awakening phrase into a location.",
+                    "held_by": "Swete 1896, Greek Psalm 72:20."
+                  }
+                ],
+                "question": "Is the scene God’s awakening, an unspecified person’s awakening, or the Lord’s city?",
+                "topic": "The waking dream",
+                "verses": [
+                  20
+                ]
+              },
+              "question_index": 14
+            },
+            {
+              "answer": "Follow the Hebrew’s embittered heart and retain kidneys or “reins” as an image of inner pain.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "Hebrew יִתְחַמֵּץ suggests a soured or embittered heart; כִּלְיוֹת, literally kidneys, can evoke the inner self. Swete’s Greek has “my heart rejoiced” and “my kidneys were changed,” a substantial difference.",
+                "options": [
+                  {
+                    "choice": "Follow the Hebrew’s embittered heart and retain kidneys or “reins” as an image of inner pain.",
+                    "effect": "Preserves bodily imagery and the emotional conflict, though “reins” or “kidneys” may need explanation.",
+                    "held_by": "KJV retains “reins”; many interpreters understand the Hebrew heart as bitter or grieved."
+                  },
+                  {
+                    "choice": "Follow the Hebrew sense but express the kidneys idiomatically as the inner being or heart.",
+                    "effect": "Makes the emotion immediately understandable, but reduces the varied body imagery.",
+                    "held_by": "WEB renders the second line in terms of the heart."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek with a rejoicing heart and changed kidneys.",
+                    "effect": "Preserves the Greek witness, but changes the emotional direction and leaves its relationship to verse 22 for interpretation.",
+                    "held_by": "Swete 1896, Greek Psalm 72:21."
+                  }
+                ],
+                "question": "Should the speaker’s bodily language be retained, and should the heart be bitter or glad?",
+                "topic": "Bitter heart and kidneys",
+                "verses": [
+                  21,
+                  22
+                ]
+              },
+              "question_index": 15
+            },
+            {
+              "answer": "Follow Swete’s Greek past tense: God guided and received the speaker with glory.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "Hebrew וְאַחַר כָּבוֹד תִּקָּחֵנִי has no explicit preposition “to” before glory. It may be read as “afterward receive me in or with honor,” or as reception into glory; interpreters debate whether death or heavenly life is implied. Swete’s Greek uses past verbs and says God received the speaker μετὰ δόξης, “with glory.”",
+                "options": [
+                  {
+                    "choice": "Render the Hebrew as guidance now and reception afterward “to glory.”",
+                    "effect": "Preserves a traditional expression open to heavenly interpretation, but supplies “to” and can make that interpretation sound explicit.",
+                    "held_by": "KJV, ASV and WEB."
+                  },
+                  {
+                    "choice": "Render the Hebrew as being received or taken “with honor” afterward.",
+                    "effect": "Keeps the destination unspecified, but may not convey a reader’s expectation of heavenly glory.",
+                    "held_by": "NABRE."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek past tense: God guided and received the speaker with glory.",
+                    "effect": "Preserves the Greek’s completed actions and “with glory,” but changes the Hebrew-based future sequence used by the supplied English versions.",
+                    "held_by": "Swete 1896, Greek Psalm 72:24."
+                  }
+                ],
+                "question": "How should the relationship between “afterward,” “glory” and being taken be expressed?",
+                "topic": "Taken and glory",
+                "verses": [
+                  24
+                ]
+              },
+              "question_index": 16
+            },
+            {
+              "answer": "Supply “but you” and express exclusive desire for God.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "The Hebrew asks “whom have I in heaven?” and says that with or beside God the speaker has not desired something on earth; the object of desire is not expressed. Swete’s Greek uses “what” questions in both halves.",
+                "options": [
+                  {
+                    "choice": "Supply “but you” and express exclusive desire for God.",
+                    "effect": "Makes the devotional sense explicit, but supplies words and an object not stated in Hebrew.",
+                    "held_by": "KJV and ASV."
+                  },
+                  {
+                    "choice": "Leave the first question unanswered and keep the second line’s object broad or implicit.",
+                    "effect": "Retains more of the question’s openness, but may need careful phrasing to sing naturally.",
+                    "held_by": "WEB leaves the first question without an added “but you,” though it specifies “no one” in the second line."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek with questions about what the speaker has in heaven and desires on earth.",
+                    "effect": "Retains the Greek’s two questions and broader “what,” but differs from the Hebrew’s “whom” and negative statement.",
+                    "held_by": "Swete 1896, Greek Psalm 72:25."
+                  }
+                ],
+                "question": "Should the implied answer “but you” be stated, and does the second line exclude everything or everyone else?",
+                "topic": "Desire in heaven and earth",
+                "verses": [
+                  25
+                ]
+              },
+              "question_index": 17
+            },
+            {
+              "answer": "Keep “rock of my heart” and “my portion,” with a direct statement that flesh and heart fail.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "צוּר לְבָבִי is literally “rock of my heart,” and חֶלְקִי means “my portion.” Hebrew כָּלָה can be understood as failure that has occurred or occurs; English can also express a concession. Swete’s Greek reads “God of my heart” rather than “rock of my heart.”",
+                "options": [
+                  {
+                    "choice": "Keep “rock of my heart” and “my portion,” with a direct statement that flesh and heart fail.",
+                    "effect": "Preserves the concrete image and inheritance language, but “rock of my heart” may sound unfamiliar.",
+                    "held_by": "The Masoretic wording; ASV retains “portion” but interprets rock as “strength.”"
+                  },
+                  {
+                    "choice": "Use “strength” for rock and express failing as present or possible weakness.",
+                    "effect": "Makes the assurance accessible, but loses the rock image and may add a conditional nuance.",
+                    "held_by": "KJV, ASV and WEB use “strength.”"
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek with “God of my heart” and “my portion.”",
+                    "effect": "Preserves the Greek reading, but omits the Hebrew rock.",
+                    "held_by": "Swete 1896, Greek Psalm 72:26."
+                  }
+                ],
+                "question": "Should the closing assurance retain “rock” and “portion,” and should failing be an actual or possible condition?",
+                "topic": "Rock and portion",
+                "verses": [
+                  26
+                ]
+              },
+              "question_index": 18
+            },
+            {
+              "answer": "Retain the sexual metaphor in contemporary language.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "The Hebrew זוֹנֶה uses the language of sexual infidelity in describing departure from God. Swete’s Greek likewise uses πορνεύοντα. The metaphor can suggest covenant betrayal without specifying a literal sexual act.",
+                "options": [
+                  {
+                    "choice": "Retain the sexual metaphor in contemporary language.",
+                    "effect": "Preserves the metaphor’s force and biblical associations, but may be heard as a literal accusation.",
+                    "held_by": "KJV and ASV retain explicit sexual imagery; Swete’s Greek also uses sexual language."
+                  },
+                  {
+                    "choice": "Translate the image as being unfaithful to God.",
+                    "effect": "Conveys the relational sense clearly, but loses the metaphor’s concrete shock.",
+                    "held_by": "WEB."
+                  }
+                ],
+                "question": "Should the sexual metaphor for departure from God be retained or expressed as unfaithfulness?",
+                "topic": "Unfaithfulness",
+                "verses": [
+                  27
+                ]
+              },
+              "question_index": 19
+            },
+            {
+              "answer": "Follow the Hebrew and end with the intention to tell of all God’s works.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "The supplied Hebrew ends with “all your works.” Swete’s Greek reads “all your praises in the gates of the daughter of Zion,” and also speaks of clinging to the Lord and placing hope there. This is a Greek expansion relative to the supplied Hebrew.",
+                "options": [
+                  {
+                    "choice": "Follow the Hebrew and end with the intention to tell of all God’s works.",
+                    "effect": "Keeps the concise Masoretic ending, but omits the Greek’s public setting and language of praise.",
+                    "held_by": "KJV, ASV and WEB."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek and include God’s praises in the gates of daughter Zion.",
+                    "effect": "Preserves an ancient Greek form with an explicitly public setting, but adds material absent from the supplied Hebrew and requires more room in the meter.",
+                    "held_by": "Swete 1896, Greek Psalm 72:28; the Greek and Vulgate traditions are noted by NABRE."
+                  }
+                ],
+                "question": "Should the ending speak of God’s works or praises, and should it include the gates of daughter Zion?",
+                "topic": "The final testimony",
+                "verses": [
+                  28
+                ]
+              },
+              "question_index": 20
+            }
+          ],
+          "briefing": {
+            "background": {
+              "authorship": "The heading, מִזְמוֹר לְאָסָף, associates the psalm with Asaph; the preposition can mean “of,” “by,” or “for,” and need not establish authorship. Jewish and Christian tradition often identifies him with David’s Levite singer Asaph (1 Chronicles 16:4–5). Critical interpreters also understand the heading as association with an Asaphite family or collection of singers; the poem itself names no author. Psalm 73 opens a sequence of Asaph psalms and Book III of the Psalter.",
+              "form": "This is an individual reflection with features of wisdom teaching and thanksgiving or testimony. It is not an acrostic and contains no Selah in the supplied Hebrew or Swete’s Greek; the instruction to retain Selah therefore requires no insertion here. Its paired poetic lines, repeated “surely” in verses 1, 13 and 18, and repeated emphatic “I” in verses 2, 22–23 and 28 shape its movement. “Good” frames verses 1 and 28; recurring heart, feet, eyes, hands, kidneys and flesh make its inner struggle bodily. The near-slipping feet of verse 2 anticipate the slippery places of verse 18. These patterns may compete with a fixed English meter. The supplied Greek is Psalm 72 in H. B. Swete, The Old Testament in Greek according to the Septuagint, vol. 2 (1896), as transcribed by the rahlfs1931-psalter project under CC BY-SA 4.0; its proposed mapping to Hebrew verses requires review. [On the psalm’s literary features](https://www.thegospelcoalition.org/commentary/psalm-73-psalm-89/).",
+              "reception": "Jewish interpreters have read the psalm as a response to the prosperity of the wicked; Ibn Ezra, for example, relates its opening goodness to Israel. Christians have read it as a spiritual struggle against envy and as hope in God beyond worldly prosperity. Augustine interprets Asaph as the voice of the synagogue and reads the psalm in relation to the Christian community; his reading reflects his own theological context. The New Testament does not appear to quote Psalm 73 directly, though its themes have Christian parallels. Greek and Latin reception also preserves wording distinct from the Hebrew, including “your praises” and “the gates of daughter Zion” in verse 28; those additions should be identified as Greek tradition if used. [Ibn Ezra](https://www.jstor.org/stable/jj.36309357.4); [Augustine](https://www.newadvent.org/fathers/1801073.htm); [NABRE notes](https://bible.usccb.org/bible/psalms/73).",
+              "setting": "The speaker describes envy, affliction, and a change of understanding on entering God’s sanctuary, but gives no date or specific historical occasion. The sanctuary suggests a worship setting; some scholars propose a personal testimony offered there, while wisdom language invites comparison with Job and other reflections on the prosperity of the wicked. Adam Clarke proposed a Babylonian-exile setting, relating the wicked’s prosperity to Israel’s suffering in captivity; the poem does not itself identify its oppressors or mention exile. Association with David’s singer supplies a traditional early setting, but the heading alone cannot date composition. Later temple or postexilic settings have also been proposed from the psalm’s worship and wisdom features; these are reconstructions rather than established events. [Clarke’s commentary](https://www.bible.armeniancathedral.org/book/tPs_72.htm?wid=4347); [discussion of proposed settings](https://biblicalelearning.org/wp-content/uploads/2020/10/Smith-Ps73-RQ.pdf).",
+              "themes": "The opening asserts God’s goodness to Israel and the pure in heart. The speaker then recalls nearly slipping through envy of prosperous, violent people, and wonders whether personal purity has been pointless. The sanctuary encounter brings a changed view of their end; self-reproach gives way to confidence in God’s guidance and presence. The ending contrasts those far from God with the speaker’s nearness and intention to tell of God’s works. The poem leaves room for debate about whether its hope concerns present life, death, or both."
+            },
+            "created_at": "2026-12-08T01:57:33.419036+00:00",
+            "guidance": "target 6/8 meter, keep selah, maintain Yahweh as translation for name of GOD",
+            "psalm_id": "ps073",
+            "questions": [
+              {
+                "background": "The guidance specifies 6/8 but does not specify a syllable count, number of musical bars per line, or whether each Hebrew verse must fit one musical unit. Hebrew poetic lines vary in length; verse 28 is especially full.",
+                "options": [
+                  {
+                    "choice": "Treat 6/8 as a musical pulse and allow variable syllable counts and line lengths.",
+                    "effect": "Preserves more wording and parallelism, but may require melisma or varied rhythms.",
+                    "held_by": "A musical setting using flexible text underlay; this is a setting choice rather than a claim about an English Bible."
+                  },
+                  {
+                    "choice": "Choose a regular syllabic pattern within 6/8 and compress or carry material across lines as needed.",
+                    "effect": "Makes repeated musical phrasing easier, but may compress images or detach them from Hebrew verse boundaries.",
+                    "held_by": "Metrical psalm-singing practice; the precise pattern remains a new choice for this setting."
+                  }
+                ],
+                "question": "How should the requested 6/8 meter govern line length and the handling of Hebrew parallel lines?",
+                "topic": "Meter and compression",
+                "verses": []
+              },
+              {
+                "background": "The Hebrew uses Elohim, El, Elyon and Adonai; verse 28 combines Adonai with YHWH. The saved guidance settles YHWH as “Yahweh,” but does not settle these titles.",
+                "options": [
+                  {
+                    "choice": "Render Elohim and El as “God,” Elyon as “Most High,” and Adonai as “Lord,” retaining “Lord Yahweh” in verse 28.",
+                    "effect": "Uses familiar English titles and preserves the doubled title, though El and Elohim become indistinguishable.",
+                    "held_by": "The ASV broadly distinguishes these titles and renders the combination “the Lord Jehovah.”"
+                  },
+                  {
+                    "choice": "Retain selected Hebrew titles, such as El or Elyon, alongside “Yahweh.”",
+                    "effect": "Makes distinctions in Hebrew more visible, but requires readers or singers to learn unfamiliar words.",
+                    "held_by": "Transliteration-based translation practice; the ASV and WEB instead generally translate these titles."
+                  }
+                ],
+                "question": "How should the divine titles other than the already specified name Yahweh be distinguished?",
+                "topic": "Divine titles",
+                "verses": []
+              },
+              {
+                "background": "Hebrew verbal forms do not map mechanically onto English past, present and future. Verses 18–19 and 23–24 especially permit different relationships between what God has done, does and will do.",
+                "options": [
+                  {
+                    "choice": "Use past forms for the speaker’s crisis and present or future forms for continuing trust and judgment.",
+                    "effect": "Clarifies the story’s movement for English readers, but specifies time where Hebrew may leave it open.",
+                    "held_by": "WEB broadly follows this approach, including present verbs in verse 18 and future verbs in verse 24."
+                  },
+                  {
+                    "choice": "Preserve more of the apparent shifts, including completed forms for God’s acts where practical.",
+                    "effect": "Retains the force of completed acts, but can make the English chronology less smooth.",
+                    "held_by": "KJV uses past forms in verse 18; Swete’s Greek has past forms in verse 24."
+                  }
+                ],
+                "question": "How should the English setting handle shifts between remembered experience, general description and anticipated judgment?",
+                "topic": "Verb time",
+                "verses": []
+              },
+              {
+                "background": "Verses 5 and 15 use words that can refer to human beings and children, while verse 27 uses sexual unfaithfulness as a metaphor. Hebrew grammatical gender does not by itself require the people described to be exclusively male.",
+                "options": [
+                  {
+                    "choice": "Use inclusive terms such as “people” and “children” for groups, while preserving the sexual metaphor where it occurs.",
+                    "effect": "Makes the likely breadth of reference clear, while still leaving the metaphor to be interpreted.",
+                    "held_by": "WEB uses “children” in verse 15; many contemporary translations use inclusive group language."
+                  },
+                  {
+                    "choice": "Retain traditional terms such as “men” and a literal sexual image where the Hebrew allows them.",
+                    "effect": "Keeps familiar wording and the imagery’s sharpness, but modern English can imply male-only groups or a narrowly literal accusation.",
+                    "held_by": "KJV and ASV use “men” in verse 5 and retain sexual language in verse 27."
+                  }
+                ],
+                "question": "How should masculine grammatical forms and the psalm’s human imagery sound in English?",
+                "topic": "Gender and human reference",
+                "verses": [
+                  5,
+                  15,
+                  27
+                ]
+              },
+              {
+                "background": "The heading מִזְמוֹר לְאָסָף is part of Masoretic verse 1. The preposition לְ can mark association without settling whether Asaph composed, received or performed the poem.",
+                "options": [
+                  {
+                    "choice": "Retain an open heading such as “A psalm of Asaph.”",
+                    "effect": "Preserves the heading and its ambiguity, though “of” can sound like authorship.",
+                    "held_by": "KJV and ASV."
+                  },
+                  {
+                    "choice": "Retain the heading but specify “by Asaph” or “for Asaph.”",
+                    "effect": "Gives singers an immediately clear relationship, but resolves an ambiguity in the Hebrew.",
+                    "held_by": "WEB chooses “by Asaph”; “for Asaph” is another recognized reading of the preposition."
+                  },
+                  {
+                    "choice": "Omit the heading from the sung text and identify it separately.",
+                    "effect": "Avoids fitting the heading into the tune, but removes the Asaph association from the sung words.",
+                    "held_by": "Some liturgical and metrical adaptations separate superscriptions from the sung psalm."
+                  }
+                ],
+                "question": "Should the Asaph heading be retained, and how specifically should its relationship be expressed?",
+                "topic": "Heading",
+                "verses": [
+                  1
+                ]
+              },
+              {
+                "background": "The two phrases “to Israel” and “to the pure of heart” stand in parallel without an explicit word such as “even.” Swete’s Greek likewise places Israel and the upright in heart side by side.",
+                "options": [
+                  {
+                    "choice": "Make the second phrase identify or qualify Israel.",
+                    "effect": "Makes the relationship explicit, but narrows a connection the Hebrew leaves unstated.",
+                    "held_by": "KJV and ASV supply “even.”"
+                  },
+                  {
+                    "choice": "Place the phrases in parallel without supplying the relationship.",
+                    "effect": "Retains the open parallelism, though its logic may be less immediate in song.",
+                    "held_by": "WEB."
+                  }
+                ],
+                "question": "Should the pure in heart be identified with Israel or presented as a related second group?",
+                "topic": "Israel and the pure in heart",
+                "verses": [
+                  1
+                ]
+              },
+              {
+                "background": "The supplied Masoretic text has אֵין חַרְצֻבּוֹת לְמוֹתָם, commonly read as no pains or bonds “in their death”; both the rare noun and the phrase are debated. Some modern translations reconstruct a reference to healthy bodies. Swete’s Greek instead says there is no ἀνάνευσις in their death and continues with a difficult phrase about their scourge.",
+                "options": [
+                  {
+                    "choice": "Retain a reference to their death and render the rare term as pains, pangs or bonds.",
+                    "effect": "Keeps the Masoretic reference to death, but the meaning of the unusual noun remains uncertain.",
+                    "held_by": "ASV has “no pangs in their death”; KJV has “no bands in their death.”"
+                  },
+                  {
+                    "choice": "Follow a reconstructed Hebrew reading describing freedom from pain and healthy bodies.",
+                    "effect": "Fits the surrounding picture of prosperous life, but does not translate the supplied consonants straightforwardly.",
+                    "held_by": "NABRE reads “they suffer no pain; their bodies are healthy and sleek.”"
+                  },
+                  {
+                    "choice": "Translate Swete’s Greek wording about no release or respite in their death and the strength of their scourge.",
+                    "effect": "Represents the Greek witness, but produces a different and itself difficult account; it should be marked as Greek-based.",
+                    "held_by": "Swete 1896, Greek Psalm 72:4."
+                  }
+                ],
+                "question": "Should the first line describe an easy death, or should the difficult Hebrew be read as describing health during life?",
+                "topic": "Life and death of the wicked",
+                "verses": [
+                  4
+                ]
+              },
+              {
+                "background": "עֲנָקַתְמוֹ evokes wearing a necklace, while the second clause is difficult in detail and describes violence covering them. Swete’s Greek says pride seized them and that they clothed themselves in injustice and impiety.",
+                "options": [
+                  {
+                    "choice": "Express pride as a necklace and violence as a garment.",
+                    "effect": "Makes the paired adornment images clear, though “garment” is an interpretive completion.",
+                    "held_by": "ASV and WEB."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek: pride has seized them, and they put on injustice and impiety.",
+                    "effect": "Preserves the Greek’s active clothing image, but replaces the Hebrew necklace and violence imagery.",
+                    "held_by": "Swete 1896, Greek Psalm 72:6."
+                  }
+                ],
+                "question": "Should the images of a necklace and garment be made explicit?",
+                "topic": "Pride and violence as clothing",
+                "verses": [
+                  6
+                ]
+              },
+              {
+                "background": "The Hebrew reads roughly “their eye comes out from fat,” followed by a difficult phrase involving the imaginings of the heart. Swete’s Greek has “their injustice” coming out as from fat, not their eye.",
+                "options": [
+                  {
+                    "choice": "Keep the eyes and fat and render the second line as overflowing wishes or thoughts.",
+                    "effect": "Preserves the striking Masoretic image, though its precise sense remains obscure.",
+                    "held_by": "KJV and ASV retain eyes protruding with fat; WEB retains the eyes and speaks of conceit."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek and describe injustice emerging as from fat, then render its reference to the heart’s disposition.",
+                    "effect": "Makes injustice the subject in the Greek witness, but loses the Hebrew’s eyes and still leaves the second phrase difficult.",
+                    "held_by": "Swete 1896, Greek Psalm 72:7."
+                  },
+                  {
+                    "choice": "Use a reconstructed reading in which wrongdoing and evil thoughts emerge from inward corruption.",
+                    "effect": "Makes moral sense readily audible, but moves further from the supplied Masoretic wording.",
+                    "held_by": "NABRE renders the line as sin coming out of blindness and evil thoughts flooding hearts."
+                  }
+                ],
+                "question": "Should this difficult verse retain the Masoretic image of eyes and fat, or follow a different textual tradition?",
+                "topic": "Eyes, fat and heart",
+                "verses": [
+                  7
+                ]
+              },
+              {
+                "background": "The Hebrew says they set their mouth בַּשָּׁמַיִם, literally “in the heavens”; the preceding מִמָּרוֹם can suggest speech from a height or lofty speech. Swete’s Greek has their mouth directed into heaven.",
+                "options": [
+                  {
+                    "choice": "Keep the spatial image of a mouth set in heaven and a tongue traversing earth.",
+                    "effect": "Preserves the enormous heaven-and-earth image, but leaves its target implicit.",
+                    "held_by": "ASV and WEB."
+                  },
+                  {
+                    "choice": "Render the mouth as speaking against heaven and the speech as arrogant.",
+                    "effect": "Makes the defiant force clear, but supplies a hostile relationship not stated as a separate verb.",
+                    "held_by": "KJV and NABRE."
+                  }
+                ],
+                "question": "Should the arrogant speech be presented as directed against heaven or as reaching into heaven?",
+                "topic": "Heavenward speech",
+                "verses": [
+                  8,
+                  9
+                ]
+              },
+              {
+                "background": "The supplied verse omits a verb at this point, while Masoretic textual tradition has a written/read distinction: the consonantal reading can mean “he brings back,” and the marginal reading “returns.” עַמּוֹ means “his people”; the image of full waters being drained is obscure. Swete 1896 instead has “my people will return here” and “full days will be found for them.”",
+                "options": [
+                  {
+                    "choice": "Follow the Masoretic reading tradition and leave “his people” and the water image relatively open.",
+                    "effect": "Retains the obscurity and imagery, but may leave singers unsure who is acting or speaking.",
+                    "held_by": "KJV and ASV, though they differ on how the water is expressed."
+                  },
+                  {
+                    "choice": "Understand the people as turning toward the wicked and drinking in their abundance or words.",
+                    "effect": "Connects the line with the wicked’s influence, but makes disputed referents and imagery explicit.",
+                    "held_by": "WEB reads “their people return to them”; NABRE interprets the water as drinking their words."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek: “my people” return here and full days are found for them.",
+                    "effect": "Preserves a distinct ancient reading, but replaces the Hebrew water image and changes “his” to “my.”",
+                    "held_by": "Swete 1896, Greek Psalm 72:10."
+                  }
+                ],
+                "question": "Who turns or is brought back, who receives the water, and whose words begin in verse 11?",
+                "topic": "The people and the water",
+                "verses": [
+                  10,
+                  11
+                ]
+              },
+              {
+                "background": "Hebrew manuscripts do not supply modern quotation marks. Verse 13 begins with אַךְ, as in verses 1 and 18. Swete’s Greek adds “and I said” at verse 13; verse 15 contemplates the consequences of speaking this way.",
+                "options": [
+                  {
+                    "choice": "Mark verses 13–14 as the speaker’s complaint, with verse 15 reporting the decision not to say it.",
+                    "effect": "Clarifies the distinction between private doubt and public speech, but imposes quotation boundaries.",
+                    "held_by": "Swete 1896 explicitly introduces speech at verse 13; many modern editions use quotation marks around the complaint."
+                  },
+                  {
+                    "choice": "Leave the complaint unquoted and let the movement into verse 15 establish the relationship.",
+                    "effect": "Keeps the transition open and can suit continuous singing, but makes the imagined speech less explicit.",
+                    "held_by": "KJV, ASV and WEB do not add quotation marks around verses 13–14."
+                  }
+                ],
+                "question": "Where should the speaker’s inward complaint begin and end, and should it be marked as quoted speech?",
+                "topic": "The speaker’s complaint",
+                "verses": [
+                  12,
+                  13,
+                  14,
+                  15
+                ]
+              },
+              {
+                "background": "Hebrew מִקְדְּשֵׁי is plural in form and אַחֲרִיתָם carries “their.” Swete’s Greek has a singular sanctuary and “the last things,” without an explicit “their.”",
+                "options": [
+                  {
+                    "choice": "Use “God’s sanctuary” and explicitly retain “their end.”",
+                    "effect": "Fits idiomatic English and makes the wicked the referent, but does not display the Hebrew plural form.",
+                    "held_by": "KJV, ASV and WEB."
+                  },
+                  {
+                    "choice": "Retain “sanctuaries” and the Hebrew’s “their end.”",
+                    "effect": "Makes the Hebrew form visible, but can suggest several separate holy sites.",
+                    "held_by": "Literal renderings of the Masoretic plural; the Hebrew wording is discussed in scholarly commentary."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek with a singular sanctuary and “the last things” or “the end.”",
+                    "effect": "Preserves the broader Greek wording, but omits the Hebrew possessive “their.”",
+                    "held_by": "Swete 1896, Greek Psalm 72:17."
+                  }
+                ],
+                "question": "Should the sanctuary be singular or plural, and should the speaker understand the wicked’s end or the end more generally?",
+                "topic": "Sanctuary and understanding",
+                "verses": [
+                  17
+                ]
+              },
+              {
+                "background": "The Masoretic text has slippery places and destruction by terrors. Swete’s Greek uses “because of deceits” and “because of their lawlessness”; the proposed verse mapping places the Hebrew’s second clause of verse 18 differently from the supplied Greek division, so the units need review before use.",
+                "options": [
+                  {
+                    "choice": "Retain slippery places, downfall and terrors from the Hebrew.",
+                    "effect": "Preserves the link with the speaker’s nearly slipping feet, but leaves the precise nature of the terrors unspecified.",
+                    "held_by": "KJV, ASV and WEB."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek references to deceit and destruction because of lawlessness.",
+                    "effect": "Highlights wrongdoing as the reason for judgment, but loses the Hebrew’s slippery-ground and terror imagery.",
+                    "held_by": "Swete 1896, Greek Psalm 72:18–19."
+                  }
+                ],
+                "question": "Should the wicked be placed on slippery ground and destroyed by terrors, or should the Greek account of their deceit and lawlessness be used?",
+                "topic": "Slippery places and ruin",
+                "verses": [
+                  18,
+                  19
+                ]
+              },
+              {
+                "background": "The Masoretic בָּעִיר can be understood in connection with awakening; the preceding dream image also includes awakening. Swete’s Greek reads ἐν τῇ πόλει σου, “in your city.” The final noun צֶלֶם can mean image or appearance.",
+                "options": [
+                  {
+                    "choice": "Address the Lord as awakening and despising their image.",
+                    "effect": "Preserves the vivid dream comparison and personal address, but specifies God as the one awakening.",
+                    "held_by": "KJV and ASV."
+                  },
+                  {
+                    "choice": "Keep the awakening comparison without explicitly identifying the dreamer, and render their image as an appearance.",
+                    "effect": "Leaves the comparison more open, but makes the grammar less direct.",
+                    "held_by": "Some modern interpretations of the Masoretic dream image; the KJV supplies an unspecified person in the first clause."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek and say the Lord despises their image in the divine city.",
+                    "effect": "Preserves the Greek city reading, but changes the second awakening phrase into a location.",
+                    "held_by": "Swete 1896, Greek Psalm 72:20."
+                  }
+                ],
+                "question": "Is the scene God’s awakening, an unspecified person’s awakening, or the Lord’s city?",
+                "topic": "The waking dream",
+                "verses": [
+                  20
+                ]
+              },
+              {
+                "background": "Hebrew יִתְחַמֵּץ suggests a soured or embittered heart; כִּלְיוֹת, literally kidneys, can evoke the inner self. Swete’s Greek has “my heart rejoiced” and “my kidneys were changed,” a substantial difference.",
+                "options": [
+                  {
+                    "choice": "Follow the Hebrew’s embittered heart and retain kidneys or “reins” as an image of inner pain.",
+                    "effect": "Preserves bodily imagery and the emotional conflict, though “reins” or “kidneys” may need explanation.",
+                    "held_by": "KJV retains “reins”; many interpreters understand the Hebrew heart as bitter or grieved."
+                  },
+                  {
+                    "choice": "Follow the Hebrew sense but express the kidneys idiomatically as the inner being or heart.",
+                    "effect": "Makes the emotion immediately understandable, but reduces the varied body imagery.",
+                    "held_by": "WEB renders the second line in terms of the heart."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek with a rejoicing heart and changed kidneys.",
+                    "effect": "Preserves the Greek witness, but changes the emotional direction and leaves its relationship to verse 22 for interpretation.",
+                    "held_by": "Swete 1896, Greek Psalm 72:21."
+                  }
+                ],
+                "question": "Should the speaker’s bodily language be retained, and should the heart be bitter or glad?",
+                "topic": "Bitter heart and kidneys",
+                "verses": [
+                  21,
+                  22
+                ]
+              },
+              {
+                "background": "Hebrew וְאַחַר כָּבוֹד תִּקָּחֵנִי has no explicit preposition “to” before glory. It may be read as “afterward receive me in or with honor,” or as reception into glory; interpreters debate whether death or heavenly life is implied. Swete’s Greek uses past verbs and says God received the speaker μετὰ δόξης, “with glory.”",
+                "options": [
+                  {
+                    "choice": "Render the Hebrew as guidance now and reception afterward “to glory.”",
+                    "effect": "Preserves a traditional expression open to heavenly interpretation, but supplies “to” and can make that interpretation sound explicit.",
+                    "held_by": "KJV, ASV and WEB."
+                  },
+                  {
+                    "choice": "Render the Hebrew as being received or taken “with honor” afterward.",
+                    "effect": "Keeps the destination unspecified, but may not convey a reader’s expectation of heavenly glory.",
+                    "held_by": "NABRE."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek past tense: God guided and received the speaker with glory.",
+                    "effect": "Preserves the Greek’s completed actions and “with glory,” but changes the Hebrew-based future sequence used by the supplied English versions.",
+                    "held_by": "Swete 1896, Greek Psalm 72:24."
+                  }
+                ],
+                "question": "How should the relationship between “afterward,” “glory” and being taken be expressed?",
+                "topic": "Taken and glory",
+                "verses": [
+                  24
+                ]
+              },
+              {
+                "background": "The Hebrew asks “whom have I in heaven?” and says that with or beside God the speaker has not desired something on earth; the object of desire is not expressed. Swete’s Greek uses “what” questions in both halves.",
+                "options": [
+                  {
+                    "choice": "Supply “but you” and express exclusive desire for God.",
+                    "effect": "Makes the devotional sense explicit, but supplies words and an object not stated in Hebrew.",
+                    "held_by": "KJV and ASV."
+                  },
+                  {
+                    "choice": "Leave the first question unanswered and keep the second line’s object broad or implicit.",
+                    "effect": "Retains more of the question’s openness, but may need careful phrasing to sing naturally.",
+                    "held_by": "WEB leaves the first question without an added “but you,” though it specifies “no one” in the second line."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek with questions about what the speaker has in heaven and desires on earth.",
+                    "effect": "Retains the Greek’s two questions and broader “what,” but differs from the Hebrew’s “whom” and negative statement.",
+                    "held_by": "Swete 1896, Greek Psalm 72:25."
+                  }
+                ],
+                "question": "Should the implied answer “but you” be stated, and does the second line exclude everything or everyone else?",
+                "topic": "Desire in heaven and earth",
+                "verses": [
+                  25
+                ]
+              },
+              {
+                "background": "צוּר לְבָבִי is literally “rock of my heart,” and חֶלְקִי means “my portion.” Hebrew כָּלָה can be understood as failure that has occurred or occurs; English can also express a concession. Swete’s Greek reads “God of my heart” rather than “rock of my heart.”",
+                "options": [
+                  {
+                    "choice": "Keep “rock of my heart” and “my portion,” with a direct statement that flesh and heart fail.",
+                    "effect": "Preserves the concrete image and inheritance language, but “rock of my heart” may sound unfamiliar.",
+                    "held_by": "The Masoretic wording; ASV retains “portion” but interprets rock as “strength.”"
+                  },
+                  {
+                    "choice": "Use “strength” for rock and express failing as present or possible weakness.",
+                    "effect": "Makes the assurance accessible, but loses the rock image and may add a conditional nuance.",
+                    "held_by": "KJV, ASV and WEB use “strength.”"
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek with “God of my heart” and “my portion.”",
+                    "effect": "Preserves the Greek reading, but omits the Hebrew rock.",
+                    "held_by": "Swete 1896, Greek Psalm 72:26."
+                  }
+                ],
+                "question": "Should the closing assurance retain “rock” and “portion,” and should failing be an actual or possible condition?",
+                "topic": "Rock and portion",
+                "verses": [
+                  26
+                ]
+              },
+              {
+                "background": "The Hebrew זוֹנֶה uses the language of sexual infidelity in describing departure from God. Swete’s Greek likewise uses πορνεύοντα. The metaphor can suggest covenant betrayal without specifying a literal sexual act.",
+                "options": [
+                  {
+                    "choice": "Retain the sexual metaphor in contemporary language.",
+                    "effect": "Preserves the metaphor’s force and biblical associations, but may be heard as a literal accusation.",
+                    "held_by": "KJV and ASV retain explicit sexual imagery; Swete’s Greek also uses sexual language."
+                  },
+                  {
+                    "choice": "Translate the image as being unfaithful to God.",
+                    "effect": "Conveys the relational sense clearly, but loses the metaphor’s concrete shock.",
+                    "held_by": "WEB."
+                  }
+                ],
+                "question": "Should the sexual metaphor for departure from God be retained or expressed as unfaithfulness?",
+                "topic": "Unfaithfulness",
+                "verses": [
+                  27
+                ]
+              },
+              {
+                "background": "The supplied Hebrew ends with “all your works.” Swete’s Greek reads “all your praises in the gates of the daughter of Zion,” and also speaks of clinging to the Lord and placing hope there. This is a Greek expansion relative to the supplied Hebrew.",
+                "options": [
+                  {
+                    "choice": "Follow the Hebrew and end with the intention to tell of all God’s works.",
+                    "effect": "Keeps the concise Masoretic ending, but omits the Greek’s public setting and language of praise.",
+                    "held_by": "KJV, ASV and WEB."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek and include God’s praises in the gates of daughter Zion.",
+                    "effect": "Preserves an ancient Greek form with an explicitly public setting, but adds material absent from the supplied Hebrew and requires more room in the meter.",
+                    "held_by": "Swete 1896, Greek Psalm 72:28; the Greek and Vulgate traditions are noted by NABRE."
+                  }
+                ],
+                "question": "Should the ending speak of God’s works or praises, and should it include the gates of daughter Zion?",
+                "topic": "The final testimony",
+                "verses": [
+                  28
+                ]
+              }
+            ],
+            "run_id": "cxr.807c588bfb5d",
+            "template_version": "codex-briefing-v1",
+            "translation_id": "tr.ps073.0001"
+          },
+          "guidance": "target 6/8 meter, keep selah, maintain Yahweh as translation for name of GOD",
+          "history_ids": [
+            "aud.ps073.v001.a.0002",
+            "aud.ps073.v001.a.0003",
+            "aud.ps073.v001.a.0004",
+            "aud.ps073.v001.a.0005",
+            "aud.ps073.v001.a.0006",
+            "aud.ps073.v001.a.0007",
+            "aud.ps073.v001.a.0008",
+            "aud.ps073.v001.a.0009",
+            "aud.ps073.v001.a.0010",
+            "aud.ps073.v001.a.0011",
+            "aud.ps073.v001.a.0012",
+            "aud.ps073.v001.a.0013",
+            "aud.ps073.v001.a.0014",
+            "aud.ps073.v001.a.0015",
+            "aud.ps073.v001.a.0016",
+            "aud.ps073.v001.a.0017",
+            "aud.ps073.v001.a.0018",
+            "aud.ps073.v001.a.0019",
+            "aud.ps073.v001.a.0020",
+            "aud.ps073.v001.a.0021",
+            "aud.ps073.v001.a.0022",
+            "aud.ps073.v001.a.0023",
+            "aud.ps073.v001.a.0024",
+            "aud.ps073.v001.a.0025",
+            "aud.ps073.v001.a.0026",
+            "aud.ps073.v001.a.0027",
+            "aud.ps073.v001.a.0028",
+            "aud.ps073.v001.a.0029",
+            "aud.ps073.v001.a.0030",
+            "aud.ps073.v001.a.0031",
+            "aud.ps073.v001.a.0032",
+            "aud.ps073.v001.a.0033",
+            "aud.ps073.v001.a.0034",
+            "aud.ps073.v001.a.0035"
+          ]
+        },
+        "turn_id": "01a255b7-d6e6-7a13-97de-c56ec7cff8a5"
+      },
+      "rationale": "Answers the preceding distance with nearness, repeats the opening's goodness, and retains the Hebrew ending.",
+      "rendering_id": "rnd.ps073.v028.a.literal.alt.0001",
+      "review_signoff": {
+        "alternate_approval_count": 0,
+        "alternate_approvers": [],
+        "approval_count": 0,
+        "approvers": [],
+        "eligible_for_alternate": false,
+        "eligible_for_canonical": false,
+        "has_release_signoff": false,
+        "latest_decision": null,
+        "publication_ready": false,
+        "release_required_role": "release reviewer",
+        "release_signoff": {},
+        "required_approvals": {
+          "alternate": 1,
+          "canonical": 2
+        },
+        "reviewer_roles": [
+          "lexical reviewer",
+          "Hebrew reviewer",
+          "alignment reviewer",
+          "lyric reviewer",
+          "theology reviewer",
+          "release reviewer"
+        ],
+        "status": "unreviewed",
+        "updated_at": null
+      },
+      "source_anchor": {
+        "anchor_text": "nearness to God is good for me",
+        "basis_note": "Supplied Hebrew text.",
+        "source_language": "he",
+        "source_text": "וַאֲנִ֤י׀ קִֽרֲבַ֥ת אֱלֹהִ֗ים לִ֫י־ט֥וֹב שַׁתִּ֤י׀ בַּאדֹנָ֣י יְהֹוִ֣ה מַחְסִ֑י לְ֝סַפֵּ֗ר כָּל־מַלְאֲכוֹתֶֽיךָ׃",
+        "token_ids": [
+          "ps073.v028.t001",
+          "ps073.v028.t002",
+          "ps073.v028.t003",
+          "ps073.v028.t004",
+          "ps073.v028.t005",
+          "ps073.v028.t006",
+          "ps073.v028.t007",
+          "ps073.v028.t008",
+          "ps073.v028.t009",
+          "ps073.v028.t010",
+          "ps073.v028.t011",
+          "ps073.v028.t012"
+        ]
+      },
+      "status": "proposed",
+      "style_goal": null,
+      "style_tags": [
+        "literal"
+      ],
+      "target_spans": [],
+      "text": "But as for me, nearness to God is good for me;\nI have made Adonai Yahweh my refuge,\nso that I may tell of all your works.",
+      "translation_basis": {
+        "basis_note": "Hebrew baseline.",
+        "basis_type": "hebrew_to_english",
+        "source_ids": [
+          "uxlc"
+        ],
+        "source_language": "he",
+        "source_version": "vendored-2026.04"
+      },
+      "unit_id": "ps073.v028.a",
+      "variation_basis": [
+        "Saved divine-title convention",
+        "Saved Hebrew ending"
+      ]
+    },
+    {
+      "alignment_ids": [],
+      "delivery_profile": "6/8 pulse; variable line lengths",
+      "differentiator": "Nearness and goodness close the psalm",
+      "drift_flags": [],
+      "grounding_confidence": 0.99,
+      "issue_links": [],
+      "layer": "lyric",
+      "metric_profile": null,
+      "metrics": {
+        "line_length": 25,
+        "parallelism_preservation_score": 1.0,
+        "repetition_score": 0.04,
+        "singability_score": 0.09,
+        "stress_approximation": 0.6,
+        "syllable_count": 32,
+        "syllables": 32
+      },
+      "pr_links": [],
+      "preserved_source_images": [
+        {
+          "label": "nearness and refuge",
+          "note": "Nearness answers the preceding distance; refuge remains explicit.",
+          "source_id": "uxlc",
+          "token_ids": [
+            "ps073.v028.t002",
+            "ps073.v028.t009"
+          ]
+        }
+      ],
+      "provenance": {
+        "alignment_hints": [
+          "ps073.v028.t001–t005: for me, nearness to God is good",
+          "ps073.v028.t006–t009: I have made Adonai Yahweh my refuge",
+          "ps073.v028.t010–t012: to tell of all your works"
+        ],
+        "contract_validated": true,
+        "generated_at": "2026-12-08T12:55:42.841802+00:00",
+        "generator": "codex",
+        "guidance": "target 6/8 meter, keep selah, maintain Yahweh as translation for name of GOD",
+        "model": "gpt-6.1-terra",
+        "prompt_template_version": "codex-passage-v4",
+        "provider": "codex-app-server",
+        "run_id": "cxr.8d6986e3ae5c",
+        "source_ids": [
+          "uxlc"
+        ],
+        "thread_id": "01a2535c-354d-7053-a460-35c778b4e673",
+        "translation_basis": {
+          "basis_note": "Hebrew-based lyric.",
+          "basis_type": "hebrew_to_english",
+          "source_ids": [
+            "uxlc"
+          ],
+          "source_language": "he",
+          "source_version": "vendored-2026.04"
+        },
+        "translation_context": {
+          "annotations": [
+            {
+              "answer": "Treat 6/8 as a musical pulse and allow variable syllable counts and line lengths.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "The guidance specifies 6/8 but does not specify a syllable count, number of musical bars per line, or whether each Hebrew verse must fit one musical unit. Hebrew poetic lines vary in length; verse 28 is especially full.",
+                "options": [
+                  {
+                    "choice": "Treat 6/8 as a musical pulse and allow variable syllable counts and line lengths.",
+                    "effect": "Preserves more wording and parallelism, but may require melisma or varied rhythms.",
+                    "held_by": "A musical setting using flexible text underlay; this is a setting choice rather than a claim about an English Bible."
+                  },
+                  {
+                    "choice": "Choose a regular syllabic pattern within 6/8 and compress or carry material across lines as needed.",
+                    "effect": "Makes repeated musical phrasing easier, but may compress images or detach them from Hebrew verse boundaries.",
+                    "held_by": "Metrical psalm-singing practice; the precise pattern remains a new choice for this setting."
+                  }
+                ],
+                "question": "How should the requested 6/8 meter govern line length and the handling of Hebrew parallel lines?",
+                "topic": "Meter and compression",
+                "verses": []
+              },
+              "question_index": 0
+            },
+            {
+              "answer": "el as God, retain elyon, adonai, and yahweh",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "The Hebrew uses Elohim, El, Elyon and Adonai; verse 28 combines Adonai with YHWH. The saved guidance settles YHWH as “Yahweh,” but does not settle these titles.",
+                "options": [
+                  {
+                    "choice": "Render Elohim and El as “God,” Elyon as “Most High,” and Adonai as “Lord,” retaining “Lord Yahweh” in verse 28.",
+                    "effect": "Uses familiar English titles and preserves the doubled title, though El and Elohim become indistinguishable.",
+                    "held_by": "The ASV broadly distinguishes these titles and renders the combination “the Lord Jehovah.”"
+                  },
+                  {
+                    "choice": "Retain selected Hebrew titles, such as El or Elyon, alongside “Yahweh.”",
+                    "effect": "Makes distinctions in Hebrew more visible, but requires readers or singers to learn unfamiliar words.",
+                    "held_by": "Transliteration-based translation practice; the ASV and WEB instead generally translate these titles."
+                  }
+                ],
+                "question": "How should the divine titles other than the already specified name Yahweh be distinguished?",
+                "topic": "Divine titles",
+                "verses": []
+              },
+              "question_index": 1
+            },
+            {
+              "answer": "Use past forms for the speaker’s crisis and present or future forms for continuing trust and judgment.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "Hebrew verbal forms do not map mechanically onto English past, present and future. Verses 18–19 and 23–24 especially permit different relationships between what God has done, does and will do.",
+                "options": [
+                  {
+                    "choice": "Use past forms for the speaker’s crisis and present or future forms for continuing trust and judgment.",
+                    "effect": "Clarifies the story’s movement for English readers, but specifies time where Hebrew may leave it open.",
+                    "held_by": "WEB broadly follows this approach, including present verbs in verse 18 and future verbs in verse 24."
+                  },
+                  {
+                    "choice": "Preserve more of the apparent shifts, including completed forms for God’s acts where practical.",
+                    "effect": "Retains the force of completed acts, but can make the English chronology less smooth.",
+                    "held_by": "KJV uses past forms in verse 18; Swete’s Greek has past forms in verse 24."
+                  }
+                ],
+                "question": "How should the English setting handle shifts between remembered experience, general description and anticipated judgment?",
+                "topic": "Verb time",
+                "verses": []
+              },
+              "question_index": 2
+            },
+            {
+              "answer": "Use inclusive terms such as “people” and “children” for groups, while preserving the sexual metaphor where it occurs.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "Verses 5 and 15 use words that can refer to human beings and children, while verse 27 uses sexual unfaithfulness as a metaphor. Hebrew grammatical gender does not by itself require the people described to be exclusively male.",
+                "options": [
+                  {
+                    "choice": "Use inclusive terms such as “people” and “children” for groups, while preserving the sexual metaphor where it occurs.",
+                    "effect": "Makes the likely breadth of reference clear, while still leaving the metaphor to be interpreted.",
+                    "held_by": "WEB uses “children” in verse 15; many contemporary translations use inclusive group language."
+                  },
+                  {
+                    "choice": "Retain traditional terms such as “men” and a literal sexual image where the Hebrew allows them.",
+                    "effect": "Keeps familiar wording and the imagery’s sharpness, but modern English can imply male-only groups or a narrowly literal accusation.",
+                    "held_by": "KJV and ASV use “men” in verse 5 and retain sexual language in verse 27."
+                  }
+                ],
+                "question": "How should masculine grammatical forms and the psalm’s human imagery sound in English?",
+                "topic": "Gender and human reference",
+                "verses": [
+                  5,
+                  15,
+                  27
+                ]
+              },
+              "question_index": 3
+            },
+            {
+              "answer": "Retain an open heading such as “A psalm of Asaph.”",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "The heading מִזְמוֹר לְאָסָף is part of Masoretic verse 1. The preposition לְ can mark association without settling whether Asaph composed, received or performed the poem.",
+                "options": [
+                  {
+                    "choice": "Retain an open heading such as “A psalm of Asaph.”",
+                    "effect": "Preserves the heading and its ambiguity, though “of” can sound like authorship.",
+                    "held_by": "KJV and ASV."
+                  },
+                  {
+                    "choice": "Retain the heading but specify “by Asaph” or “for Asaph.”",
+                    "effect": "Gives singers an immediately clear relationship, but resolves an ambiguity in the Hebrew.",
+                    "held_by": "WEB chooses “by Asaph”; “for Asaph” is another recognized reading of the preposition."
+                  },
+                  {
+                    "choice": "Omit the heading from the sung text and identify it separately.",
+                    "effect": "Avoids fitting the heading into the tune, but removes the Asaph association from the sung words.",
+                    "held_by": "Some liturgical and metrical adaptations separate superscriptions from the sung psalm."
+                  }
+                ],
+                "question": "Should the Asaph heading be retained, and how specifically should its relationship be expressed?",
+                "topic": "Heading",
+                "verses": [
+                  1
+                ]
+              },
+              "question_index": 4
+            },
+            {
+              "answer": "Place the phrases in parallel without supplying the relationship.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "The two phrases “to Israel” and “to the pure of heart” stand in parallel without an explicit word such as “even.” Swete’s Greek likewise places Israel and the upright in heart side by side.",
+                "options": [
+                  {
+                    "choice": "Make the second phrase identify or qualify Israel.",
+                    "effect": "Makes the relationship explicit, but narrows a connection the Hebrew leaves unstated.",
+                    "held_by": "KJV and ASV supply “even.”"
+                  },
+                  {
+                    "choice": "Place the phrases in parallel without supplying the relationship.",
+                    "effect": "Retains the open parallelism, though its logic may be less immediate in song.",
+                    "held_by": "WEB."
+                  }
+                ],
+                "question": "Should the pure in heart be identified with Israel or presented as a related second group?",
+                "topic": "Israel and the pure in heart",
+                "verses": [
+                  1
+                ]
+              },
+              "question_index": 5
+            },
+            {
+              "answer": "Translate Swete’s Greek wording about no release or respite in their death and the strength of their scourge.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "The supplied Masoretic text has אֵין חַרְצֻבּוֹת לְמוֹתָם, commonly read as no pains or bonds “in their death”; both the rare noun and the phrase are debated. Some modern translations reconstruct a reference to healthy bodies. Swete’s Greek instead says there is no ἀνάνευσις in their death and continues with a difficult phrase about their scourge.",
+                "options": [
+                  {
+                    "choice": "Retain a reference to their death and render the rare term as pains, pangs or bonds.",
+                    "effect": "Keeps the Masoretic reference to death, but the meaning of the unusual noun remains uncertain.",
+                    "held_by": "ASV has “no pangs in their death”; KJV has “no bands in their death.”"
+                  },
+                  {
+                    "choice": "Follow a reconstructed Hebrew reading describing freedom from pain and healthy bodies.",
+                    "effect": "Fits the surrounding picture of prosperous life, but does not translate the supplied consonants straightforwardly.",
+                    "held_by": "NABRE reads “they suffer no pain; their bodies are healthy and sleek.”"
+                  },
+                  {
+                    "choice": "Translate Swete’s Greek wording about no release or respite in their death and the strength of their scourge.",
+                    "effect": "Represents the Greek witness, but produces a different and itself difficult account; it should be marked as Greek-based.",
+                    "held_by": "Swete 1896, Greek Psalm 72:4."
+                  }
+                ],
+                "question": "Should the first line describe an easy death, or should the difficult Hebrew be read as describing health during life?",
+                "topic": "Life and death of the wicked",
+                "verses": [
+                  4
+                ]
+              },
+              "question_index": 6
+            },
+            {
+              "answer": "Express pride as a necklace and violence as a garment.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "עֲנָקַתְמוֹ evokes wearing a necklace, while the second clause is difficult in detail and describes violence covering them. Swete’s Greek says pride seized them and that they clothed themselves in injustice and impiety.",
+                "options": [
+                  {
+                    "choice": "Express pride as a necklace and violence as a garment.",
+                    "effect": "Makes the paired adornment images clear, though “garment” is an interpretive completion.",
+                    "held_by": "ASV and WEB."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek: pride has seized them, and they put on injustice and impiety.",
+                    "effect": "Preserves the Greek’s active clothing image, but replaces the Hebrew necklace and violence imagery.",
+                    "held_by": "Swete 1896, Greek Psalm 72:6."
+                  }
+                ],
+                "question": "Should the images of a necklace and garment be made explicit?",
+                "topic": "Pride and violence as clothing",
+                "verses": [
+                  6
+                ]
+              },
+              "question_index": 7
+            },
+            {
+              "answer": "Use a reconstructed reading in which wrongdoing and evil thoughts emerge from inward corruption.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "The Hebrew reads roughly “their eye comes out from fat,” followed by a difficult phrase involving the imaginings of the heart. Swete’s Greek has “their injustice” coming out as from fat, not their eye.",
+                "options": [
+                  {
+                    "choice": "Keep the eyes and fat and render the second line as overflowing wishes or thoughts.",
+                    "effect": "Preserves the striking Masoretic image, though its precise sense remains obscure.",
+                    "held_by": "KJV and ASV retain eyes protruding with fat; WEB retains the eyes and speaks of conceit."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek and describe injustice emerging as from fat, then render its reference to the heart’s disposition.",
+                    "effect": "Makes injustice the subject in the Greek witness, but loses the Hebrew’s eyes and still leaves the second phrase difficult.",
+                    "held_by": "Swete 1896, Greek Psalm 72:7."
+                  },
+                  {
+                    "choice": "Use a reconstructed reading in which wrongdoing and evil thoughts emerge from inward corruption.",
+                    "effect": "Makes moral sense readily audible, but moves further from the supplied Masoretic wording.",
+                    "held_by": "NABRE renders the line as sin coming out of blindness and evil thoughts flooding hearts."
+                  }
+                ],
+                "question": "Should this difficult verse retain the Masoretic image of eyes and fat, or follow a different textual tradition?",
+                "topic": "Eyes, fat and heart",
+                "verses": [
+                  7
+                ]
+              },
+              "question_index": 8
+            },
+            {
+              "answer": "Render the mouth as speaking against heaven and the speech as arrogant.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "The Hebrew says they set their mouth בַּשָּׁמַיִם, literally “in the heavens”; the preceding מִמָּרוֹם can suggest speech from a height or lofty speech. Swete’s Greek has their mouth directed into heaven.",
+                "options": [
+                  {
+                    "choice": "Keep the spatial image of a mouth set in heaven and a tongue traversing earth.",
+                    "effect": "Preserves the enormous heaven-and-earth image, but leaves its target implicit.",
+                    "held_by": "ASV and WEB."
+                  },
+                  {
+                    "choice": "Render the mouth as speaking against heaven and the speech as arrogant.",
+                    "effect": "Makes the defiant force clear, but supplies a hostile relationship not stated as a separate verb.",
+                    "held_by": "KJV and NABRE."
+                  }
+                ],
+                "question": "Should the arrogant speech be presented as directed against heaven or as reaching into heaven?",
+                "topic": "Heavenward speech",
+                "verses": [
+                  8,
+                  9
+                ]
+              },
+              "question_index": 9
+            },
+            {
+              "answer": "Understand the people as turning toward the wicked and drinking in their abundance or words.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "The supplied verse omits a verb at this point, while Masoretic textual tradition has a written/read distinction: the consonantal reading can mean “he brings back,” and the marginal reading “returns.” עַמּוֹ means “his people”; the image of full waters being drained is obscure. Swete 1896 instead has “my people will return here” and “full days will be found for them.”",
+                "options": [
+                  {
+                    "choice": "Follow the Masoretic reading tradition and leave “his people” and the water image relatively open.",
+                    "effect": "Retains the obscurity and imagery, but may leave singers unsure who is acting or speaking.",
+                    "held_by": "KJV and ASV, though they differ on how the water is expressed."
+                  },
+                  {
+                    "choice": "Understand the people as turning toward the wicked and drinking in their abundance or words.",
+                    "effect": "Connects the line with the wicked’s influence, but makes disputed referents and imagery explicit.",
+                    "held_by": "WEB reads “their people return to them”; NABRE interprets the water as drinking their words."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek: “my people” return here and full days are found for them.",
+                    "effect": "Preserves a distinct ancient reading, but replaces the Hebrew water image and changes “his” to “my.”",
+                    "held_by": "Swete 1896, Greek Psalm 72:10."
+                  }
+                ],
+                "question": "Who turns or is brought back, who receives the water, and whose words begin in verse 11?",
+                "topic": "The people and the water",
+                "verses": [
+                  10,
+                  11
+                ]
+              },
+              "question_index": 10
+            },
+            {
+              "answer": "Leave the complaint unquoted and let the movement into verse 15 establish the relationship.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "Hebrew manuscripts do not supply modern quotation marks. Verse 13 begins with אַךְ, as in verses 1 and 18. Swete’s Greek adds “and I said” at verse 13; verse 15 contemplates the consequences of speaking this way.",
+                "options": [
+                  {
+                    "choice": "Mark verses 13–14 as the speaker’s complaint, with verse 15 reporting the decision not to say it.",
+                    "effect": "Clarifies the distinction between private doubt and public speech, but imposes quotation boundaries.",
+                    "held_by": "Swete 1896 explicitly introduces speech at verse 13; many modern editions use quotation marks around the complaint."
+                  },
+                  {
+                    "choice": "Leave the complaint unquoted and let the movement into verse 15 establish the relationship.",
+                    "effect": "Keeps the transition open and can suit continuous singing, but makes the imagined speech less explicit.",
+                    "held_by": "KJV, ASV and WEB do not add quotation marks around verses 13–14."
+                  }
+                ],
+                "question": "Where should the speaker’s inward complaint begin and end, and should it be marked as quoted speech?",
+                "topic": "The speaker’s complaint",
+                "verses": [
+                  12,
+                  13,
+                  14,
+                  15
+                ]
+              },
+              "question_index": 11
+            },
+            {
+              "answer": "Follow Swete’s Greek with a singular sanctuary and “the last things” or “the end.”",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "Hebrew מִקְדְּשֵׁי is plural in form and אַחֲרִיתָם carries “their.” Swete’s Greek has a singular sanctuary and “the last things,” without an explicit “their.”",
+                "options": [
+                  {
+                    "choice": "Use “God’s sanctuary” and explicitly retain “their end.”",
+                    "effect": "Fits idiomatic English and makes the wicked the referent, but does not display the Hebrew plural form.",
+                    "held_by": "KJV, ASV and WEB."
+                  },
+                  {
+                    "choice": "Retain “sanctuaries” and the Hebrew’s “their end.”",
+                    "effect": "Makes the Hebrew form visible, but can suggest several separate holy sites.",
+                    "held_by": "Literal renderings of the Masoretic plural; the Hebrew wording is discussed in scholarly commentary."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek with a singular sanctuary and “the last things” or “the end.”",
+                    "effect": "Preserves the broader Greek wording, but omits the Hebrew possessive “their.”",
+                    "held_by": "Swete 1896, Greek Psalm 72:17."
+                  }
+                ],
+                "question": "Should the sanctuary be singular or plural, and should the speaker understand the wicked’s end or the end more generally?",
+                "topic": "Sanctuary and understanding",
+                "verses": [
+                  17
+                ]
+              },
+              "question_index": 12
+            },
+            {
+              "answer": "Retain slippery places, downfall and terrors from the Hebrew.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "The Masoretic text has slippery places and destruction by terrors. Swete’s Greek uses “because of deceits” and “because of their lawlessness”; the proposed verse mapping places the Hebrew’s second clause of verse 18 differently from the supplied Greek division, so the units need review before use.",
+                "options": [
+                  {
+                    "choice": "Retain slippery places, downfall and terrors from the Hebrew.",
+                    "effect": "Preserves the link with the speaker’s nearly slipping feet, but leaves the precise nature of the terrors unspecified.",
+                    "held_by": "KJV, ASV and WEB."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek references to deceit and destruction because of lawlessness.",
+                    "effect": "Highlights wrongdoing as the reason for judgment, but loses the Hebrew’s slippery-ground and terror imagery.",
+                    "held_by": "Swete 1896, Greek Psalm 72:18–19."
+                  }
+                ],
+                "question": "Should the wicked be placed on slippery ground and destroyed by terrors, or should the Greek account of their deceit and lawlessness be used?",
+                "topic": "Slippery places and ruin",
+                "verses": [
+                  18,
+                  19
+                ]
+              },
+              "question_index": 13
+            },
+            {
+              "answer": "Follow Swete’s Greek and say the Lord despises their image in the divine city.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "The Masoretic בָּעִיר can be understood in connection with awakening; the preceding dream image also includes awakening. Swete’s Greek reads ἐν τῇ πόλει σου, “in your city.” The final noun צֶלֶם can mean image or appearance.",
+                "options": [
+                  {
+                    "choice": "Address the Lord as awakening and despising their image.",
+                    "effect": "Preserves the vivid dream comparison and personal address, but specifies God as the one awakening.",
+                    "held_by": "KJV and ASV."
+                  },
+                  {
+                    "choice": "Keep the awakening comparison without explicitly identifying the dreamer, and render their image as an appearance.",
+                    "effect": "Leaves the comparison more open, but makes the grammar less direct.",
+                    "held_by": "Some modern interpretations of the Masoretic dream image; the KJV supplies an unspecified person in the first clause."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek and say the Lord despises their image in the divine city.",
+                    "effect": "Preserves the Greek city reading, but changes the second awakening phrase into a location.",
+                    "held_by": "Swete 1896, Greek Psalm 72:20."
+                  }
+                ],
+                "question": "Is the scene God’s awakening, an unspecified person’s awakening, or the Lord’s city?",
+                "topic": "The waking dream",
+                "verses": [
+                  20
+                ]
+              },
+              "question_index": 14
+            },
+            {
+              "answer": "Follow the Hebrew’s embittered heart and retain kidneys or “reins” as an image of inner pain.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "Hebrew יִתְחַמֵּץ suggests a soured or embittered heart; כִּלְיוֹת, literally kidneys, can evoke the inner self. Swete’s Greek has “my heart rejoiced” and “my kidneys were changed,” a substantial difference.",
+                "options": [
+                  {
+                    "choice": "Follow the Hebrew’s embittered heart and retain kidneys or “reins” as an image of inner pain.",
+                    "effect": "Preserves bodily imagery and the emotional conflict, though “reins” or “kidneys” may need explanation.",
+                    "held_by": "KJV retains “reins”; many interpreters understand the Hebrew heart as bitter or grieved."
+                  },
+                  {
+                    "choice": "Follow the Hebrew sense but express the kidneys idiomatically as the inner being or heart.",
+                    "effect": "Makes the emotion immediately understandable, but reduces the varied body imagery.",
+                    "held_by": "WEB renders the second line in terms of the heart."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek with a rejoicing heart and changed kidneys.",
+                    "effect": "Preserves the Greek witness, but changes the emotional direction and leaves its relationship to verse 22 for interpretation.",
+                    "held_by": "Swete 1896, Greek Psalm 72:21."
+                  }
+                ],
+                "question": "Should the speaker’s bodily language be retained, and should the heart be bitter or glad?",
+                "topic": "Bitter heart and kidneys",
+                "verses": [
+                  21,
+                  22
+                ]
+              },
+              "question_index": 15
+            },
+            {
+              "answer": "Follow Swete’s Greek past tense: God guided and received the speaker with glory.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "Hebrew וְאַחַר כָּבוֹד תִּקָּחֵנִי has no explicit preposition “to” before glory. It may be read as “afterward receive me in or with honor,” or as reception into glory; interpreters debate whether death or heavenly life is implied. Swete’s Greek uses past verbs and says God received the speaker μετὰ δόξης, “with glory.”",
+                "options": [
+                  {
+                    "choice": "Render the Hebrew as guidance now and reception afterward “to glory.”",
+                    "effect": "Preserves a traditional expression open to heavenly interpretation, but supplies “to” and can make that interpretation sound explicit.",
+                    "held_by": "KJV, ASV and WEB."
+                  },
+                  {
+                    "choice": "Render the Hebrew as being received or taken “with honor” afterward.",
+                    "effect": "Keeps the destination unspecified, but may not convey a reader’s expectation of heavenly glory.",
+                    "held_by": "NABRE."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek past tense: God guided and received the speaker with glory.",
+                    "effect": "Preserves the Greek’s completed actions and “with glory,” but changes the Hebrew-based future sequence used by the supplied English versions.",
+                    "held_by": "Swete 1896, Greek Psalm 72:24."
+                  }
+                ],
+                "question": "How should the relationship between “afterward,” “glory” and being taken be expressed?",
+                "topic": "Taken and glory",
+                "verses": [
+                  24
+                ]
+              },
+              "question_index": 16
+            },
+            {
+              "answer": "Supply “but you” and express exclusive desire for God.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "The Hebrew asks “whom have I in heaven?” and says that with or beside God the speaker has not desired something on earth; the object of desire is not expressed. Swete’s Greek uses “what” questions in both halves.",
+                "options": [
+                  {
+                    "choice": "Supply “but you” and express exclusive desire for God.",
+                    "effect": "Makes the devotional sense explicit, but supplies words and an object not stated in Hebrew.",
+                    "held_by": "KJV and ASV."
+                  },
+                  {
+                    "choice": "Leave the first question unanswered and keep the second line’s object broad or implicit.",
+                    "effect": "Retains more of the question’s openness, but may need careful phrasing to sing naturally.",
+                    "held_by": "WEB leaves the first question without an added “but you,” though it specifies “no one” in the second line."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek with questions about what the speaker has in heaven and desires on earth.",
+                    "effect": "Retains the Greek’s two questions and broader “what,” but differs from the Hebrew’s “whom” and negative statement.",
+                    "held_by": "Swete 1896, Greek Psalm 72:25."
+                  }
+                ],
+                "question": "Should the implied answer “but you” be stated, and does the second line exclude everything or everyone else?",
+                "topic": "Desire in heaven and earth",
+                "verses": [
+                  25
+                ]
+              },
+              "question_index": 17
+            },
+            {
+              "answer": "Keep “rock of my heart” and “my portion,” with a direct statement that flesh and heart fail.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "צוּר לְבָבִי is literally “rock of my heart,” and חֶלְקִי means “my portion.” Hebrew כָּלָה can be understood as failure that has occurred or occurs; English can also express a concession. Swete’s Greek reads “God of my heart” rather than “rock of my heart.”",
+                "options": [
+                  {
+                    "choice": "Keep “rock of my heart” and “my portion,” with a direct statement that flesh and heart fail.",
+                    "effect": "Preserves the concrete image and inheritance language, but “rock of my heart” may sound unfamiliar.",
+                    "held_by": "The Masoretic wording; ASV retains “portion” but interprets rock as “strength.”"
+                  },
+                  {
+                    "choice": "Use “strength” for rock and express failing as present or possible weakness.",
+                    "effect": "Makes the assurance accessible, but loses the rock image and may add a conditional nuance.",
+                    "held_by": "KJV, ASV and WEB use “strength.”"
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek with “God of my heart” and “my portion.”",
+                    "effect": "Preserves the Greek reading, but omits the Hebrew rock.",
+                    "held_by": "Swete 1896, Greek Psalm 72:26."
+                  }
+                ],
+                "question": "Should the closing assurance retain “rock” and “portion,” and should failing be an actual or possible condition?",
+                "topic": "Rock and portion",
+                "verses": [
+                  26
+                ]
+              },
+              "question_index": 18
+            },
+            {
+              "answer": "Retain the sexual metaphor in contemporary language.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "The Hebrew זוֹנֶה uses the language of sexual infidelity in describing departure from God. Swete’s Greek likewise uses πορνεύοντα. The metaphor can suggest covenant betrayal without specifying a literal sexual act.",
+                "options": [
+                  {
+                    "choice": "Retain the sexual metaphor in contemporary language.",
+                    "effect": "Preserves the metaphor’s force and biblical associations, but may be heard as a literal accusation.",
+                    "held_by": "KJV and ASV retain explicit sexual imagery; Swete’s Greek also uses sexual language."
+                  },
+                  {
+                    "choice": "Translate the image as being unfaithful to God.",
+                    "effect": "Conveys the relational sense clearly, but loses the metaphor’s concrete shock.",
+                    "held_by": "WEB."
+                  }
+                ],
+                "question": "Should the sexual metaphor for departure from God be retained or expressed as unfaithfulness?",
+                "topic": "Unfaithfulness",
+                "verses": [
+                  27
+                ]
+              },
+              "question_index": 19
+            },
+            {
+              "answer": "Follow the Hebrew and end with the intention to tell of all God’s works.",
+              "briefing_run_id": "cxr.807c588bfb5d",
+              "notes": "",
+              "question": {
+                "background": "The supplied Hebrew ends with “all your works.” Swete’s Greek reads “all your praises in the gates of the daughter of Zion,” and also speaks of clinging to the Lord and placing hope there. This is a Greek expansion relative to the supplied Hebrew.",
+                "options": [
+                  {
+                    "choice": "Follow the Hebrew and end with the intention to tell of all God’s works.",
+                    "effect": "Keeps the concise Masoretic ending, but omits the Greek’s public setting and language of praise.",
+                    "held_by": "KJV, ASV and WEB."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek and include God’s praises in the gates of daughter Zion.",
+                    "effect": "Preserves an ancient Greek form with an explicitly public setting, but adds material absent from the supplied Hebrew and requires more room in the meter.",
+                    "held_by": "Swete 1896, Greek Psalm 72:28; the Greek and Vulgate traditions are noted by NABRE."
+                  }
+                ],
+                "question": "Should the ending speak of God’s works or praises, and should it include the gates of daughter Zion?",
+                "topic": "The final testimony",
+                "verses": [
+                  28
+                ]
+              },
+              "question_index": 20
+            }
+          ],
+          "briefing": {
+            "background": {
+              "authorship": "The heading, מִזְמוֹר לְאָסָף, associates the psalm with Asaph; the preposition can mean “of,” “by,” or “for,” and need not establish authorship. Jewish and Christian tradition often identifies him with David’s Levite singer Asaph (1 Chronicles 16:4–5). Critical interpreters also understand the heading as association with an Asaphite family or collection of singers; the poem itself names no author. Psalm 73 opens a sequence of Asaph psalms and Book III of the Psalter.",
+              "form": "This is an individual reflection with features of wisdom teaching and thanksgiving or testimony. It is not an acrostic and contains no Selah in the supplied Hebrew or Swete’s Greek; the instruction to retain Selah therefore requires no insertion here. Its paired poetic lines, repeated “surely” in verses 1, 13 and 18, and repeated emphatic “I” in verses 2, 22–23 and 28 shape its movement. “Good” frames verses 1 and 28; recurring heart, feet, eyes, hands, kidneys and flesh make its inner struggle bodily. The near-slipping feet of verse 2 anticipate the slippery places of verse 18. These patterns may compete with a fixed English meter. The supplied Greek is Psalm 72 in H. B. Swete, The Old Testament in Greek according to the Septuagint, vol. 2 (1896), as transcribed by the rahlfs1931-psalter project under CC BY-SA 4.0; its proposed mapping to Hebrew verses requires review. [On the psalm’s literary features](https://www.thegospelcoalition.org/commentary/psalm-73-psalm-89/).",
+              "reception": "Jewish interpreters have read the psalm as a response to the prosperity of the wicked; Ibn Ezra, for example, relates its opening goodness to Israel. Christians have read it as a spiritual struggle against envy and as hope in God beyond worldly prosperity. Augustine interprets Asaph as the voice of the synagogue and reads the psalm in relation to the Christian community; his reading reflects his own theological context. The New Testament does not appear to quote Psalm 73 directly, though its themes have Christian parallels. Greek and Latin reception also preserves wording distinct from the Hebrew, including “your praises” and “the gates of daughter Zion” in verse 28; those additions should be identified as Greek tradition if used. [Ibn Ezra](https://www.jstor.org/stable/jj.36309357.4); [Augustine](https://www.newadvent.org/fathers/1801073.htm); [NABRE notes](https://bible.usccb.org/bible/psalms/73).",
+              "setting": "The speaker describes envy, affliction, and a change of understanding on entering God’s sanctuary, but gives no date or specific historical occasion. The sanctuary suggests a worship setting; some scholars propose a personal testimony offered there, while wisdom language invites comparison with Job and other reflections on the prosperity of the wicked. Adam Clarke proposed a Babylonian-exile setting, relating the wicked’s prosperity to Israel’s suffering in captivity; the poem does not itself identify its oppressors or mention exile. Association with David’s singer supplies a traditional early setting, but the heading alone cannot date composition. Later temple or postexilic settings have also been proposed from the psalm’s worship and wisdom features; these are reconstructions rather than established events. [Clarke’s commentary](https://www.bible.armeniancathedral.org/book/tPs_72.htm?wid=4347); [discussion of proposed settings](https://biblicalelearning.org/wp-content/uploads/2020/10/Smith-Ps73-RQ.pdf).",
+              "themes": "The opening asserts God’s goodness to Israel and the pure in heart. The speaker then recalls nearly slipping through envy of prosperous, violent people, and wonders whether personal purity has been pointless. The sanctuary encounter brings a changed view of their end; self-reproach gives way to confidence in God’s guidance and presence. The ending contrasts those far from God with the speaker’s nearness and intention to tell of God’s works. The poem leaves room for debate about whether its hope concerns present life, death, or both."
+            },
+            "created_at": "2026-12-08T01:57:33.419036+00:00",
+            "guidance": "target 6/8 meter, keep selah, maintain Yahweh as translation for name of GOD",
+            "psalm_id": "ps073",
+            "questions": [
+              {
+                "background": "The guidance specifies 6/8 but does not specify a syllable count, number of musical bars per line, or whether each Hebrew verse must fit one musical unit. Hebrew poetic lines vary in length; verse 28 is especially full.",
+                "options": [
+                  {
+                    "choice": "Treat 6/8 as a musical pulse and allow variable syllable counts and line lengths.",
+                    "effect": "Preserves more wording and parallelism, but may require melisma or varied rhythms.",
+                    "held_by": "A musical setting using flexible text underlay; this is a setting choice rather than a claim about an English Bible."
+                  },
+                  {
+                    "choice": "Choose a regular syllabic pattern within 6/8 and compress or carry material across lines as needed.",
+                    "effect": "Makes repeated musical phrasing easier, but may compress images or detach them from Hebrew verse boundaries.",
+                    "held_by": "Metrical psalm-singing practice; the precise pattern remains a new choice for this setting."
+                  }
+                ],
+                "question": "How should the requested 6/8 meter govern line length and the handling of Hebrew parallel lines?",
+                "topic": "Meter and compression",
+                "verses": []
+              },
+              {
+                "background": "The Hebrew uses Elohim, El, Elyon and Adonai; verse 28 combines Adonai with YHWH. The saved guidance settles YHWH as “Yahweh,” but does not settle these titles.",
+                "options": [
+                  {
+                    "choice": "Render Elohim and El as “God,” Elyon as “Most High,” and Adonai as “Lord,” retaining “Lord Yahweh” in verse 28.",
+                    "effect": "Uses familiar English titles and preserves the doubled title, though El and Elohim become indistinguishable.",
+                    "held_by": "The ASV broadly distinguishes these titles and renders the combination “the Lord Jehovah.”"
+                  },
+                  {
+                    "choice": "Retain selected Hebrew titles, such as El or Elyon, alongside “Yahweh.”",
+                    "effect": "Makes distinctions in Hebrew more visible, but requires readers or singers to learn unfamiliar words.",
+                    "held_by": "Transliteration-based translation practice; the ASV and WEB instead generally translate these titles."
+                  }
+                ],
+                "question": "How should the divine titles other than the already specified name Yahweh be distinguished?",
+                "topic": "Divine titles",
+                "verses": []
+              },
+              {
+                "background": "Hebrew verbal forms do not map mechanically onto English past, present and future. Verses 18–19 and 23–24 especially permit different relationships between what God has done, does and will do.",
+                "options": [
+                  {
+                    "choice": "Use past forms for the speaker’s crisis and present or future forms for continuing trust and judgment.",
+                    "effect": "Clarifies the story’s movement for English readers, but specifies time where Hebrew may leave it open.",
+                    "held_by": "WEB broadly follows this approach, including present verbs in verse 18 and future verbs in verse 24."
+                  },
+                  {
+                    "choice": "Preserve more of the apparent shifts, including completed forms for God’s acts where practical.",
+                    "effect": "Retains the force of completed acts, but can make the English chronology less smooth.",
+                    "held_by": "KJV uses past forms in verse 18; Swete’s Greek has past forms in verse 24."
+                  }
+                ],
+                "question": "How should the English setting handle shifts between remembered experience, general description and anticipated judgment?",
+                "topic": "Verb time",
+                "verses": []
+              },
+              {
+                "background": "Verses 5 and 15 use words that can refer to human beings and children, while verse 27 uses sexual unfaithfulness as a metaphor. Hebrew grammatical gender does not by itself require the people described to be exclusively male.",
+                "options": [
+                  {
+                    "choice": "Use inclusive terms such as “people” and “children” for groups, while preserving the sexual metaphor where it occurs.",
+                    "effect": "Makes the likely breadth of reference clear, while still leaving the metaphor to be interpreted.",
+                    "held_by": "WEB uses “children” in verse 15; many contemporary translations use inclusive group language."
+                  },
+                  {
+                    "choice": "Retain traditional terms such as “men” and a literal sexual image where the Hebrew allows them.",
+                    "effect": "Keeps familiar wording and the imagery’s sharpness, but modern English can imply male-only groups or a narrowly literal accusation.",
+                    "held_by": "KJV and ASV use “men” in verse 5 and retain sexual language in verse 27."
+                  }
+                ],
+                "question": "How should masculine grammatical forms and the psalm’s human imagery sound in English?",
+                "topic": "Gender and human reference",
+                "verses": [
+                  5,
+                  15,
+                  27
+                ]
+              },
+              {
+                "background": "The heading מִזְמוֹר לְאָסָף is part of Masoretic verse 1. The preposition לְ can mark association without settling whether Asaph composed, received or performed the poem.",
+                "options": [
+                  {
+                    "choice": "Retain an open heading such as “A psalm of Asaph.”",
+                    "effect": "Preserves the heading and its ambiguity, though “of” can sound like authorship.",
+                    "held_by": "KJV and ASV."
+                  },
+                  {
+                    "choice": "Retain the heading but specify “by Asaph” or “for Asaph.”",
+                    "effect": "Gives singers an immediately clear relationship, but resolves an ambiguity in the Hebrew.",
+                    "held_by": "WEB chooses “by Asaph”; “for Asaph” is another recognized reading of the preposition."
+                  },
+                  {
+                    "choice": "Omit the heading from the sung text and identify it separately.",
+                    "effect": "Avoids fitting the heading into the tune, but removes the Asaph association from the sung words.",
+                    "held_by": "Some liturgical and metrical adaptations separate superscriptions from the sung psalm."
+                  }
+                ],
+                "question": "Should the Asaph heading be retained, and how specifically should its relationship be expressed?",
+                "topic": "Heading",
+                "verses": [
+                  1
+                ]
+              },
+              {
+                "background": "The two phrases “to Israel” and “to the pure of heart” stand in parallel without an explicit word such as “even.” Swete’s Greek likewise places Israel and the upright in heart side by side.",
+                "options": [
+                  {
+                    "choice": "Make the second phrase identify or qualify Israel.",
+                    "effect": "Makes the relationship explicit, but narrows a connection the Hebrew leaves unstated.",
+                    "held_by": "KJV and ASV supply “even.”"
+                  },
+                  {
+                    "choice": "Place the phrases in parallel without supplying the relationship.",
+                    "effect": "Retains the open parallelism, though its logic may be less immediate in song.",
+                    "held_by": "WEB."
+                  }
+                ],
+                "question": "Should the pure in heart be identified with Israel or presented as a related second group?",
+                "topic": "Israel and the pure in heart",
+                "verses": [
+                  1
+                ]
+              },
+              {
+                "background": "The supplied Masoretic text has אֵין חַרְצֻבּוֹת לְמוֹתָם, commonly read as no pains or bonds “in their death”; both the rare noun and the phrase are debated. Some modern translations reconstruct a reference to healthy bodies. Swete’s Greek instead says there is no ἀνάνευσις in their death and continues with a difficult phrase about their scourge.",
+                "options": [
+                  {
+                    "choice": "Retain a reference to their death and render the rare term as pains, pangs or bonds.",
+                    "effect": "Keeps the Masoretic reference to death, but the meaning of the unusual noun remains uncertain.",
+                    "held_by": "ASV has “no pangs in their death”; KJV has “no bands in their death.”"
+                  },
+                  {
+                    "choice": "Follow a reconstructed Hebrew reading describing freedom from pain and healthy bodies.",
+                    "effect": "Fits the surrounding picture of prosperous life, but does not translate the supplied consonants straightforwardly.",
+                    "held_by": "NABRE reads “they suffer no pain; their bodies are healthy and sleek.”"
+                  },
+                  {
+                    "choice": "Translate Swete’s Greek wording about no release or respite in their death and the strength of their scourge.",
+                    "effect": "Represents the Greek witness, but produces a different and itself difficult account; it should be marked as Greek-based.",
+                    "held_by": "Swete 1896, Greek Psalm 72:4."
+                  }
+                ],
+                "question": "Should the first line describe an easy death, or should the difficult Hebrew be read as describing health during life?",
+                "topic": "Life and death of the wicked",
+                "verses": [
+                  4
+                ]
+              },
+              {
+                "background": "עֲנָקַתְמוֹ evokes wearing a necklace, while the second clause is difficult in detail and describes violence covering them. Swete’s Greek says pride seized them and that they clothed themselves in injustice and impiety.",
+                "options": [
+                  {
+                    "choice": "Express pride as a necklace and violence as a garment.",
+                    "effect": "Makes the paired adornment images clear, though “garment” is an interpretive completion.",
+                    "held_by": "ASV and WEB."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek: pride has seized them, and they put on injustice and impiety.",
+                    "effect": "Preserves the Greek’s active clothing image, but replaces the Hebrew necklace and violence imagery.",
+                    "held_by": "Swete 1896, Greek Psalm 72:6."
+                  }
+                ],
+                "question": "Should the images of a necklace and garment be made explicit?",
+                "topic": "Pride and violence as clothing",
+                "verses": [
+                  6
+                ]
+              },
+              {
+                "background": "The Hebrew reads roughly “their eye comes out from fat,” followed by a difficult phrase involving the imaginings of the heart. Swete’s Greek has “their injustice” coming out as from fat, not their eye.",
+                "options": [
+                  {
+                    "choice": "Keep the eyes and fat and render the second line as overflowing wishes or thoughts.",
+                    "effect": "Preserves the striking Masoretic image, though its precise sense remains obscure.",
+                    "held_by": "KJV and ASV retain eyes protruding with fat; WEB retains the eyes and speaks of conceit."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek and describe injustice emerging as from fat, then render its reference to the heart’s disposition.",
+                    "effect": "Makes injustice the subject in the Greek witness, but loses the Hebrew’s eyes and still leaves the second phrase difficult.",
+                    "held_by": "Swete 1896, Greek Psalm 72:7."
+                  },
+                  {
+                    "choice": "Use a reconstructed reading in which wrongdoing and evil thoughts emerge from inward corruption.",
+                    "effect": "Makes moral sense readily audible, but moves further from the supplied Masoretic wording.",
+                    "held_by": "NABRE renders the line as sin coming out of blindness and evil thoughts flooding hearts."
+                  }
+                ],
+                "question": "Should this difficult verse retain the Masoretic image of eyes and fat, or follow a different textual tradition?",
+                "topic": "Eyes, fat and heart",
+                "verses": [
+                  7
+                ]
+              },
+              {
+                "background": "The Hebrew says they set their mouth בַּשָּׁמַיִם, literally “in the heavens”; the preceding מִמָּרוֹם can suggest speech from a height or lofty speech. Swete’s Greek has their mouth directed into heaven.",
+                "options": [
+                  {
+                    "choice": "Keep the spatial image of a mouth set in heaven and a tongue traversing earth.",
+                    "effect": "Preserves the enormous heaven-and-earth image, but leaves its target implicit.",
+                    "held_by": "ASV and WEB."
+                  },
+                  {
+                    "choice": "Render the mouth as speaking against heaven and the speech as arrogant.",
+                    "effect": "Makes the defiant force clear, but supplies a hostile relationship not stated as a separate verb.",
+                    "held_by": "KJV and NABRE."
+                  }
+                ],
+                "question": "Should the arrogant speech be presented as directed against heaven or as reaching into heaven?",
+                "topic": "Heavenward speech",
+                "verses": [
+                  8,
+                  9
+                ]
+              },
+              {
+                "background": "The supplied verse omits a verb at this point, while Masoretic textual tradition has a written/read distinction: the consonantal reading can mean “he brings back,” and the marginal reading “returns.” עַמּוֹ means “his people”; the image of full waters being drained is obscure. Swete 1896 instead has “my people will return here” and “full days will be found for them.”",
+                "options": [
+                  {
+                    "choice": "Follow the Masoretic reading tradition and leave “his people” and the water image relatively open.",
+                    "effect": "Retains the obscurity and imagery, but may leave singers unsure who is acting or speaking.",
+                    "held_by": "KJV and ASV, though they differ on how the water is expressed."
+                  },
+                  {
+                    "choice": "Understand the people as turning toward the wicked and drinking in their abundance or words.",
+                    "effect": "Connects the line with the wicked’s influence, but makes disputed referents and imagery explicit.",
+                    "held_by": "WEB reads “their people return to them”; NABRE interprets the water as drinking their words."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek: “my people” return here and full days are found for them.",
+                    "effect": "Preserves a distinct ancient reading, but replaces the Hebrew water image and changes “his” to “my.”",
+                    "held_by": "Swete 1896, Greek Psalm 72:10."
+                  }
+                ],
+                "question": "Who turns or is brought back, who receives the water, and whose words begin in verse 11?",
+                "topic": "The people and the water",
+                "verses": [
+                  10,
+                  11
+                ]
+              },
+              {
+                "background": "Hebrew manuscripts do not supply modern quotation marks. Verse 13 begins with אַךְ, as in verses 1 and 18. Swete’s Greek adds “and I said” at verse 13; verse 15 contemplates the consequences of speaking this way.",
+                "options": [
+                  {
+                    "choice": "Mark verses 13–14 as the speaker’s complaint, with verse 15 reporting the decision not to say it.",
+                    "effect": "Clarifies the distinction between private doubt and public speech, but imposes quotation boundaries.",
+                    "held_by": "Swete 1896 explicitly introduces speech at verse 13; many modern editions use quotation marks around the complaint."
+                  },
+                  {
+                    "choice": "Leave the complaint unquoted and let the movement into verse 15 establish the relationship.",
+                    "effect": "Keeps the transition open and can suit continuous singing, but makes the imagined speech less explicit.",
+                    "held_by": "KJV, ASV and WEB do not add quotation marks around verses 13–14."
+                  }
+                ],
+                "question": "Where should the speaker’s inward complaint begin and end, and should it be marked as quoted speech?",
+                "topic": "The speaker’s complaint",
+                "verses": [
+                  12,
+                  13,
+                  14,
+                  15
+                ]
+              },
+              {
+                "background": "Hebrew מִקְדְּשֵׁי is plural in form and אַחֲרִיתָם carries “their.” Swete’s Greek has a singular sanctuary and “the last things,” without an explicit “their.”",
+                "options": [
+                  {
+                    "choice": "Use “God’s sanctuary” and explicitly retain “their end.”",
+                    "effect": "Fits idiomatic English and makes the wicked the referent, but does not display the Hebrew plural form.",
+                    "held_by": "KJV, ASV and WEB."
+                  },
+                  {
+                    "choice": "Retain “sanctuaries” and the Hebrew’s “their end.”",
+                    "effect": "Makes the Hebrew form visible, but can suggest several separate holy sites.",
+                    "held_by": "Literal renderings of the Masoretic plural; the Hebrew wording is discussed in scholarly commentary."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek with a singular sanctuary and “the last things” or “the end.”",
+                    "effect": "Preserves the broader Greek wording, but omits the Hebrew possessive “their.”",
+                    "held_by": "Swete 1896, Greek Psalm 72:17."
+                  }
+                ],
+                "question": "Should the sanctuary be singular or plural, and should the speaker understand the wicked’s end or the end more generally?",
+                "topic": "Sanctuary and understanding",
+                "verses": [
+                  17
+                ]
+              },
+              {
+                "background": "The Masoretic text has slippery places and destruction by terrors. Swete’s Greek uses “because of deceits” and “because of their lawlessness”; the proposed verse mapping places the Hebrew’s second clause of verse 18 differently from the supplied Greek division, so the units need review before use.",
+                "options": [
+                  {
+                    "choice": "Retain slippery places, downfall and terrors from the Hebrew.",
+                    "effect": "Preserves the link with the speaker’s nearly slipping feet, but leaves the precise nature of the terrors unspecified.",
+                    "held_by": "KJV, ASV and WEB."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek references to deceit and destruction because of lawlessness.",
+                    "effect": "Highlights wrongdoing as the reason for judgment, but loses the Hebrew’s slippery-ground and terror imagery.",
+                    "held_by": "Swete 1896, Greek Psalm 72:18–19."
+                  }
+                ],
+                "question": "Should the wicked be placed on slippery ground and destroyed by terrors, or should the Greek account of their deceit and lawlessness be used?",
+                "topic": "Slippery places and ruin",
+                "verses": [
+                  18,
+                  19
+                ]
+              },
+              {
+                "background": "The Masoretic בָּעִיר can be understood in connection with awakening; the preceding dream image also includes awakening. Swete’s Greek reads ἐν τῇ πόλει σου, “in your city.” The final noun צֶלֶם can mean image or appearance.",
+                "options": [
+                  {
+                    "choice": "Address the Lord as awakening and despising their image.",
+                    "effect": "Preserves the vivid dream comparison and personal address, but specifies God as the one awakening.",
+                    "held_by": "KJV and ASV."
+                  },
+                  {
+                    "choice": "Keep the awakening comparison without explicitly identifying the dreamer, and render their image as an appearance.",
+                    "effect": "Leaves the comparison more open, but makes the grammar less direct.",
+                    "held_by": "Some modern interpretations of the Masoretic dream image; the KJV supplies an unspecified person in the first clause."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek and say the Lord despises their image in the divine city.",
+                    "effect": "Preserves the Greek city reading, but changes the second awakening phrase into a location.",
+                    "held_by": "Swete 1896, Greek Psalm 72:20."
+                  }
+                ],
+                "question": "Is the scene God’s awakening, an unspecified person’s awakening, or the Lord’s city?",
+                "topic": "The waking dream",
+                "verses": [
+                  20
+                ]
+              },
+              {
+                "background": "Hebrew יִתְחַמֵּץ suggests a soured or embittered heart; כִּלְיוֹת, literally kidneys, can evoke the inner self. Swete’s Greek has “my heart rejoiced” and “my kidneys were changed,” a substantial difference.",
+                "options": [
+                  {
+                    "choice": "Follow the Hebrew’s embittered heart and retain kidneys or “reins” as an image of inner pain.",
+                    "effect": "Preserves bodily imagery and the emotional conflict, though “reins” or “kidneys” may need explanation.",
+                    "held_by": "KJV retains “reins”; many interpreters understand the Hebrew heart as bitter or grieved."
+                  },
+                  {
+                    "choice": "Follow the Hebrew sense but express the kidneys idiomatically as the inner being or heart.",
+                    "effect": "Makes the emotion immediately understandable, but reduces the varied body imagery.",
+                    "held_by": "WEB renders the second line in terms of the heart."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek with a rejoicing heart and changed kidneys.",
+                    "effect": "Preserves the Greek witness, but changes the emotional direction and leaves its relationship to verse 22 for interpretation.",
+                    "held_by": "Swete 1896, Greek Psalm 72:21."
+                  }
+                ],
+                "question": "Should the speaker’s bodily language be retained, and should the heart be bitter or glad?",
+                "topic": "Bitter heart and kidneys",
+                "verses": [
+                  21,
+                  22
+                ]
+              },
+              {
+                "background": "Hebrew וְאַחַר כָּבוֹד תִּקָּחֵנִי has no explicit preposition “to” before glory. It may be read as “afterward receive me in or with honor,” or as reception into glory; interpreters debate whether death or heavenly life is implied. Swete’s Greek uses past verbs and says God received the speaker μετὰ δόξης, “with glory.”",
+                "options": [
+                  {
+                    "choice": "Render the Hebrew as guidance now and reception afterward “to glory.”",
+                    "effect": "Preserves a traditional expression open to heavenly interpretation, but supplies “to” and can make that interpretation sound explicit.",
+                    "held_by": "KJV, ASV and WEB."
+                  },
+                  {
+                    "choice": "Render the Hebrew as being received or taken “with honor” afterward.",
+                    "effect": "Keeps the destination unspecified, but may not convey a reader’s expectation of heavenly glory.",
+                    "held_by": "NABRE."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek past tense: God guided and received the speaker with glory.",
+                    "effect": "Preserves the Greek’s completed actions and “with glory,” but changes the Hebrew-based future sequence used by the supplied English versions.",
+                    "held_by": "Swete 1896, Greek Psalm 72:24."
+                  }
+                ],
+                "question": "How should the relationship between “afterward,” “glory” and being taken be expressed?",
+                "topic": "Taken and glory",
+                "verses": [
+                  24
+                ]
+              },
+              {
+                "background": "The Hebrew asks “whom have I in heaven?” and says that with or beside God the speaker has not desired something on earth; the object of desire is not expressed. Swete’s Greek uses “what” questions in both halves.",
+                "options": [
+                  {
+                    "choice": "Supply “but you” and express exclusive desire for God.",
+                    "effect": "Makes the devotional sense explicit, but supplies words and an object not stated in Hebrew.",
+                    "held_by": "KJV and ASV."
+                  },
+                  {
+                    "choice": "Leave the first question unanswered and keep the second line’s object broad or implicit.",
+                    "effect": "Retains more of the question’s openness, but may need careful phrasing to sing naturally.",
+                    "held_by": "WEB leaves the first question without an added “but you,” though it specifies “no one” in the second line."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek with questions about what the speaker has in heaven and desires on earth.",
+                    "effect": "Retains the Greek’s two questions and broader “what,” but differs from the Hebrew’s “whom” and negative statement.",
+                    "held_by": "Swete 1896, Greek Psalm 72:25."
+                  }
+                ],
+                "question": "Should the implied answer “but you” be stated, and does the second line exclude everything or everyone else?",
+                "topic": "Desire in heaven and earth",
+                "verses": [
+                  25
+                ]
+              },
+              {
+                "background": "צוּר לְבָבִי is literally “rock of my heart,” and חֶלְקִי means “my portion.” Hebrew כָּלָה can be understood as failure that has occurred or occurs; English can also express a concession. Swete’s Greek reads “God of my heart” rather than “rock of my heart.”",
+                "options": [
+                  {
+                    "choice": "Keep “rock of my heart” and “my portion,” with a direct statement that flesh and heart fail.",
+                    "effect": "Preserves the concrete image and inheritance language, but “rock of my heart” may sound unfamiliar.",
+                    "held_by": "The Masoretic wording; ASV retains “portion” but interprets rock as “strength.”"
+                  },
+                  {
+                    "choice": "Use “strength” for rock and express failing as present or possible weakness.",
+                    "effect": "Makes the assurance accessible, but loses the rock image and may add a conditional nuance.",
+                    "held_by": "KJV, ASV and WEB use “strength.”"
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek with “God of my heart” and “my portion.”",
+                    "effect": "Preserves the Greek reading, but omits the Hebrew rock.",
+                    "held_by": "Swete 1896, Greek Psalm 72:26."
+                  }
+                ],
+                "question": "Should the closing assurance retain “rock” and “portion,” and should failing be an actual or possible condition?",
+                "topic": "Rock and portion",
+                "verses": [
+                  26
+                ]
+              },
+              {
+                "background": "The Hebrew זוֹנֶה uses the language of sexual infidelity in describing departure from God. Swete’s Greek likewise uses πορνεύοντα. The metaphor can suggest covenant betrayal without specifying a literal sexual act.",
+                "options": [
+                  {
+                    "choice": "Retain the sexual metaphor in contemporary language.",
+                    "effect": "Preserves the metaphor’s force and biblical associations, but may be heard as a literal accusation.",
+                    "held_by": "KJV and ASV retain explicit sexual imagery; Swete’s Greek also uses sexual language."
+                  },
+                  {
+                    "choice": "Translate the image as being unfaithful to God.",
+                    "effect": "Conveys the relational sense clearly, but loses the metaphor’s concrete shock.",
+                    "held_by": "WEB."
+                  }
+                ],
+                "question": "Should the sexual metaphor for departure from God be retained or expressed as unfaithfulness?",
+                "topic": "Unfaithfulness",
+                "verses": [
+                  27
+                ]
+              },
+              {
+                "background": "The supplied Hebrew ends with “all your works.” Swete’s Greek reads “all your praises in the gates of the daughter of Zion,” and also speaks of clinging to the Lord and placing hope there. This is a Greek expansion relative to the supplied Hebrew.",
+                "options": [
+                  {
+                    "choice": "Follow the Hebrew and end with the intention to tell of all God’s works.",
+                    "effect": "Keeps the concise Masoretic ending, but omits the Greek’s public setting and language of praise.",
+                    "held_by": "KJV, ASV and WEB."
+                  },
+                  {
+                    "choice": "Follow Swete’s Greek and include God’s praises in the gates of daughter Zion.",
+                    "effect": "Preserves an ancient Greek form with an explicitly public setting, but adds material absent from the supplied Hebrew and requires more room in the meter.",
+                    "held_by": "Swete 1896, Greek Psalm 72:28; the Greek and Vulgate traditions are noted by NABRE."
+                  }
+                ],
+                "question": "Should the ending speak of God’s works or praises, and should it include the gates of daughter Zion?",
+                "topic": "The final testimony",
+                "verses": [
+                  28
+                ]
+              }
+            ],
+            "run_id": "cxr.807c588bfb5d",
+            "template_version": "codex-briefing-v1",
+            "translation_id": "tr.ps073.0001"
+          },
+          "guidance": "target 6/8 meter, keep selah, maintain Yahweh as translation for name of GOD",
+          "history_ids": [
+            "aud.ps073.v001.a.0002",
+            "aud.ps073.v001.a.0003",
+            "aud.ps073.v001.a.0004",
+            "aud.ps073.v001.a.0005",
+            "aud.ps073.v001.a.0006",
+            "aud.ps073.v001.a.0007",
+            "aud.ps073.v001.a.0008",
+            "aud.ps073.v001.a.0009",
+            "aud.ps073.v001.a.0010",
+            "aud.ps073.v001.a.0011",
+            "aud.ps073.v001.a.0012",
+            "aud.ps073.v001.a.0013",
+            "aud.ps073.v001.a.0014",
+            "aud.ps073.v001.a.0015",
+            "aud.ps073.v001.a.0016",
+            "aud.ps073.v001.a.0017",
+            "aud.ps073.v001.a.0018",
+            "aud.ps073.v001.a.0019",
+            "aud.ps073.v001.a.0020",
+            "aud.ps073.v001.a.0021",
+            "aud.ps073.v001.a.0022",
+            "aud.ps073.v001.a.0023",
+            "aud.ps073.v001.a.0024",
+            "aud.ps073.v001.a.0025",
+            "aud.ps073.v001.a.0026",
+            "aud.ps073.v001.a.0027",
+            "aud.ps073.v001.a.0028",
+            "aud.ps073.v001.a.0029",
+            "aud.ps073.v001.a.0030",
+            "aud.ps073.v001.a.0031",
+            "aud.ps073.v001.a.0032",
+            "aud.ps073.v001.a.0033",
+            "aud.ps073.v001.a.0034",
+            "aud.ps073.v001.a.0035"
+          ]
+        },
+        "turn_id": "01a255b8-af7a-7f42-a688-fd06aa49e21d"
+      },
+      "rationale": "Nearness answers verse 27, while “good” returns to the opening confession.",
+      "rendering_id": "rnd.ps073.v028.a.lyric.alt.0001",
+      "review_signoff": {
+        "alternate_approval_count": 0,
+        "alternate_approvers": [],
+        "approval_count": 0,
+        "approvers": [],
+        "eligible_for_alternate": false,
+        "eligible_for_canonical": false,
+        "has_release_signoff": false,
+        "latest_decision": null,
+        "publication_ready": false,
+        "release_required_role": "release reviewer",
+        "release_signoff": {},
+        "required_approvals": {
+          "alternate": 1,
+          "canonical": 2
+        },
+        "reviewer_roles": [
+          "lexical reviewer",
+          "Hebrew reviewer",
+          "alignment reviewer",
+          "lyric reviewer",
+          "theology reviewer",
+          "release reviewer"
+        ],
+        "status": "unreviewed",
+        "updated_at": null
+      },
+      "source_anchor": {
+        "anchor_text": "it is good to be near God",
+        "basis_note": "Supplied Hebrew text.",
+        "source_language": "he",
+        "source_text": "וַאֲנִ֤י׀ קִֽרֲבַ֥ת אֱלֹהִ֗ים לִ֫י־ט֥וֹב שַׁתִּ֤י׀ בַּאדֹנָ֣י יְהֹוִ֣ה מַחְסִ֑י לְ֝סַפֵּ֗ר כָּל־מַלְאֲכוֹתֶֽיךָ׃",
+        "token_ids": [
+          "ps073.v028.t001",
+          "ps073.v028.t002",
+          "ps073.v028.t003",
+          "ps073.v028.t004",
+          "ps073.v028.t005",
+          "ps073.v028.t006",
+          "ps073.v028.t007",
+          "ps073.v028.t008",
+          "ps073.v028.t009",
+          "ps073.v028.t010",
+          "ps073.v028.t011",
+          "ps073.v028.t012"
+        ]
+      },
+      "status": "proposed",
+      "style_goal": null,
+      "style_tags": [
+        "lyric"
+      ],
+      "target_spans": [],
+      "text": "But for me, it is good to be near God.\nI have made Adonai Yahweh my refuge,\nso I can tell of all your works.",
+      "translation_basis": {
+        "basis_note": "Hebrew-based lyric.",
+        "basis_type": "hebrew_to_english",
+        "source_ids": [
+          "uxlc"
+        ],
+        "source_language": "he",
+        "source_version": "vendored-2026.04"
+      },
+      "translation_id": "tr.ps073.0001",
+      "unit_id": "ps073.v028.a",
+      "variation_basis": [
+        "Saved divine-title convention",
+        "Saved Hebrew ending"
+      ]
+    }
+  ],
   "review_decisions": [],
   "segmentation_type": "verse",
   "source_hebrew": "וַאֲנִ֤י׀ קִֽרֲבַ֥ת אֱלֹהִ֗ים לִ֫י־ט֥וֹב שַׁתִּ֤י׀ בַּאדֹנָ֣י יְהֹוִ֣ה מַחְסִ֑י לְ֝סַפֵּ֗ר כָּל־מַלְאֲכוֹתֶֽיךָ׃",

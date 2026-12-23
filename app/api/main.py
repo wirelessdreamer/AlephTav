@@ -20,6 +20,7 @@ from app.api.routes import (
     jobs,
     project,
     psalms,
+    read_along,
     renderings,
     review,
     search,
@@ -31,7 +32,12 @@ from app.api.routes import (
     units,
     verse_notes,
 )
-from app.services import codex_app_server_service, llama_runtime_service, registry_service
+from app.services import (
+    codex_app_server_service,
+    llama_runtime_service,
+    read_along_service,
+    registry_service,
+)
 
 
 @asynccontextmanager
@@ -61,6 +67,7 @@ async def lifespan(_: FastAPI):
     finally:
         llama_runtime_service.shutdown_all()
         codex_app_server_service.shutdown()
+        read_along_service.shutdown()
 
 
 app = FastAPI(title="Psalms Copyleft Workbench API", version="0.1.0", lifespan=lifespan)
@@ -96,6 +103,7 @@ app.include_router(verse_notes.router)
 app.include_router(arrangements.router)
 app.include_router(translation_choices.router)
 app.include_router(translations.router)
+app.include_router(read_along.router)
 
 # The same operations as MCP tools at /mcp, for an outside LLM (see app/api/mcp_server.py).
 app.router.routes.extend(

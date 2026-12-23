@@ -1,0 +1,171 @@
+.read-along {
+  margin: 0 0 0.75rem;
+}
+
+.read-along__toggle {
+  border: 1px solid var(--line-strong, #3a3328);
+  background: none;
+  color: var(--text-soft, inherit);
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.read-along__toggle[aria-expanded='true'] {
+  color: var(--gold, inherit);
+  border-color: var(--gold, currentColor);
+}
+
+.read-along__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin: 0.7rem 0 0.4rem;
+  font-size: 0.85rem;
+  color: var(--muted, inherit);
+}
+
+.read-along__controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.read-along__play {
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gold, #b5562a);
+  color: var(--ink, #fff);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.read-along__play:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.read-along__seg {
+  display: inline-flex;
+  border: 1px solid var(--line-strong, #3a3328);
+  border-radius: 0.45rem;
+  overflow: hidden;
+}
+
+.read-along__seg button {
+  border: 0;
+  background: none;
+  color: var(--text-soft, inherit);
+  padding: 0.3rem 0.7rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.read-along__seg button + button {
+  border-left: 1px solid var(--line, #2e2920);
+}
+
+.read-along__seg button[aria-pressed='true'] {
+  background: var(--text, #ece4d4);
+  color: var(--ink, #14120e);
+}
+
+.read-along__speed input {
+  width: 6.5rem;
+  accent-color: var(--gold, #d9a441);
+}
+
+.read-along__status {
+  margin: 0.4rem 0;
+  font-size: 0.85rem;
+  color: var(--muted, inherit);
+}
+
+.read-along__status--error {
+  color: var(--bad, #f2a47e);
+}
+
+.read-along__words {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem 0.3rem;
+  margin: 0.4rem 0;
+}
+
+.read-along__word {
+  --p: 0%;
+  /* The comparison view gives every button a fixed height; a word stacks three lines. */
+  height: auto;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  border: 0;
+  border-radius: 0.45rem;
+  background: none;
+  padding: 0.2rem 0.45rem 0.3rem;
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.read-along__word:hover,
+.read-along__word.is-now {
+  background: var(--raised, #221e17);
+}
+
+/* The spoken word fills with colour in reading direction as it is said. */
+.read-along__text {
+  --wipe: right;
+  background: linear-gradient(
+    to var(--wipe),
+    var(--gold-hi, #f0c46e) var(--p),
+    var(--text, #ece4d4) var(--p)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: var(--serif, serif);
+  font-size: 1.6rem;
+  line-height: 1.4;
+}
+
+.read-along__words[dir='rtl'] .read-along__text {
+  --wipe: left;
+  font-family: var(--hebrew, serif);
+  font-size: 2rem;
+}
+
+.read-along__word.is-done .read-along__text {
+  background-image: linear-gradient(var(--muted, #a89f8c), var(--muted, #a89f8c));
+}
+
+.read-along__pron {
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--muted, inherit);
+}
+
+.read-along__word.is-now .read-along__pron {
+  color: var(--gold-hi, inherit);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.read-along__gloss {
+  font-size: 0.72rem;
+  color: var(--muted, inherit);
+  max-width: 9em;
+  text-align: center;
+}
+
+.read-along__note {
+  margin: 0.2rem 0 0;
+  font-size: 0.78rem;
+  color: var(--muted, inherit);
+}
